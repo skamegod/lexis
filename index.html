@@ -1,0 +1,3409 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark" data-lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Lexis" />
+  <meta name="theme-color" content="#09090B" id="meta-theme-color" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%2309090B'/%3E%3Crect x='24' y='24' width='132' height='132' rx='28' fill='%23131317' stroke='rgba(255,255,255,0.12)' stroke-width='3'/%3E%3Cpath d='M62 54v72h56' fill='none' stroke='%233B82F6' stroke-width='15' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='120' cy='58' r='9' fill='%2310B981'/%3E%3C/svg%3E" />
+  <title>Lexis — Персональный тренажёр слов</title>
+
+  <style>
+    /* =====================================================================
+       DESIGN SYSTEM: APPLE iOS 18 + LINEAR + VERCEL
+       ===================================================================== */
+    :root, [data-theme="dark"] {
+      --bg-canvas: #09090B;
+      --bg-card: #131317;
+      --bg-card-2: #1B1B21;
+      --bg-input: #0E0E12;
+      --bg-glass: rgba(9, 9, 11, 0.78);
+      --bg-outer: #030304;
+
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.14);
+      --text-primary: #F4F4F6;
+      --text-secondary: #A1A1AA;
+      --text-muted: #71717A;
+
+      --success: #34D399;
+      --success-bg: rgba(52, 211, 153, 0.12);
+      --success-border: rgba(52, 211, 153, 0.36);
+
+      --warning: #FBBF24;
+      --warning-bg: rgba(251, 191, 36, 0.14);
+      --warning-border: rgba(251, 191, 36, 0.42);
+
+      --danger: #F87171;
+      --danger-bg: rgba(248, 113, 113, 0.13);
+      --danger-border: rgba(248, 113, 113, 0.4);
+
+      --art-der-fg: #60A5FA;
+      --art-der-bg: rgba(96, 165, 250, 0.15);
+      --art-die-fg: #FB7185;
+      --art-die-bg: rgba(251, 113, 133, 0.15);
+      --art-das-fg: #34D399;
+      --art-das-bg: rgba(52, 211, 153, 0.15);
+
+      --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 8px 24px rgba(0, 0, 0, 0.32);
+      --shadow-shell: 0 24px 72px rgba(0, 0, 0, 0.65);
+    }
+
+    [data-theme="light"] {
+      --bg-canvas: #F2F2F7;
+      --bg-card: #FFFFFF;
+      --bg-card-2: #F4F4F8;
+      --bg-input: #F7F7FA;
+      --bg-glass: rgba(242, 242, 247, 0.82);
+      --bg-outer: #E5E5EA;
+
+      --border: rgba(0, 0, 0, 0.06);
+      --border-strong: rgba(0, 0, 0, 0.12);
+      --text-primary: #111114;
+      --text-secondary: #636366;
+      --text-muted: #8E8E93;
+
+      --success: #059669;
+      --success-bg: rgba(5, 150, 105, 0.1);
+      --success-border: rgba(5, 150, 105, 0.34);
+
+      --warning: #B45309;
+      --warning-bg: rgba(217, 119, 6, 0.12);
+      --warning-border: rgba(217, 119, 6, 0.38);
+
+      --danger: #DC2626;
+      --danger-bg: rgba(220, 38, 38, 0.09);
+      --danger-border: rgba(220, 38, 38, 0.32);
+
+      --art-der-fg: #2563EB;
+      --art-der-bg: rgba(37, 99, 235, 0.1);
+      --art-die-fg: #E11D48;
+      --art-die-bg: rgba(225, 29, 72, 0.1);
+      --art-das-fg: #059669;
+      --art-das-bg: rgba(5, 150, 105, 0.1);
+
+      --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.04);
+      --shadow-shell: 0 20px 60px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Language-specific refined accents */
+    [data-lang="cs"] {
+      --accent: #3B82F6;
+      --accent-hi: #60A5FA;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --accent-border: rgba(59, 130, 246, 0.38);
+      --accent-glow: rgba(59, 130, 246, 0.16);
+    }
+    [data-lang="en"] {
+      --accent: #10B981;
+      --accent-hi: #34D399;
+      --accent-soft: rgba(16, 185, 129, 0.14);
+      --accent-border: rgba(16, 185, 129, 0.38);
+      --accent-glow: rgba(16, 185, 129, 0.15);
+    }
+    [data-lang="de"] {
+      --accent: #F59E0B;
+      --accent-hi: #FBBF24;
+      --accent-soft: rgba(245, 158, 11, 0.14);
+      --accent-border: rgba(245, 158, 11, 0.38);
+      --accent-glow: rgba(245, 158, 11, 0.15);
+    }
+
+    :root {
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
+      --font-mono: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background: var(--bg-outer);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      overflow: hidden;
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+    /* =====================================================================
+       APP SHELL
+       ===================================================================== */
+    .app-shell {
+      width: 100%;
+      max-width: 460px;
+      height: 100dvh;
+      margin: 0 auto;
+      background: var(--bg-canvas);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .app-shell::before {
+      content: "";
+      position: absolute;
+      top: -90px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 130%;
+      height: 260px;
+      background: radial-gradient(ellipse at center, var(--accent-glow) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+      transition: background 0.35s ease;
+    }
+
+    @media (min-width: 490px) {
+      .app-shell {
+        border-left: 1px solid var(--border);
+        border-right: 1px solid var(--border);
+        box-shadow: var(--shadow-shell);
+      }
+    }
+
+    /* =====================================================================
+       FROSTED HEADER
+       ===================================================================== */
+    .app-header {
+      position: relative;
+      z-index: 20;
+      padding: calc(12px + var(--safe-top)) 18px 12px;
+      background: var(--bg-glass);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+    }
+
+    .brand-icon {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      box-shadow: var(--shadow-card);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mastery-pill {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* iOS Segmented Control */
+    .segmented {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3px;
+      background: var(--bg-card-2);
+      padding: 3px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 6px;
+      border-radius: 9px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.2s var(--ease-spring);
+    }
+
+    .seg-btn:active { transform: scale(0.97); }
+
+    .seg-btn.active {
+      background: var(--bg-card);
+      color: var(--text-primary);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+    }
+
+    .seg-code {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: var(--bg-card-2);
+      color: var(--text-muted);
+      letter-spacing: 0.03em;
+    }
+
+    .seg-btn.active .seg-code {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    /* =====================================================================
+       MAIN SCROLL CONTAINER
+       ===================================================================== */
+    .main-view {
+      position: relative;
+      z-index: 1;
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 18px 18px 28px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .section-title {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin: 0 0 10px;
+    }
+
+    .row { display: flex; align-items: center; gap: 8px; }
+    .row-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+
+    /* Horizontal Scrollable Pills */
+    .pills-scroll {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .pills-scroll::-webkit-scrollbar { display: none; }
+
+    .pills { display: flex; flex-wrap: wrap; gap: 7px; }
+
+    .pill {
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      background: var(--bg-card-2);
+      color: var(--text-secondary);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.16s var(--ease-spring);
+    }
+
+    .pill:active { transform: scale(0.96); }
+
+    .pill.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent-hi);
+      font-weight: 600;
+    }
+
+    [data-theme="light"] .pill.active { color: var(--accent); }
+
+    .pill-count {
+      font-size: 11px;
+      opacity: 0.75;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Progress Summary Card */
+    .progress-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .stat-box {
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+    }
+
+    .stat-val {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-lbl {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+
+    /* Mode Cards */
+    .mode-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .mode-card {
+      width: 100%;
+      text-align: left;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 15px 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: var(--text-primary);
+      font-family: inherit;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.16s var(--ease-spring), border-color 0.16s ease, background 0.16s ease;
+    }
+
+    .mode-card:active { transform: scale(0.98); }
+    .mode-card:hover { border-color: var(--border-strong); }
+    .mode-card.disabled-mode { opacity: 0.45; cursor: not-allowed; }
+
+    .mode-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .mode-body { flex: 1; min-width: 0; }
+    .mode-name { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 2px; }
+    .mode-desc { font-size: 12.5px; color: var(--text-secondary); line-height: 1.35; }
+    .mode-arrow { color: var(--text-muted); flex-shrink: 0; }
+
+    /* Buttons */
+    .btn {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      user-select: none;
+      transition: transform 0.14s var(--ease-spring), opacity 0.15s ease, background 0.15s ease;
+    }
+
+    .btn:active:not(:disabled) { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: transparent;
+      color: #FFFFFF;
+      width: 100%;
+    }
+
+    .btn-secondary {
+      background: var(--bg-card-2);
+      border-color: var(--border);
+      color: var(--text-primary);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border-color: transparent;
+      color: var(--text-secondary);
+      padding: 6px 8px;
+      font-size: 14px;
+    }
+
+    .btn-danger {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger);
+    }
+
+    .btn-sm { padding: 7px 12px; font-size: 13px; border-radius: 10px; }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-card-2);
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.14s var(--ease-spring), color 0.15s ease;
+    }
+
+    .icon-btn:active { transform: scale(0.94); }
+    .icon-btn:hover { color: var(--text-primary); }
+
+    /* Inputs */
+    .input, .select, .textarea {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      border-radius: 13px;
+      color: var(--text-primary);
+      padding: 12px 14px;
+      font-family: inherit;
+      font-size: 16px;
+      outline: none;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .input:focus, .select:focus, .textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .textarea {
+      min-height: 116px;
+      resize: vertical;
+      font-family: var(--font-mono);
+      font-size: 13px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .field-group { margin-bottom: 14px; }
+
+    /* Switch */
+    .switch {
+      width: 46px;
+      height: 26px;
+      border-radius: 999px;
+      background: var(--bg-card-2);
+      border: 1px solid var(--border-strong);
+      position: relative;
+      cursor: pointer;
+      flex-shrink: 0;
+      padding: 0;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .switch::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.28);
+      transition: transform 0.2s var(--ease-spring);
+    }
+
+    .switch.on {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .switch.on::after { transform: translateX(20px); }
+
+    /* German Articles */
+    .art-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      margin-right: 7px;
+      vertical-align: middle;
+      letter-spacing: 0.01em;
+    }
+    .art-der { color: var(--art-der-fg); background: var(--art-der-bg); }
+    .art-die { color: var(--art-die-fg); background: var(--art-die-bg); }
+    .art-das { color: var(--art-das-fg); background: var(--art-das-bg); }
+
+    /* =====================================================================
+       TRAINING SESSION UI
+       ===================================================================== */
+    .session-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .progress-track {
+      height: 6px;
+      background: var(--bg-card-2);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 999px;
+      transition: width 0.3s var(--ease-spring);
+    }
+
+    .stage-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .stage-seg {
+      height: 4px;
+      border-radius: 999px;
+      background: var(--bg-card-2);
+      transition: background 0.25s ease;
+    }
+
+    .stage-seg.done { background: var(--success); }
+    .stage-seg.active { background: var(--accent); }
+
+    .stage-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .word-hero {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      word-break: break-word;
+      margin-bottom: 6px;
+    }
+
+    .word-sub {
+      font-size: 15px;
+      color: var(--text-secondary);
+      margin-bottom: 18px;
+    }
+
+    /* Choice Cards (Stage 2) */
+    .choice-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 9px;
+      margin-top: 8px;
+    }
+
+    .choice-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 14px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text-primary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      transition: transform 0.14s var(--ease-spring), border-color 0.16s ease, background 0.16s ease;
+    }
+
+    .choice-btn:active:not(:disabled) { transform: scale(0.985); }
+
+    .choice-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .choice-btn.is-correct {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success);
+      font-weight: 600;
+    }
+
+    .choice-btn.is-correct .choice-num {
+      background: var(--success);
+      border-color: var(--success);
+      color: #FFFFFF;
+    }
+
+    .choice-btn.is-wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger);
+      animation: shake 0.34s ease;
+    }
+
+    /* Letter Builder (Stage 3) */
+    .slot-box {
+      min-height: 54px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .tile-pool {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 16px;
+    }
+
+    .letter-tile {
+      min-width: 38px;
+      height: 40px;
+      padding: 0 10px;
+      border-radius: 11px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card-2);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+      transition: transform 0.12s var(--ease-spring), opacity 0.14s ease;
+    }
+
+    .letter-tile:active { transform: scale(0.93); }
+    .letter-tile.used { opacity: 0.2; pointer-events: none; }
+    .letter-tile.placed {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent-hi);
+    }
+    [data-theme="light"] .letter-tile.placed { color: var(--accent); }
+
+    .space-divider {
+      width: 12px;
+      height: 4px;
+      border-radius: 2px;
+      background: var(--border-strong);
+      margin: 0 2px;
+    }
+
+    /* Diacritics Quick-Bar */
+    .diacritic-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 10px;
+      margin-bottom: 14px;
+    }
+
+    .char-key {
+      min-width: 34px;
+      height: 36px;
+      padding: 0 8px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg-card-2);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+      transition: transform 0.1s ease, background 0.12s ease;
+    }
+
+    .char-key:active {
+      transform: scale(0.92);
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .char-key.shift-on {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    /* Feedback & Character Diff */
+    .feedback-box {
+      border-radius: 15px;
+      padding: 13px 14px;
+      margin: 12px 0;
+      border: 1px solid var(--border);
+    }
+
+    .fb-ok { background: var(--success-bg); border-color: var(--success-border); }
+    .fb-dia { background: var(--warning-bg); border-color: var(--warning-border); }
+    .fb-err { background: var(--danger-bg); border-color: var(--danger-border); }
+
+    .diff-line {
+      font-family: var(--font-mono);
+      font-size: 16px;
+      letter-spacing: 0.02em;
+      margin: 4px 0;
+      word-break: break-all;
+    }
+
+    .ch-ok { color: var(--success); }
+    .ch-dia {
+      color: var(--warning);
+      background: var(--warning-bg);
+      border-bottom: 2px solid var(--warning);
+      border-radius: 4px;
+      padding: 0 2px;
+    }
+    .ch-err {
+      color: var(--danger);
+      background: var(--danger-bg);
+      border-radius: 4px;
+      padding: 0 2px;
+    }
+
+    .retype-note {
+      margin-top: 9px;
+      padding-top: 9px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--warning);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Fast Pairs (Blitz) */
+    .pairs-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .pairs-col {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .pair-card {
+      min-height: 58px;
+      padding: 10px 11px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--bg-card-2);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      word-break: break-word;
+      transition: transform 0.14s var(--ease-spring), opacity 0.25s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .pair-card:active:not(.matched) { transform: scale(0.96); }
+    .pair-card.selected {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent-hi);
+      font-weight: 600;
+    }
+    [data-theme="light"] .pair-card.selected { color: var(--accent); }
+
+    .pair-card.matched {
+      opacity: 0;
+      transform: scale(0.92);
+      pointer-events: none;
+    }
+
+    .pair-card.wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+      color: var(--danger);
+      animation: shake 0.34s ease;
+    }
+
+    /* =====================================================================
+       DICTIONARY LIST
+       ===================================================================== */
+    .dict-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 13px 14px;
+      margin-bottom: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .dict-word { font-size: 15px; font-weight: 600; color: var(--text-primary); }
+    .dict-trans { font-size: 13px; color: var(--text-secondary); margin-top: 2px; }
+    .dict-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 7px; }
+
+    .dots-4 { display: inline-flex; gap: 3px; align-items: center; }
+    .dot-m {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--border-strong);
+    }
+    .dot-m.on { background: var(--success); }
+
+    .err-badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid var(--danger-border);
+    }
+
+    /* Settings */
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .setting-row:first-child { padding-top: 2px; }
+    .setting-row:last-child { border-bottom: none; padding-bottom: 2px; }
+    .setting-title { font-size: 14px; font-weight: 600; }
+    .setting-sub { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
+
+    /* =====================================================================
+       BOTTOM NAVIGATION (FROSTED iOS TAB BAR)
+       ===================================================================== */
+    .bottom-nav {
+      position: relative;
+      z-index: 20;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: var(--bg-glass);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border-top: 1px solid var(--border);
+      padding: 8px 14px calc(8px + var(--safe-bottom));
+      flex-shrink: 0;
+    }
+
+    .nav-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      cursor: pointer;
+      transition: color 0.16s ease, transform 0.14s var(--ease-spring);
+    }
+
+    .nav-btn:active { transform: scale(0.94); }
+    .nav-btn.active { color: var(--accent); }
+
+    /* =====================================================================
+       BOTTOM SHEET MODAL & TOAST
+       ===================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.56);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 460px;
+      max-height: 88dvh;
+      overflow-y: auto;
+      background: var(--bg-card);
+      border-top-left-radius: 24px;
+      border-top-right-radius: 24px;
+      border: 1px solid var(--border-strong);
+      border-bottom: none;
+      padding: 12px 20px calc(22px + var(--safe-bottom));
+      animation: sheetUp 0.24s var(--ease-spring);
+    }
+
+    .sheet-handle {
+      width: 36px;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--border-strong);
+      margin: 0 auto 14px;
+    }
+
+    @keyframes sheetUp {
+      from { transform: translateY(32px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+
+    .shake { animation: shake 0.34s ease; }
+
+    .toast {
+      position: fixed;
+      top: calc(16px + var(--safe-top));
+      left: 50%;
+      transform: translateX(-50%) translateY(-18px);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.32);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s var(--ease-spring);
+      z-index: 100;
+      max-width: 90%;
+      text-align: center;
+    }
+
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--text-secondary);
+      font-size: 14px;
+    }
+
+    .preview-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      margin-top: 8px;
+    }
+    .preview-table td {
+      padding: 6px 6px;
+      border-top: 1px solid var(--border);
+      color: var(--text-secondary);
+    }
+    .preview-table td:first-child { color: var(--text-primary); font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Frosted Top Header -->
+    <header class="app-header">
+      <div class="header-top">
+        <div class="brand">
+          <span class="brand-icon" id="brand-icon"></span>
+          <span>Lexis</span>
+        </div>
+        <div class="header-actions">
+          <span id="header-mastery" class="mastery-pill tabular">0% освоено</span>
+          <button type="button" class="icon-btn" id="theme-toggle-btn" aria-label="Переключить тему"></button>
+        </div>
+      </div>
+
+      <div class="segmented" id="lang-switcher" role="tablist">
+        <button type="button" class="seg-btn active" data-lang="cs"><span class="seg-code">CZ</span> Чешский</button>
+        <button type="button" class="seg-btn" data-lang="en"><span class="seg-code">EN</span> Английский</button>
+        <button type="button" class="seg-btn" data-lang="de"><span class="seg-code">DE</span> Немецкий</button>
+      </div>
+    </header>
+
+    <!-- Main Dynamic View -->
+    <main id="main-view" class="main-view"></main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav" id="bottom-nav">
+      <button type="button" class="nav-btn active" data-tab="train">
+        <span id="ico-nav-train"></span>
+        <span>Тренировка</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="dict">
+        <span id="ico-nav-dict"></span>
+        <span>Словарь</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="settings">
+        <span id="ico-nav-settings"></span>
+        <span>Настройки</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- iOS Bottom Sheet Modal -->
+  <div id="modal-backdrop" class="modal-backdrop">
+    <div id="modal-sheet" class="modal-sheet"></div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast"></div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      /* =====================================================================
+         VECTOR SVG ICONS (1.75px stroke, Apple SF Symbols / Linear style)
+         ===================================================================== */
+      const ICONS = {
+        logo: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4v16h14"/><circle cx="17" cy="6" r="2.3" fill="currentColor" stroke="none"/></svg>`,
+        train: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`,
+        dict: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>`,
+        settings: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>`,
+        layers: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>`,
+        keyboard: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M6 12h.01M10 12h.01M14 12h.01M18 12h.01M7 16h10"/></svg>`,
+        grid: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>`,
+        verbs: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>`,
+        chevRight: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>`,
+        chevLeft: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>`,
+        volume: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>`,
+        edit: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>`,
+        trash: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>`,
+        plus: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>`,
+        x: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`,
+        check: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`,
+        sun: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>`,
+        moon: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`,
+        alert: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>`,
+        bulb: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>`,
+        download: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>`,
+        upload: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>`
+      };
+
+      /* =====================================================================
+         SAFE BROWSER WRAPPERS (Zero runtime crashes in sandboxed iframes)
+         ===================================================================== */
+      const memoryStorage = {};
+      const safeStorage = {
+        get(key) {
+          try {
+            return window.localStorage.getItem(key);
+          } catch (e) {
+            return Object.prototype.hasOwnProperty.call(memoryStorage, key) ? memoryStorage[key] : null;
+          }
+        },
+        set(key, val) {
+          try {
+            window.localStorage.setItem(key, val);
+          } catch (e) {
+            memoryStorage[key] = val;
+          }
+        }
+      };
+
+      const LANG_META = {
+        cs: { name: 'Чешский', code: 'CZ', tts: 'cs-CZ' },
+        en: { name: 'Английский', code: 'EN', tts: 'en-US' },
+        de: { name: 'Немецкий', code: 'DE', tts: 'de-DE' }
+      };
+
+      function safeSpeak(text, lang) {
+        try {
+          if (typeof window === 'undefined' || !('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
+            return;
+          }
+          const clean = String(text || '').trim();
+          if (!clean) return;
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(clean);
+          u.lang = (LANG_META[lang] && LANG_META[lang].tts) || 'en-US';
+          u.rate = 0.94;
+          window.speechSynthesis.speak(u);
+        } catch (e) {
+          // Silently ignore TTS errors on restricted browsers
+        }
+      }
+
+      /* =====================================================================
+         DATA MODEL & STARTER DATASETS
+         ===================================================================== */
+      const STORAGE_KEY = 'lexis_v3_db';
+      const CS_CHARS = ['á','č','ď','é','ě','í','ň','ó','ř','š','ť','ú','ů','ý','ž'];
+      const DE_CHARS = ['ä','ö','ü','ß'];
+
+      function uid() {
+        return 'id' + Math.random().toString(36).slice(2, 9) + Date.now().toString(36).slice(-4);
+      }
+
+      function makeWord(word, translation, opts = {}) {
+        return {
+          id: uid(),
+          word,
+          translation,
+          article: opts.article || '',
+          lectureId: opts.lectureId || null,
+          mastery: 0, // 0..4 (4 dots)
+          mistakes: 0
+        };
+      }
+
+      function makeVerb(translation, f1, f2, f3) {
+        return {
+          id: uid(),
+          translation,
+          f1,
+          f2,
+          f3,
+          mastery: 0,
+          mistakes: 0
+        };
+      }
+
+      function createStarterDB() {
+        const l1 = { id: 'lec_1', name: 'Лекция 1' };
+        const l2 = { id: 'lec_2', name: 'Лекция 2' };
+        return {
+          version: 3,
+          settings: {
+            theme: 'dark',
+            autoTTS: true,
+            checkDeArticles: false,
+            batchSize: 7
+          },
+          cs: {
+            lectures: [l1, l2],
+            words: [
+              makeWord('důležitý', 'важный', { lectureId: l1.id }),
+              makeWord('požadavek', 'требование', { lectureId: l1.id }),
+              makeWord('příliš', 'слишком', { lectureId: l1.id }),
+              makeWord('využít', 'использовать', { lectureId: l1.id }),
+              makeWord('příležitost', 'возможность', { lectureId: l1.id }),
+              makeWord('překvapení', 'сюрприз', { lectureId: l1.id }),
+              makeWord('rozhodnutí', 'решение', { lectureId: l1.id }),
+              makeWord('zkušenost', 'опыт', { lectureId: l1.id }),
+              makeWord('závěrečný', 'итоговый', { lectureId: l1.id }),
+              makeWord('vysvětlit', 'объяснить', { lectureId: l1.id }),
+
+              makeWord('souviset', 'быть связанным', { lectureId: l2.id }),
+              makeWord('porovnání', 'сравнение', { lectureId: l2.id }),
+              makeWord('podmínka', 'условие', { lectureId: l2.id }),
+              makeWord('zlepšit', 'улучшить', { lectureId: l2.id }),
+              makeWord('přístup', 'подход', { lectureId: l2.id }),
+              makeWord('schopnost', 'способность', { lectureId: l2.id }),
+              makeWord('přednáška', 'лекция', { lectureId: l2.id }),
+              makeWord('zkouška', 'экзамен', { lectureId: l2.id })
+            ],
+            math: [
+              makeWord('rovnice', 'уравнение'),
+              makeWord('zlomek', 'дробь'),
+              makeWord('odmocnina', 'корень'),
+              makeWord('mocnina', 'степень'),
+              makeWord('čitatel', 'числитель'),
+              makeWord('jmenovatel', 'знаменатель'),
+              makeWord('množina', 'множество'),
+              makeWord('průnik', 'пересечение'),
+              makeWord('sjednocení', 'объединение'),
+              makeWord('nerovnice', 'неравенство')
+            ]
+          },
+          en: {
+            words: [
+              makeWord('inevitable', 'неизбежный'),
+              makeWord('sufficient', 'достаточный'),
+              makeWord('ambiguous', 'двусмысленный'),
+              makeWord('consequence', 'последствие'),
+              makeWord('implement', 'внедрять'),
+              makeWord('arbitrary', 'произвольный'),
+              makeWord('coherent', 'связный / логичный'),
+              makeWord('substantial', 'значительный')
+            ],
+            math: [
+              makeWord('equation', 'уравнение'),
+              makeWord('fraction', 'дробь'),
+              makeWord('square root', 'квадратный корень'),
+              makeWord('denominator', 'знаменатель'),
+              makeWord('numerator', 'числитель'),
+              makeWord('inequality', 'неравенство'),
+              makeWord('derivative', 'производная'),
+              makeWord('intersection', 'пересечение')
+            ],
+            verbs: [
+              makeVerb('возникать', 'arise', 'arose', 'arisen'),
+              makeVerb('запрещать', 'forbid', 'forbade', 'forbidden'),
+              makeVerb('уменьшаться', 'shrink', 'shrank', 'shrunk'),
+              makeVerb('отзывать / снимать', 'withdraw', 'withdrew', 'withdrawn'),
+              makeVerb('искать', 'seek', 'sought', 'sought'),
+              makeVerb('выбирать', 'choose', 'chose', 'chosen'),
+              makeVerb('расти', 'grow', 'grew', 'grown'),
+              makeVerb('понимать', 'understand', 'understood', 'understood')
+            ]
+          },
+          de: {
+            words: [
+              makeWord('Möglichkeit', 'возможность', { article: 'die' }),
+              makeWord('Lösung', 'решение', { article: 'die' }),
+              makeWord('Erfahrung', 'опыт', { article: 'die' }),
+              makeWord('Verhältnis', 'соотношение', { article: 'das' }),
+              makeWord('Voraussetzung', 'условие / предпосылка', { article: 'die' }),
+              makeWord('überzeugen', 'убеждать'),
+              makeWord('schließlich', 'в конце концов'),
+              makeWord('außerdem', 'кроме того')
+            ],
+            math: [
+              makeWord('Gleichung', 'уравнение', { article: 'die' }),
+              makeWord('Bruch', 'дробь', { article: 'der' }),
+              makeWord('Wurzel', 'корень', { article: 'die' }),
+              makeWord('Menge', 'множество', { article: 'die' }),
+              makeWord('Ungleichung', 'неравенство', { article: 'die' }),
+              makeWord('Nenner', 'знаменатель', { article: 'der' }),
+              makeWord('Zähler', 'числитель', { article: 'der' }),
+              makeWord('Ableitung', 'производная', { article: 'die' })
+            ],
+            verbs: [
+              makeVerb('начинать', 'beginnen', 'begann', 'hat begonnen'),
+              makeVerb('решать', 'entscheiden', 'entschied', 'hat entschieden'),
+              makeVerb('сравнивать', 'vergleichen', 'verglich', 'hat verglichen'),
+              makeVerb('расти', 'wachsen', 'wuchs', 'ist gewachsen'),
+              makeVerb('оставаться', 'bleiben', 'blieb', 'ist geblieben'),
+              makeVerb('тянуть', 'ziehen', 'zog', 'hat gezogen'),
+              makeVerb('находить', 'finden', 'fand', 'hat gefunden'),
+              makeVerb('понимать', 'verstehen', 'verstand', 'hat verstanden')
+            ]
+          }
+        };
+      }
+
+      function loadDB() {
+        try {
+          const raw = safeStorage.get(STORAGE_KEY);
+          if (!raw) {
+            const starter = createStarterDB();
+            safeStorage.set(STORAGE_KEY, JSON.stringify(starter));
+            return starter;
+          }
+          const parsed = JSON.parse(raw);
+          if (!parsed || !parsed.cs || !parsed.en || !parsed.de) return createStarterDB();
+          return parsed;
+        } catch (e) {
+          return createStarterDB();
+        }
+      }
+
+      let db = loadDB();
+      function saveDB() {
+        try {
+          safeStorage.set(STORAGE_KEY, JSON.stringify(db));
+        } catch (e) {}
+      }
+
+      /* =====================================================================
+         APPLICATION STATE & TIMERS
+         ===================================================================== */
+      const state = {
+        lang: 'cs',
+        tab: 'train',           // 'train' | 'dict' | 'settings'
+        // Train selection
+        csSection: 'lectures',  // 'lectures' | 'math'
+        csLectureId: 'lec_1',
+        otherSection: 'words',  // 'words' | 'math' | 'verbs'
+        onlyHard: false,
+        verbSubMode: 'v2v3',    // 'v2v3' | 'all3'
+        // Dictionary
+        dictSection: 'words',   // 'words' | 'math' | 'verbs'
+        dictLectureId: 'all',
+        dictFilter: 'all',      // 'all' | 'hard'
+        dictSearch: '',
+        // Active Session
+        session: null,
+        // Keyboard / Diacritics
+        shiftOn: false,
+        activeInputId: null
+      };
+
+      let sessionTimer = null;
+      let pairsInterval = null;
+      let toastTimer = null;
+
+      function clearTimers() {
+        if (sessionTimer) { clearTimeout(sessionTimer); sessionTimer = null; }
+        if (pairsInterval) { clearInterval(pairsInterval); pairsInterval = null; }
+      }
+
+      /* =====================================================================
+         HELPERS
+         ===================================================================== */
+      function esc(s) {
+        return String(s == null ? '' : s)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function stripDia(str) {
+        return String(str || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      }
+
+      function shuffle(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+        }
+        return a;
+      }
+
+      function formatTime(ms) {
+        const totalSec = Math.max(0, ms / 1000);
+        const m = Math.floor(totalSec / 60);
+        const s = (totalSec % 60).toFixed(1).padStart(4, '0');
+        return `${String(m).padStart(2, '0')}:${s}`;
+      }
+
+      function renderArt(art) {
+        if (!art) return '';
+        return `<span class="art-badge art-${esc(art)}">${esc(art)}</span>`;
+      }
+
+      function renderDots(mastery) {
+        const m = Math.max(0, Math.min(4, mastery || 0));
+        let h = '<span class="dots-4">';
+        for (let i = 1; i <= 4; i++) h += `<span class="dot-m ${i <= m ? 'on' : ''}"></span>`;
+        h += '</span>';
+        return h;
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+      }
+
+      function openModal(html) {
+        const sheet = document.getElementById('modal-sheet');
+        const backdrop = document.getElementById('modal-backdrop');
+        if (!sheet || !backdrop) return;
+        sheet.innerHTML = `<div class="sheet-handle"></div>${html}`;
+        backdrop.classList.add('open');
+      }
+
+      function closeModal() {
+        const backdrop = document.getElementById('modal-backdrop');
+        if (backdrop) backdrop.classList.remove('open');
+      }
+
+      function buildDiff(typed, expected) {
+        const tChars = Array.from(typed);
+        const eChars = Array.from(expected);
+        const len = Math.max(tChars.length, eChars.length);
+        let tHtml = '';
+        let eHtml = '';
+        for (let i = 0; i < len; i++) {
+          const tc = tChars[i] || '';
+          const ec = eChars[i] || '';
+          if (tc === ec) {
+            tHtml += `<span class="ch-ok">${esc(tc)}</span>`;
+            eHtml += `<span class="ch-ok">${esc(ec)}</span>`;
+          } else if (tc && ec && stripDia(tc.toLowerCase()) === stripDia(ec.toLowerCase())) {
+            tHtml += `<span class="ch-dia">${esc(tc)}</span>`;
+            eHtml += `<span class="ch-dia">${esc(ec)}</span>`;
+          } else {
+            if (tc) tHtml += `<span class="ch-err">${esc(tc)}</span>`;
+            if (ec) eHtml += `<span class="ch-err">${esc(ec)}</span>`;
+          }
+        }
+        return { tHtml, eHtml };
+      }
+
+      function checkSpelling(typedRaw, expectedRaw) {
+        const typed = String(typedRaw || '').trim();
+        const expected = String(expectedRaw || '').trim();
+        const tLow = typed.toLowerCase();
+        const eLow = expected.toLowerCase();
+        if (tLow === eLow) return { status: 'exact', diff: null };
+        if (stripDia(tLow) === stripDia(eLow)) {
+          return { status: 'diacritics', diff: buildDiff(typed, expected) };
+        }
+        return { status: 'error', diff: buildDiff(typed, expected) };
+      }
+
+      function getExpectedWordWithArticle(item, lang) {
+        if (lang === 'de' && db.settings.checkDeArticles && item.article) {
+          return `${item.article} ${item.word}`;
+        }
+        return item.word;
+      }
+
+      function renderDiacriticBar(lang) {
+        const chars = lang === 'cs' ? CS_CHARS : lang === 'de' ? DE_CHARS : [];
+        if (!chars.length) return '';
+        return `
+          <div class="diacritic-bar" id="diacritic-bar">
+            <button type="button" class="char-key ${state.shiftOn ? 'shift-on' : ''}" data-action="toggle-shift">⇧</button>
+            ${chars.map(c => `<button type="button" class="char-key" data-action="insert-char" data-ch="${c}">${state.shiftOn ? c.toUpperCase() : c}</button>`).join('')}
+          </div>
+        `;
+      }
+
+      function focusActiveInput() {
+        setTimeout(() => {
+          const inp = (state.activeInputId && document.getElementById(state.activeInputId))
+            || document.querySelector('#main-view input[type="text"]:not(:disabled)');
+          if (inp) {
+            state.activeInputId = inp.id || null;
+            try { inp.focus(); } catch (e) {}
+          }
+        }, 35);
+      }
+
+      function applyThemeAndLang() {
+        const theme = db.settings.theme || 'dark';
+        document.documentElement.setAttribute('data-theme', theme);
+        document.documentElement.setAttribute('data-lang', state.lang);
+        const meta = document.getElementById('meta-theme-color');
+        if (meta) meta.setAttribute('content', theme === 'dark' ? '#09090B' : '#F2F2F7');
+        const btn = document.getElementById('theme-toggle-btn');
+        if (btn) btn.innerHTML = theme === 'dark' ? ICONS.sun : ICONS.moon;
+      }
+
+      function updateHeaderMastery() {
+        const d = db[state.lang];
+        const all = [...d.words, ...d.math, ...(d.verbs || [])];
+        const el = document.getElementById('header-mastery');
+        if (!el) return;
+        if (!all.length) { el.textContent = '0% освоено'; return; }
+        const sum = all.reduce((acc, x) => acc + Math.min(4, x.mastery || 0), 0);
+        const pct = Math.round((sum / (all.length * 4)) * 100);
+        el.textContent = `${pct}% освоено`;
+      }
+
+      /* =====================================================================
+         SECTION DATA ACCESS
+         ===================================================================== */
+      function ensureValidSelection() {
+        if (state.lang === 'cs') {
+          if (!db.cs.lectures.length) {
+            db.cs.lectures.push({ id: 'lec_1', name: 'Лекция 1' });
+          }
+          if (!db.cs.lectures.some(l => l.id === state.csLectureId)) {
+            state.csLectureId = db.cs.lectures[0].id;
+          }
+        }
+      }
+
+      function getActiveTrainItems() {
+        ensureValidSelection();
+        const lang = state.lang;
+        let items = [];
+        if (lang === 'cs') {
+          items = state.csSection === 'math'
+            ? db.cs.math
+            : db.cs.words.filter(w => w.lectureId === state.csLectureId);
+        } else {
+          items = state.otherSection === 'math'
+            ? db[lang].math
+            : state.otherSection === 'verbs'
+              ? db[lang].verbs
+              : db[lang].words;
+        }
+        return items;
+      }
+
+      function getAllWordsInLang(lang) {
+        return [...db[lang].words, ...db[lang].math];
+      }
+
+      /* =====================================================================
+         TRAIN TAB: LAUNCHER
+         ===================================================================== */
+      function renderTrainLauncher() {
+        ensureValidSelection();
+        const lang = state.lang;
+        const allItems = getActiveTrainItems();
+        const filtered = state.onlyHard ? allItems.filter(x => (x.mistakes || 0) > 0) : allItems;
+        const masteredCount = allItems.filter(x => (x.mastery || 0) >= 4).length;
+        const hardCount = allItems.filter(x => (x.mistakes || 0) > 0).length;
+        const isVerbSection = lang !== 'cs' && state.otherSection === 'verbs';
+        const batchSize = db.settings.batchSize || 7;
+
+        let subNavHtml = '';
+        if (lang === 'cs') {
+          subNavHtml = `
+            <div class="segmented" style="grid-template-columns:1fr 1fr;margin-bottom:12px;">
+              <button type="button" class="seg-btn ${state.csSection === 'lectures' ? 'active' : ''}" data-action="set-cs-sec" data-val="lectures">Лекции</button>
+              <button type="button" class="seg-btn ${state.csSection === 'math' ? 'active' : ''}" data-action="set-cs-sec" data-val="math">Математика</button>
+            </div>
+            ${state.csSection === 'lectures' ? `
+              <div class="pills-scroll" style="margin-bottom:14px;">
+                ${db.cs.lectures.map(l => {
+                  const cnt = db.cs.words.filter(w => w.lectureId === l.id).length;
+                  return `<button type="button" class="pill ${state.csLectureId === l.id ? 'active' : ''}" data-action="set-cs-lec" data-id="${esc(l.id)}">${esc(l.name)} <span class="pill-count">${cnt}</span></button>`;
+                }).join('')}
+                <button type="button" class="pill" data-action="open-lec-modal">${ICONS.plus} Лекция</button>
+                <button type="button" class="pill" data-action="open-lec-modal" data-id="${esc(state.csLectureId)}">${ICONS.edit}</button>
+              </div>
+            ` : ''}
+          `;
+        } else {
+          subNavHtml = `
+            <div class="segmented" style="margin-bottom:14px;">
+              <button type="button" class="seg-btn ${state.otherSection === 'words' ? 'active' : ''}" data-action="set-other-sec" data-val="words">Слова</button>
+              <button type="button" class="seg-btn ${state.otherSection === 'math' ? 'active' : ''}" data-action="set-other-sec" data-val="math">Математика</button>
+              <button type="button" class="seg-btn ${state.otherSection === 'verbs' ? 'active' : ''}" data-action="set-other-sec" data-val="verbs">Глаголы</button>
+            </div>
+          `;
+        }
+
+        return `
+          ${subNavHtml}
+
+          <div class="card">
+            <div class="row-between">
+              <div>
+                <div class="section-title" style="margin-bottom:2px;">Прогресс раздела</div>
+                <div style="font-size:13px;color:var(--text-secondary);">Готово к тренировке: <strong class="tabular" style="color:var(--text-primary);">${filtered.length}</strong></div>
+              </div>
+              <div class="row" style="gap:8px;">
+                <span style="font-size:12px;color:var(--text-secondary);">Только сложные</span>
+                <button type="button" class="switch ${state.onlyHard ? 'on' : ''}" data-action="toggle-only-hard" aria-label="Только сложные"></button>
+              </div>
+            </div>
+
+            <div class="progress-stats">
+              <div class="stat-box">
+                <div class="stat-val">${allItems.length}</div>
+                <div class="stat-lbl">Всего</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-val" style="color:var(--success);">${masteredCount}</div>
+                <div class="stat-lbl">Освоено</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-val" style="color:${hardCount ? 'var(--warning)' : 'var(--text-primary)'};">${hardCount}</div>
+                <div class="stat-lbl">Повторить</div>
+              </div>
+            </div>
+
+            <div style="margin-top:14px;">
+              <div class="section-title">Размер пачки</div>
+              <div class="pills">
+                ${[5, 7, 10, 999].map(sz => `
+                  <button type="button" class="pill ${batchSize === sz ? 'active' : ''}" data-action="set-batch" data-val="${sz}">${sz === 999 ? 'Все' : sz + ' слов'}</button>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+
+          <div class="section-title" style="margin-left:4px;">Режимы</div>
+          <div class="mode-list">
+            ${!isVerbSection ? `
+              <button type="button" class="mode-card" data-action="start-mode" data-mode="intensive">
+                <div class="mode-icon">${ICONS.layers}</div>
+                <div class="mode-body">
+                  <div class="mode-name">Интенсив</div>
+                  <div class="mode-desc">4 этапа до полного усвоения: знакомство, выбор, сборка по буквам и ввод по памяти.</div>
+                </div>
+                <span class="mode-arrow">${ICONS.chevRight}</span>
+              </button>
+
+              <button type="button" class="mode-card" data-action="start-mode" data-mode="spelling">
+                <div class="mode-icon">${ICONS.keyboard}</div>
+                <div class="mode-body">
+                  <div class="mode-name">Правописание</div>
+                  <div class="mode-desc">Отработка орфографии и диакритики до двух безошибочных вводов подряд.</div>
+                </div>
+                <span class="mode-arrow">${ICONS.chevRight}</span>
+              </button>
+
+              <button type="button" class="mode-card" data-action="start-mode" data-mode="pairs">
+                <div class="mode-icon">${ICONS.grid}</div>
+                <div class="mode-body">
+                  <div class="mode-name">Быстрые пары</div>
+                  <div class="mode-desc">Сопоставление слов и переводов на время для скорости узнавания.</div>
+                </div>
+                <span class="mode-arrow">${ICONS.chevRight}</span>
+              </button>
+            ` : ''}
+
+            ${lang !== 'cs' ? `
+              <button type="button" class="mode-card" data-action="start-mode" data-mode="verbs">
+                <div class="mode-icon">${ICONS.verbs}</div>
+                <div class="mode-body">
+                  <div class="mode-name">Формы глаголов</div>
+                  <div class="mode-desc">${lang === 'de' ? 'Infinitiv, Präteritum и Perfekt с независимой проверкой каждой формы.' : 'V1, V2 и V3 с независимой проверкой каждой формы.'}</div>
+                </div>
+                <span class="mode-arrow">${ICONS.chevRight}</span>
+              </button>
+            ` : ''}
+          </div>
+        `;
+      }
+
+      /* =====================================================================
+         START TRAINING SESSION
+         ===================================================================== */
+      function startMode(mode, customItems = null) {
+        clearTimers();
+        const lang = state.lang;
+
+        let sourceItems = customItems;
+        if (!sourceItems) {
+          if (mode === 'verbs') {
+            if (lang === 'cs') return;
+            sourceItems = db[lang].verbs;
+          } else {
+            sourceItems = getActiveTrainItems();
+          }
+          if (state.onlyHard) {
+            sourceItems = sourceItems.filter(x => (x.mistakes || 0) > 0);
+          }
+        }
+
+        if (!sourceItems.length) {
+          showToast('Нет слов для выбранного фильтра');
+          return;
+        }
+
+        const batchSize = db.settings.batchSize || 7;
+        const prioritized = shuffle(sourceItems).sort((a, b) => (a.mastery || 0) - (b.mastery || 0));
+        const batch = prioritized.slice(0, Math.min(batchSize, prioritized.length));
+
+        if (mode === 'intensive') {
+          const entries = batch.map(item => ({ item, stage: 1, done: false }));
+          state.session = {
+            mode: 'intensive',
+            lang,
+            entries,
+            queue: entries.map((_, i) => i),
+            locked: false,
+            startTime: performance.now(),
+            totalChecks: 0,
+            correctChecks: 0,
+            hardIds: new Set(),
+            // Step state
+            options: [],
+            pickedOptionId: null,
+            tiles: [],
+            pickedTileIndices: [],
+            feedback: null,
+            mustRetype: false,
+            typed: '',
+            finished: false,
+            elapsedMs: 0
+          };
+          prepareIntensiveStep();
+        } else if (mode === 'spelling') {
+          const entries = batch.map(item => ({ item, streak: 0, done: false }));
+          state.session = {
+            mode: 'spelling',
+            lang,
+            entries,
+            queue: entries.map((_, i) => i),
+            locked: false,
+            startTime: performance.now(),
+            totalChecks: 0,
+            correctChecks: 0,
+            hardIds: new Set(),
+            hintLen: 0,
+            feedback: null,
+            mustRetype: false,
+            typed: '',
+            finished: false,
+            elapsedMs: 0
+          };
+        } else if (mode === 'pairs') {
+          const subset = shuffle(sourceItems).slice(0, Math.min(6, sourceItems.length));
+          state.session = {
+            mode: 'pairs',
+            lang,
+            items: subset,
+            left: shuffle(subset),
+            right: shuffle(subset),
+            selLeft: null,
+            selRight: null,
+            matched: new Set(),
+            wrongPair: null,
+            locked: false,
+            combo: 0,
+            totalClicks: 0,
+            mistakes: 0,
+            startTime: performance.now(),
+            elapsedMs: 0,
+            finished: false
+          };
+          pairsInterval = setInterval(() => {
+            if (!state.session || state.session.mode !== 'pairs' || state.session.finished) {
+              clearTimers();
+              return;
+            }
+            const tEl = document.getElementById('pairs-timer');
+            if (tEl) tEl.textContent = formatTime(performance.now() - state.session.startTime);
+          }, 100);
+        } else if (mode === 'verbs') {
+          const entries = batch.map(item => ({ item, done: false }));
+          state.session = {
+            mode: 'verbs',
+            lang,
+            entries,
+            queue: entries.map((_, i) => i),
+            locked: false,
+            startTime: performance.now(),
+            totalChecks: 0,
+            correctChecks: 0,
+            hardIds: new Set(),
+            inputs: ['', '', ''],
+            results: null,
+            finished: false,
+            elapsedMs: 0
+          };
+        }
+
+        render();
+        focusActiveInput();
+      }
+
+      function exitSession() {
+        clearTimers();
+        state.session = null;
+        render();
+      }
+
+      function requeue(queue, idx, offset = 2) {
+        const pos = Math.min(queue.length, offset);
+        queue.splice(pos, 0, idx);
+      }
+
+      /* =====================================================================
+         MODE 1: INTENSIVE (4 STAGES)
+         ===================================================================== */
+      function prepareIntensiveStep() {
+        const s = state.session;
+        if (!s) return;
+        if (!s.queue.length) {
+          s.finished = true;
+          s.elapsedMs = performance.now() - s.startTime;
+          return;
+        }
+        const entry = s.entries[s.queue[0]];
+        if (!entry) {
+          s.finished = true;
+          s.elapsedMs = performance.now() - s.startTime;
+          return;
+        }
+
+        s.locked = false;
+        s.pickedOptionId = null;
+        s.feedback = null;
+        s.mustRetype = false;
+        s.typed = '';
+        s.pickedTileIndices = [];
+
+        if (entry.stage === 1 && db.settings.autoTTS) {
+          const it = entry.item;
+          safeSpeak((it.article ? it.article + ' ' : '') + it.word, s.lang);
+        }
+
+        if (entry.stage === 2) {
+          // Safe distractor selection (no infinite loops even with <4 words)
+          const sameSection = getActiveTrainItems().filter(x => x.id !== entry.item.id);
+          const distractors = [];
+          const usedIds = new Set([entry.item.id]);
+
+          for (const cand of shuffle(sameSection)) {
+            if (distractors.length >= 3) break;
+            if (!usedIds.has(cand.id)) {
+              usedIds.add(cand.id);
+              distractors.push(cand);
+            }
+          }
+          if (distractors.length < 3) {
+            for (const cand of shuffle(getAllWordsInLang(s.lang))) {
+              if (distractors.length >= 3) break;
+              if (!usedIds.has(cand.id)) {
+                usedIds.add(cand.id);
+                distractors.push(cand);
+              }
+            }
+          }
+          s.options = shuffle([entry.item, ...distractors]);
+        }
+
+        if (entry.stage === 3) {
+          // Build letter tiles cleanly; spaces are shown as automatic dividers
+          const chars = Array.from(entry.item.word);
+          const nonSpace = [];
+          chars.forEach((ch, idx) => {
+            if (ch !== ' ') nonSpace.push({ tid: idx, ch });
+          });
+          s.tiles = shuffle(nonSpace);
+          s.pickedTileIndices = [];
+        }
+      }
+
+      function renderIntensive() {
+        const s = state.session;
+        if (s.finished) return renderSummary(s, 'Интенсив завершён');
+
+        const doneCount = s.entries.filter(e => e.done).length;
+        const total = s.entries.length;
+        const pct = Math.round((doneCount / total) * 100);
+        const entry = s.entries[s.queue[0]];
+        if (!entry) return renderSummary(s, 'Интенсив завершён');
+        const item = entry.item;
+
+        const stageTitles = {
+          1: 'Этап 1 из 4 · Знакомство',
+          2: 'Этап 2 из 4 · Выбор перевода',
+          3: 'Этап 3 из 4 · Сборка по буквам',
+          4: 'Этап 4 из 4 · Ввод по памяти'
+        };
+
+        let body = '';
+
+        /* Stage 1: Intro + Copy */
+        if (entry.stage === 1) {
+          state.activeInputId = 'int-input';
+          body = `
+            <div class="row-between" style="margin-bottom:4px;">
+              <div class="word-hero" style="margin:0;">${renderArt(item.article)}${esc(item.word)}</div>
+              <button type="button" class="icon-btn" data-action="speak-current">${ICONS.volume}</button>
+            </div>
+            <div class="word-sub">${esc(item.translation)}</div>
+
+            <label class="field-label">Введите слово один раз, глядя на образец:</label>
+            <input id="int-input" type="text" class="input mono" value="${esc(s.typed)}" placeholder="${esc(item.word)}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+            ${renderDiacriticBar(s.lang)}
+            ${renderFeedbackBox(s, item)}
+            <button type="button" class="btn btn-primary" data-action="submit-int-1">Продолжить</button>
+          `;
+        }
+
+        /* Stage 2: Multiple Choice */
+        else if (entry.stage === 2) {
+          body = `
+            <div class="field-label">Выберите правильное слово:</div>
+            <div class="word-hero" style="margin-bottom:16px;">${esc(item.translation)}</div>
+
+            <div class="choice-list">
+              ${s.options.map((opt, i) => {
+                let cls = '';
+                if (s.pickedOptionId) {
+                  if (opt.id === item.id) cls = 'is-correct';
+                  else if (opt.id === s.pickedOptionId) cls = 'is-wrong';
+                }
+                return `
+                  <button type="button" class="choice-btn ${cls}" data-action="pick-choice" data-id="${esc(opt.id)}" ${s.locked || s.pickedOptionId ? 'disabled' : ''}>
+                    <span class="choice-num">${i + 1}</span>
+                    <span style="flex:1;">${renderArt(opt.article)}${esc(opt.word)}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            ${s.mustRetype ? renderRetypeBlock(s, item) : ''}
+          `;
+        }
+
+        /* Stage 3: Letter Builder */
+        else if (entry.stage === 3) {
+          const targetChars = Array.from(item.word);
+          const spacePositions = new Set();
+          let nonSpaceIdx = 0;
+          targetChars.forEach(ch => {
+            if (ch === ' ') spacePositions.add(nonSpaceIdx);
+            else nonSpaceIdx++;
+          });
+
+          let slotsHtml = '';
+          if (!s.pickedTileIndices.length) {
+            slotsHtml = `<span style="color:var(--text-muted);font-size:13px;">Нажимайте на буквы ниже...</span>`;
+          } else {
+            s.pickedTileIndices.forEach((tileIdx, pos) => {
+              if (spacePositions.has(pos)) slotsHtml += `<span class="space-divider"></span>`;
+              const t = s.tiles[tileIdx];
+              if (t) {
+                slotsHtml += `<button type="button" class="letter-tile placed" data-action="unpick-tile" data-idx="${pos}">${esc(t.ch)}</button>`;
+              }
+            });
+          }
+
+          body = `
+            <div class="field-label">Соберите слово по буквам:</div>
+            <div class="word-hero" style="font-size:22px;margin-bottom:12px;">${esc(item.translation)}</div>
+            ${s.lang === 'de' && item.article ? `<div style="margin-bottom:10px;">${renderArt(item.article)}</div>` : ''}
+
+            ${!s.mustRetype ? `
+              <div class="slot-box">${slotsHtml}</div>
+              <div class="tile-pool">
+                ${s.tiles.map((t, i) => {
+                  const used = s.pickedTileIndices.includes(i);
+                  return `<button type="button" class="letter-tile ${used ? 'used' : ''}" data-action="pick-tile" data-idx="${i}">${esc(t.ch)}</button>`;
+                }).join('')}
+              </div>
+              <div class="row">
+                <button type="button" class="btn btn-secondary btn-sm" data-action="tile-backspace">⌫</button>
+                <button type="button" class="btn btn-secondary btn-sm" data-action="tile-reset">Сбросить</button>
+                <button type="button" class="btn btn-primary" style="flex:1;" data-action="submit-int-3" ${!s.pickedTileIndices.length ? 'disabled' : ''}>Проверить</button>
+              </div>
+            ` : renderRetypeBlock(s, item)}
+          `;
+        }
+
+        /* Stage 4: Strict Recall */
+        else if (entry.stage === 4) {
+          state.activeInputId = 'int-input';
+          const showArtHint = s.lang === 'de' && item.article && !db.settings.checkDeArticles;
+          const expected = getExpectedWordWithArticle(item, s.lang);
+          body = `
+            <div class="field-label">Введите слово по памяти:</div>
+            <div class="word-hero" style="font-size:23px;margin-bottom:10px;">${esc(item.translation)}</div>
+            ${showArtHint ? `<div style="margin-bottom:10px;">${renderArt(item.article)}</div>` : ''}
+
+            <input id="int-input" type="text" class="input mono" value="${esc(s.typed)}" placeholder="${s.lang === 'de' && db.settings.checkDeArticles && item.article ? 'артикль + слово...' : 'Введите слово...'}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+            ${renderDiacriticBar(s.lang)}
+            ${renderFeedbackBox(s, item, expected)}
+            <button type="button" class="btn btn-primary" data-action="submit-int-4">${s.mustRetype ? 'Закрепить написание' : 'Проверить'}</button>
+          `;
+        }
+
+        return `
+          <div class="session-bar">
+            <button type="button" class="btn btn-ghost" style="padding-left:0;" data-action="exit-session">${ICONS.chevLeft} Назад</button>
+            <span class="tabular" style="font-size:13px;color:var(--text-secondary);font-weight:600;">Освоено ${doneCount} из ${total}</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+
+          <div class="card">
+            <div class="stage-strip">
+              ${[1,2,3,4].map(n => `<div class="stage-seg ${n < entry.stage ? 'done' : n === entry.stage ? 'active' : ''}"></div>`).join('')}
+            </div>
+            <div class="stage-label">
+              <span>${stageTitles[entry.stage]}</span>
+            </div>
+            ${body}
+          </div>
+        `;
+      }
+
+      function renderRetypeBlock(s, item) {
+        state.activeInputId = 'retype-input';
+        const expected = getExpectedWordWithArticle(item, s.lang);
+        return `
+          ${renderFeedbackBox(s, item, expected)}
+          <label class="field-label">Закрепите верное написание:</label>
+          <input id="retype-input" type="text" class="input mono" value="${esc(s.typed)}" placeholder="${esc(expected)}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+          ${renderDiacriticBar(s.lang)}
+          <button type="button" class="btn btn-primary" data-action="submit-retype">Продолжить</button>
+        `;
+      }
+
+      function renderFeedbackBox(s, item, expectedOverride = null) {
+        if (!s.feedback) return '';
+        const fb = s.feedback;
+        const expected = expectedOverride || item.word;
+        if (fb.status === 'exact') {
+          return `
+            <div class="feedback-box fb-ok">
+              <div class="row-between">
+                <strong style="color:var(--success);font-size:13px;">Верно</strong>
+                <button type="button" class="icon-btn" data-action="speak-current">${ICONS.volume}</button>
+              </div>
+              <div class="diff-line" style="color:var(--success);">${renderArt(item.article)}${esc(item.word)}</div>
+            </div>
+          `;
+        }
+        const isDia = fb.status === 'diacritics';
+        return `
+          <div class="feedback-box ${isDia ? 'fb-dia' : 'fb-err'} shake">
+            <div class="row-between">
+              <strong style="color:${isDia ? 'var(--warning)' : 'var(--danger)'};font-size:13px;">
+                ${isDia ? 'Ошибка в диакритике' : 'Неверное написание'}
+              </strong>
+              <button type="button" class="icon-btn" data-action="speak-current">${ICONS.volume}</button>
+            </div>
+            ${fb.diff ? `
+              <div style="font-size:11.5px;color:var(--text-secondary);margin-top:6px;">Ваш ответ:</div>
+              <div class="diff-line">${fb.diff.tHtml}</div>
+              <div style="font-size:11.5px;color:var(--text-secondary);">Правильно:</div>
+              <div class="diff-line">${fb.diff.eHtml}</div>
+            ` : `
+              <div style="font-size:11.5px;color:var(--text-secondary);margin-top:6px;">Правильно:</div>
+              <div class="diff-line">${renderArt(item.article)}${esc(expected)}</div>
+            `}
+            ${s.mustRetype ? `<div class="retype-note">${ICONS.alert} Перепечатайте слово верно, чтобы двигаться дальше</div>` : ''}
+          </div>
+        `;
+      }
+
+      function advanceIntensive(success, rollback = false) {
+        const s = state.session;
+        if (!s || !s.queue.length) return;
+        const idx = s.queue.shift();
+        const entry = s.entries[idx];
+        if (!entry) return;
+
+        if (success) {
+          if (entry.stage >= 4) {
+            entry.done = true;
+            entry.item.mastery = Math.min(4, (entry.item.mastery || 0) + 1);
+            saveDB();
+          } else {
+            entry.stage += 1;
+            requeue(s.queue, idx, 2);
+          }
+        } else {
+          if (rollback) {
+            entry.stage = Math.max(2, entry.stage - 1);
+          }
+          requeue(s.queue, idx, 2);
+        }
+
+        prepareIntensiveStep();
+        render();
+        focusActiveInput();
+      }
+
+      /* =====================================================================
+         MODE 2: SPELLING (2× CLEAN STREAK)
+         ===================================================================== */
+      function renderSpelling() {
+        const s = state.session;
+        if (s.finished) return renderSummary(s, 'Правописание завершено');
+
+        const doneCount = s.entries.filter(e => e.done).length;
+        const total = s.entries.length;
+        const pct = Math.round((doneCount / total) * 100);
+        const entry = s.entries[s.queue[0]];
+        if (!entry) return renderSummary(s, 'Правописание завершено');
+        const item = entry.item;
+        const expected = getExpectedWordWithArticle(item, s.lang);
+        const chars = Array.from(expected);
+        const hintStr = s.hintLen > 0 ? chars.slice(0, s.hintLen).join('') + '•'.repeat(Math.max(0, chars.length - s.hintLen)) : '';
+        state.activeInputId = 'sp-input';
+
+        return `
+          <div class="session-bar">
+            <button type="button" class="btn btn-ghost" style="padding-left:0;" data-action="exit-session">${ICONS.chevLeft} Назад</button>
+            <span class="tabular" style="font-size:13px;color:var(--text-secondary);font-weight:600;">Освоено ${doneCount}/${total} · Серия ${entry.streak}/2</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+
+          <div class="card">
+            <div class="row-between" style="margin-bottom:8px;">
+              <span class="section-title" style="margin:0;">Правописание</span>
+              <button type="button" class="btn btn-ghost btn-sm" data-action="sp-hint">${ICONS.bulb} Подсказка</button>
+            </div>
+
+            <div class="word-hero" style="font-size:23px;margin-bottom:8px;">${esc(item.translation)}</div>
+            ${s.lang === 'de' && item.article && !db.settings.checkDeArticles ? `<div style="margin-bottom:10px;">${renderArt(item.article)}</div>` : ''}
+            ${hintStr ? `<div class="mono" style="font-size:14px;color:var(--accent);margin-bottom:10px;">${esc(hintStr)}</div>` : ''}
+
+            <input id="sp-input" type="text" class="input mono" value="${esc(s.typed)}" placeholder="Введите слово..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+            ${renderDiacriticBar(s.lang)}
+            ${renderFeedbackBox(s, item, expected)}
+            <button type="button" class="btn btn-primary" data-action="submit-spelling">${s.mustRetype ? 'Закрепить написание' : 'Проверить'}</button>
+          </div>
+        `;
+      }
+
+      /* =====================================================================
+         MODE 3: FAST PAIRS
+         ===================================================================== */
+      function renderPairs() {
+        const s = state.session;
+        if (s.finished) {
+          const acc = s.totalClicks ? Math.round(((s.totalClicks - s.mistakes) / s.totalClicks) * 100) : 100;
+          return `
+            <div class="card" style="text-align:center;padding:28px 20px;">
+              <div style="width:48px;height:48px;border-radius:14px;background:var(--success-bg);border:1px solid var(--success-border);color:var(--success);display:inline-flex;align-items:center;justify-content:center;margin-bottom:14px;">${ICONS.check}</div>
+              <h2 style="margin:0 0 6px;font-size:20px;letter-spacing:-0.02em;">Раунд завершён</h2>
+              <p style="margin:0 0 18px;color:var(--text-secondary);font-size:14px;">
+                Время: <strong class="mono" style="color:var(--text-primary);">${formatTime(s.elapsedMs)}</strong> · Точность: <strong class="mono" style="color:var(--success);">${acc}%</strong>
+              </p>
+              <div class="row">
+                <button type="button" class="btn btn-secondary" style="flex:1;" data-action="exit-session">К тренировке</button>
+                <button type="button" class="btn btn-primary" style="flex:1;" data-action="start-mode" data-mode="pairs">Ещё раунд</button>
+              </div>
+            </div>
+          `;
+        }
+
+        const pct = Math.round((s.matched.size / s.items.length) * 100);
+        return `
+          <div class="session-bar">
+            <button type="button" class="btn btn-ghost" style="padding-left:0;" data-action="exit-session">${ICONS.chevLeft} Назад</button>
+            <span class="tabular" style="font-size:13px;color:var(--text-secondary);font-weight:600;">
+              Комбо <strong style="color:var(--accent);">${s.combo}×</strong> · <strong id="pairs-timer" class="mono" style="color:var(--text-primary);">${formatTime(performance.now() - s.startTime)}</strong>
+            </span>
+          </div>
+          <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+
+          <div class="card">
+            <div class="section-title" style="margin-bottom:12px;">Соедините пары</div>
+            <div class="pairs-grid">
+              <div class="pairs-col">
+                ${s.left.map(it => {
+                  const matched = s.matched.has(it.id);
+                  const selected = s.selLeft === it.id;
+                  const wrong = s.wrongPair && s.wrongPair[0] === it.id;
+                  return `<button type="button" class="pair-card ${matched ? 'matched' : selected ? 'selected' : wrong ? 'wrong' : ''}" data-action="tap-pair" data-side="L" data-id="${esc(it.id)}"><span>${renderArt(it.article)}${esc(it.word)}</span></button>`;
+                }).join('')}
+              </div>
+              <div class="pairs-col">
+                ${s.right.map(it => {
+                  const matched = s.matched.has(it.id);
+                  const selected = s.selRight === it.id;
+                  const wrong = s.wrongPair && s.wrongPair[1] === it.id;
+                  return `<button type="button" class="pair-card ${matched ? 'matched' : selected ? 'selected' : wrong ? 'wrong' : ''}" data-action="tap-pair" data-side="R" data-id="${esc(it.id)}"><span>${esc(it.translation)}</span></button>`;
+                }).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      /* =====================================================================
+         MODE 4: VERB FORMS (EN & DE)
+         ===================================================================== */
+      function renderVerbs() {
+        const s = state.session;
+        if (s.finished) return renderSummary(s, 'Формы глаголов пройдены');
+
+        const doneCount = s.entries.filter(e => e.done).length;
+        const total = s.entries.length;
+        const pct = Math.round((doneCount / total) * 100);
+        const entry = s.entries[s.queue[0]];
+        if (!entry) return renderSummary(s, 'Формы глаголов пройдены');
+        const item = entry.item;
+        const isDe = s.lang === 'de';
+        const labels = isDe
+          ? ['Infinitiv', 'Präteritum', 'Perfekt']
+          : ['Infinitive (V1)', 'Past Simple (V2)', 'Past Participle (V3)'];
+        const expected = [item.f1, item.f2, item.f3];
+
+        return `
+          <div class="session-bar">
+            <button type="button" class="btn btn-ghost" style="padding-left:0;" data-action="exit-session">${ICONS.chevLeft} Назад</button>
+            <span class="tabular" style="font-size:13px;color:var(--text-secondary);font-weight:600;">Освоено ${doneCount} из ${total}</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+
+          <div class="segmented" style="grid-template-columns:1fr 1fr;margin-bottom:14px;">
+            <button type="button" class="seg-btn ${state.verbSubMode === 'v2v3' ? 'active' : ''}" data-action="set-verb-sub" data-val="v2v3">2-я и 3-я формы</button>
+            <button type="button" class="seg-btn ${state.verbSubMode === 'all3' ? 'active' : ''}" data-action="set-verb-sub" data-val="all3">Все 3 формы</button>
+          </div>
+
+          <div class="card">
+            <div class="row-between" style="margin-bottom:12px;">
+              <div>
+                <div class="field-label" style="margin-bottom:2px;">Глагол</div>
+                <div class="word-hero" style="font-size:22px;margin:0;">${esc(item.translation)}</div>
+              </div>
+              ${s.results ? `<button type="button" class="icon-btn" data-action="speak-current">${ICONS.volume}</button>` : ''}
+            </div>
+
+            ${[0,1,2].map(i => {
+              const lockedFirst = i === 0 && state.verbSubMode === 'v2v3';
+              const val = lockedFirst ? item.f1 : s.inputs[i];
+              const res = s.results ? s.results[i] : null;
+              let borderStyle = '';
+              if (res) borderStyle = res.status === 'exact' ? 'border-color:var(--success);' : 'border-color:var(--danger);';
+              return `
+                <div class="field-group">
+                  <label class="field-label">${labels[i]}</label>
+                  <input id="verb-in-${i}" type="text" class="input mono" style="${borderStyle}${lockedFirst ? 'opacity:0.65;' : ''}" value="${esc(val)}" placeholder="${labels[i]}" ${lockedFirst ? 'disabled' : ''} autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+                  ${res && res.status !== 'exact' ? `<div class="mono" style="font-size:12.5px;color:var(--danger);margin-top:4px;">Правильно: <strong>${esc(expected[i])}</strong></div>` : ''}
+                </div>
+              `;
+            }).join('')}
+
+            ${isDe ? renderDiacriticBar('de') : ''}
+
+            ${!s.results ? `
+              <button type="button" class="btn btn-primary" data-action="submit-verbs">Проверить</button>
+            ` : `
+              <button type="button" class="btn btn-primary" data-action="next-verb">Далее</button>
+            `}
+          </div>
+        `;
+      }
+
+      /* =====================================================================
+         SUMMARY SCREEN
+         ===================================================================== */
+      function renderSummary(s, title) {
+        const acc = s.totalChecks ? Math.round((s.correctChecks / s.totalChecks) * 100) : 100;
+        const hardItems = s.entries.map(e => e.item).filter(it => s.hardIds.has(it.id));
+        return `
+          <div class="card" style="text-align:center;padding:28px 20px;">
+            <div style="width:48px;height:48px;border-radius:14px;background:var(--success-bg);border:1px solid var(--success-border);color:var(--success);display:inline-flex;align-items:center;justify-content:center;margin-bottom:14px;">${ICONS.check}</div>
+            <h2 style="margin:0 0 6px;font-size:20px;letter-spacing:-0.02em;">${title}</h2>
+            <p style="margin:0 0 18px;color:var(--text-secondary);font-size:14px;">
+              Точность: <strong class="mono" style="color:var(--success);">${acc}%</strong> · Время: <strong class="mono" style="color:var(--text-primary);">${formatTime(s.elapsedMs)}</strong>
+            </p>
+
+            ${hardItems.length ? `
+              <div style="text-align:left;background:var(--bg-card-2);border:1px solid var(--border);border-radius:14px;padding:12px 14px;margin-bottom:16px;">
+                <div class="section-title" style="margin-bottom:6px;">Сложные слова (${hardItems.length})</div>
+                ${hardItems.map(it => `
+                  <div class="row-between" style="padding:4px 0;font-size:13.5px;">
+                    <span style="font-weight:600;">${it.word ? renderArt(it.article) + esc(it.word) : esc(it.f1 + ' / ' + it.f2)}</span>
+                    <span style="color:var(--text-secondary);">${esc(it.translation)}</span>
+                  </div>
+                `).join('')}
+              </div>
+            ` : ''}
+
+            <div class="row">
+              <button type="button" class="btn btn-secondary" style="flex:1;" data-action="exit-session">К тренировке</button>
+              ${hardItems.length
+                ? `<button type="button" class="btn btn-primary" style="flex:1;" data-action="repeat-hard">Повторить сложные</button>`
+                : `<button type="button" class="btn btn-primary" style="flex:1;" data-action="start-mode" data-mode="${s.mode}">Ещё раунд</button>`
+              }
+            </div>
+          </div>
+        `;
+      }
+
+      /* =====================================================================
+         DICTIONARY TAB
+         ===================================================================== */
+      function renderDictTab() {
+        const lang = state.lang;
+        if (lang === 'cs' && state.dictSection === 'verbs') state.dictSection = 'words';
+
+        const list = getFilteredDictItems();
+
+        return `
+          <div class="row-between" style="margin-bottom:12px;">
+            <div class="pills">
+              <button type="button" class="pill ${state.dictSection === 'words' ? 'active' : ''}" data-action="dict-sec" data-val="words">${lang === 'cs' ? 'Лекции' : 'Слова'}</button>
+              <button type="button" class="pill ${state.dictSection === 'math' ? 'active' : ''}" data-action="dict-sec" data-val="math">Математика</button>
+              ${lang !== 'cs' ? `<button type="button" class="pill ${state.dictSection === 'verbs' ? 'active' : ''}" data-action="dict-sec" data-val="verbs">Глаголы</button>` : ''}
+            </div>
+          </div>
+
+          ${lang === 'cs' && state.dictSection === 'words' ? `
+            <div class="pills-scroll" style="margin-bottom:12px;">
+              <button type="button" class="pill ${state.dictLectureId === 'all' ? 'active' : ''}" data-action="dict-lec" data-id="all">Все</button>
+              ${db.cs.lectures.map(l => `<button type="button" class="pill ${state.dictLectureId === l.id ? 'active' : ''}" data-action="dict-lec" data-id="${esc(l.id)}">${esc(l.name)}</button>`).join('')}
+              <button type="button" class="pill" data-action="open-lec-modal">${ICONS.plus} Лекция</button>
+            </div>
+          ` : ''}
+
+          <div class="row" style="margin-bottom:10px;">
+            <input id="dict-search" type="text" class="input" style="padding:10px 13px;font-size:14px;" placeholder="Поиск по слову или переводу..." value="${esc(state.dictSearch)}" />
+          </div>
+
+          <div class="row-between" style="margin-bottom:14px;">
+            <div class="pills">
+              <button type="button" class="pill ${state.dictFilter === 'all' ? 'active' : ''}" data-action="dict-filter" data-val="all">Все</button>
+              <button type="button" class="pill ${state.dictFilter === 'hard' ? 'active' : ''}" data-action="dict-filter" data-val="hard">Сложные</button>
+            </div>
+            <div class="row" style="gap:6px;">
+              <button type="button" class="btn btn-secondary btn-sm" data-action="open-bulk">Импорт</button>
+              <button type="button" class="btn btn-primary btn-sm" style="width:auto;" data-action="open-item">${ICONS.plus} Добавить</button>
+            </div>
+          </div>
+
+          <div id="dict-list-wrap">${renderDictListHtml(list)}</div>
+        `;
+      }
+
+      function getFilteredDictItems() {
+        const lang = state.lang;
+        let list = state.dictSection === 'verbs' ? db[lang].verbs
+          : state.dictSection === 'math' ? db[lang].math
+          : db[lang].words;
+
+        if (lang === 'cs' && state.dictSection === 'words' && state.dictLectureId !== 'all') {
+          list = list.filter(w => w.lectureId === state.dictLectureId);
+        }
+        if (state.dictFilter === 'hard') {
+          list = list.filter(x => (x.mistakes || 0) > 0);
+        }
+        const q = state.dictSearch.trim().toLowerCase();
+        if (q) {
+          list = list.filter(x => {
+            const hay = state.dictSection === 'verbs'
+              ? `${x.translation} ${x.f1} ${x.f2} ${x.f3}`
+              : `${x.article || ''} ${x.word} ${x.translation}`;
+            return hay.toLowerCase().includes(q);
+          });
+        }
+        return list;
+      }
+
+      function renderDictListHtml(list) {
+        if (!list.length) {
+          return `<div class="empty-state">Список пуст. Добавьте слова или измените фильтр.</div>`;
+        }
+        const isVerb = state.dictSection === 'verbs';
+        return list.map(item => `
+          <div class="dict-card">
+            <div style="min-width:0;flex:1;">
+              <div class="dict-word ${isVerb ? 'mono' : ''}" style="${isVerb ? 'font-size:13.5px;' : ''}">
+                ${isVerb ? `${esc(item.f1)} · ${esc(item.f2)} · ${esc(item.f3)}` : `${renderArt(item.article)}${esc(item.word)}`}
+              </div>
+              <div class="dict-trans">${esc(item.translation)}</div>
+              <div class="dict-meta">
+                ${renderDots(item.mastery)}
+                ${item.mistakes > 0 ? `<span class="err-badge">${item.mistakes} ош.</span>` : ''}
+              </div>
+            </div>
+            <div class="row" style="gap:6px;">
+              <button type="button" class="icon-btn" data-action="speak-dict" data-id="${esc(item.id)}" aria-label="Озвучить">${ICONS.volume}</button>
+              <button type="button" class="icon-btn" data-action="open-item" data-id="${esc(item.id)}" aria-label="Редактировать">${ICONS.edit}</button>
+              <button type="button" class="icon-btn" data-action="delete-item-quick" data-id="${esc(item.id)}" aria-label="Удалить">${ICONS.trash}</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      /* =====================================================================
+         SETTINGS TAB
+         ===================================================================== */
+      function renderSettingsTab() {
+        const s = db.settings;
+        return `
+          <div class="card">
+            <div class="section-title">Внешний вид и обучение</div>
+            <div class="setting-row">
+              <div>
+                <div class="setting-title">Тёмная тема</div>
+                <div class="setting-sub">Переключение между тёмным и светлым оформлением</div>
+              </div>
+              <button type="button" class="switch ${s.theme === 'dark' ? 'on' : ''}" data-action="toggle-theme"></button>
+            </div>
+            <div class="setting-row">
+              <div>
+                <div class="setting-title">Автоозвучка слов</div>
+                <div class="setting-sub">Произносить слово при знакомстве и верном ответе</div>
+              </div>
+              <button type="button" class="switch ${s.autoTTS ? 'on' : ''}" data-action="toggle-setting" data-key="autoTTS"></button>
+            </div>
+            <div class="setting-row">
+              <div>
+                <div class="setting-title">Проверять артикли в немецком</div>
+                <div class="setting-sub">Требовать ввод der / die / das вместе со словом</div>
+              </div>
+              <button type="button" class="switch ${s.checkDeArticles ? 'on' : ''}" data-action="toggle-setting" data-key="checkDeArticles"></button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="section-title">Данные и резервная копия</div>
+            <div class="row" style="margin-bottom:10px;">
+              <button type="button" class="btn btn-secondary" style="flex:1;" data-action="export-json">${ICONS.download} Экспорт JSON</button>
+              <label class="btn btn-secondary" style="flex:1;margin:0;cursor:pointer;">
+                ${ICONS.upload} Импорт JSON
+                <input type="file" id="import-json-file" accept=".json" style="display:none;" />
+              </label>
+            </div>
+            <button type="button" class="btn btn-danger" style="width:100%;" data-action="open-reset-modal">Сбросить прогресс (${LANG_META[state.lang].code})</button>
+          </div>
+        `;
+      }
+
+      /* =====================================================================
+         MODALS: ITEM, LECTURE, BULK IMPORT, RESET
+         ===================================================================== */
+      function openItemModal(editId = null) {
+        const lang = state.lang;
+        const sec = state.dictSection;
+        const list = sec === 'verbs' ? db[lang].verbs : sec === 'math' ? db[lang].math : db[lang].words;
+        const item = editId ? list.find(x => x.id === editId) : null;
+
+        if (sec === 'verbs') {
+          const isDe = lang === 'de';
+          openModal(`
+            <div class="row-between" style="margin-bottom:14px;">
+              <strong style="font-size:17px;">${item ? 'Редактировать глагол' : 'Новый глагол'}</strong>
+              <button type="button" class="icon-btn" data-action="close-modal">${ICONS.x}</button>
+            </div>
+            <div class="field-group"><label class="field-label">Перевод</label><input id="m-trans" class="input" value="${esc(item ? item.translation : '')}" /></div>
+            <div class="field-group"><label class="field-label">${isDe ? 'Infinitiv' : 'V1 (Infinitive)'}</label><input id="m-f1" class="input mono" value="${esc(item ? item.f1 : '')}" /></div>
+            <div class="field-group"><label class="field-label">${isDe ? 'Präteritum' : 'V2 (Past Simple)'}</label><input id="m-f2" class="input mono" value="${esc(item ? item.f2 : '')}" /></div>
+            <div class="field-group"><label class="field-label">${isDe ? 'Perfekt' : 'V3 (Past Participle)'}</label><input id="m-f3" class="input mono" value="${esc(item ? item.f3 : '')}" /></div>
+            <button type="button" class="btn btn-primary" data-action="save-item" data-id="${esc(item ? item.id : '')}">Сохранить</button>
+          `);
+        } else {
+          openModal(`
+            <div class="row-between" style="margin-bottom:14px;">
+              <strong style="font-size:17px;">${item ? 'Редактировать слово' : 'Новое слово'}</strong>
+              <button type="button" class="icon-btn" data-action="close-modal">${ICONS.x}</button>
+            </div>
+            ${lang === 'de' ? `
+              <div class="field-group">
+                <label class="field-label">Артикль</label>
+                <select id="m-art" class="select">
+                  <option value="">Без артикля</option>
+                  <option value="der" ${item && item.article === 'der' ? 'selected' : ''}>der</option>
+                  <option value="die" ${item && item.article === 'die' ? 'selected' : ''}>die</option>
+                  <option value="das" ${item && item.article === 'das' ? 'selected' : ''}>das</option>
+                </select>
+              </div>
+            ` : ''}
+            ${lang === 'cs' && sec === 'words' ? `
+              <div class="field-group">
+                <label class="field-label">Лекция</label>
+                <select id="m-lec" class="select">
+                  ${db.cs.lectures.map(l => `<option value="${esc(l.id)}" ${(item ? item.lectureId : (state.dictLectureId !== 'all' ? state.dictLectureId : state.csLectureId)) === l.id ? 'selected' : ''}>${esc(l.name)}</option>`).join('')}
+                </select>
+              </div>
+            ` : ''}
+            <div class="field-group"><label class="field-label">Слово (${LANG_META[lang].name})</label><input id="m-word" class="input mono" value="${esc(item ? item.word : '')}" /></div>
+            <div class="field-group"><label class="field-label">Перевод</label><input id="m-trans" class="input" value="${esc(item ? item.translation : '')}" /></div>
+            <button type="button" class="btn btn-primary" data-action="save-item" data-id="${esc(item ? item.id : '')}">Сохранить</button>
+          `);
+        }
+      }
+
+      function openLectureModal(editId = null) {
+        const lec = editId ? db.cs.lectures.find(l => l.id === editId) : null;
+        openModal(`
+          <div class="row-between" style="margin-bottom:14px;">
+            <strong style="font-size:17px;">${lec ? 'Редактировать лекцию' : 'Новая лекция'}</strong>
+            <button type="button" class="icon-btn" data-action="close-modal">${ICONS.x}</button>
+          </div>
+          <div class="field-group">
+            <label class="field-label">Название</label>
+            <input id="m-lec-name" class="input" value="${esc(lec ? lec.name : '')}" placeholder="Лекция 3" />
+          </div>
+          <div class="row">
+            ${lec && db.cs.lectures.length > 1 ? `<button type="button" class="btn btn-danger" data-action="delete-lec" data-id="${esc(lec.id)}">Удалить</button>` : ''}
+            <button type="button" class="btn btn-primary" data-action="save-lec" data-id="${esc(lec ? lec.id : '')}">Сохранить</button>
+          </div>
+        `);
+      }
+
+      function openBulkModal() {
+        const lang = state.lang;
+        const sec = state.dictSection;
+        const isVerb = sec === 'verbs';
+        const ph = isVerb
+          ? 'go ; went ; gone ; идти\nbeginnen ; begann ; hat begonnen ; начинать'
+          : (lang === 'de' ? 'der Tisch ; стол\ndie Lösung ; решение' : 'příležitost ; возможность\nodmocnina ; корень');
+
+        openModal(`
+          <div class="row-between" style="margin-bottom:10px;">
+            <strong style="font-size:17px;">Импорт списком (${LANG_META[lang].code})</strong>
+            <button type="button" class="icon-btn" data-action="close-modal">${ICONS.x}</button>
+          </div>
+          <div style="font-size:12.5px;color:var(--text-secondary);margin-bottom:10px;">
+            Разделитель: <code class="mono">;</code>, <code class="mono">|</code> или Tab.<br/>
+            ${isVerb ? 'Формат: <code class="mono">v1 ; v2 ; v3 ; перевод</code>' : 'Формат: <code class="mono">слово ; перевод</code>'}
+          </div>
+          ${lang === 'cs' && sec === 'words' ? `
+            <div class="field-group">
+              <label class="field-label">Лекция</label>
+              <select id="bulk-lec" class="select">
+                ${db.cs.lectures.map(l => `<option value="${esc(l.id)}" ${state.dictLectureId === l.id ? 'selected' : ''}>${esc(l.name)}</option>`).join('')}
+              </select>
+            </div>
+          ` : ''}
+          <textarea id="bulk-ta" class="textarea" placeholder="${ph}"></textarea>
+          <div id="bulk-preview" style="margin-bottom:14px;"></div>
+          <button type="button" class="btn btn-primary" data-action="run-bulk">Импортировать</button>
+        `);
+      }
+
+      function parseBulk(raw, isVerb, lang) {
+        const lines = String(raw || '').split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+        const out = [];
+        for (const line of lines) {
+          const p = line.split(/[;|\t]/).map(x => x.trim());
+          if (isVerb && p.length >= 4) {
+            out.push({ f1: p[0], f2: p[1], f3: p[2], translation: p[3] });
+          } else if (!isVerb && p.length >= 2) {
+            let word = p[0];
+            let article = '';
+            if (lang === 'de') {
+              const m = word.match(/^(der|die|das)\s+(.+)$/i);
+              if (m) { article = m[1].toLowerCase(); word = m[2]; }
+            }
+            out.push({ word, article, translation: p[1] });
+          }
+        }
+        return out;
+      }
+
+      /* =====================================================================
+         MAIN RENDER
+         ===================================================================== */
+      function render() {
+        applyThemeAndLang();
+        updateHeaderMastery();
+
+        document.querySelectorAll('#lang-switcher .seg-btn').forEach(b => {
+          b.classList.toggle('active', b.dataset.lang === state.lang);
+        });
+        document.querySelectorAll('#bottom-nav .nav-btn').forEach(b => {
+          b.classList.toggle('active', b.dataset.tab === state.tab);
+        });
+
+        const view = document.getElementById('main-view');
+        if (!view) return;
+
+        if (state.tab === 'train') {
+          if (!state.session) view.innerHTML = renderTrainLauncher();
+          else if (state.session.mode === 'intensive') view.innerHTML = renderIntensive();
+          else if (state.session.mode === 'spelling') view.innerHTML = renderSpelling();
+          else if (state.session.mode === 'pairs') view.innerHTML = renderPairs();
+          else if (state.session.mode === 'verbs') view.innerHTML = renderVerbs();
+        } else if (state.tab === 'dict') {
+          view.innerHTML = renderDictTab();
+        } else {
+          view.innerHTML = renderSettingsTab();
+        }
+      }
+
+      /* =====================================================================
+         CENTRALIZED EVENT DELEGATION (Zero inline onclicks)
+         ===================================================================== */
+      function handleAction(action, el) {
+        const s = state.session;
+
+        switch (action) {
+          /* Navigation & Launcher */
+          case 'set-cs-sec':
+            state.csSection = el.dataset.val;
+            render();
+            break;
+          case 'set-cs-lec':
+            state.csLectureId = el.dataset.id;
+            render();
+            break;
+          case 'set-other-sec':
+            state.otherSection = el.dataset.val;
+            render();
+            break;
+          case 'toggle-only-hard':
+            state.onlyHard = !state.onlyHard;
+            render();
+            break;
+          case 'set-batch':
+            db.settings.batchSize = Number(el.dataset.val) || 7;
+            saveDB();
+            render();
+            break;
+          case 'start-mode':
+            startMode(el.dataset.mode);
+            break;
+          case 'exit-session':
+            exitSession();
+            break;
+          case 'repeat-hard':
+            if (s) {
+              const hard = s.entries.map(e => e.item).filter(it => s.hardIds.has(it.id));
+              startMode(s.mode, hard);
+            }
+            break;
+
+          /* Diacritics Bar */
+          case 'toggle-shift':
+            state.shiftOn = !state.shiftOn;
+            document.querySelectorAll('#diacritic-bar [data-ch]').forEach(btn => {
+              const ch = btn.dataset.ch;
+              btn.textContent = state.shiftOn ? ch.toUpperCase() : ch;
+            });
+            el.classList.toggle('shift-on', state.shiftOn);
+            break;
+          case 'insert-char': {
+            const inp = (state.activeInputId && document.getElementById(state.activeInputId))
+              || document.querySelector('#main-view input[type="text"]:not(:disabled)');
+            if (!inp) break;
+            const ch = state.shiftOn ? el.dataset.ch.toUpperCase() : el.dataset.ch;
+            const start = inp.selectionStart != null ? inp.selectionStart : inp.value.length;
+            const end = inp.selectionEnd != null ? inp.selectionEnd : inp.value.length;
+            inp.value = inp.value.slice(0, start) + ch + inp.value.slice(end);
+            inp.focus();
+            inp.setSelectionRange(start + ch.length, start + ch.length);
+            if (state.shiftOn) {
+              state.shiftOn = false;
+              const sh = document.querySelector('#diacritic-bar [data-action="toggle-shift"]');
+              if (sh) sh.classList.remove('shift-on');
+              document.querySelectorAll('#diacritic-bar [data-ch]').forEach(b => { b.textContent = b.dataset.ch; });
+            }
+            break;
+          }
+
+          /* TTS Current */
+          case 'speak-current': {
+            if (!s || !s.queue || !s.queue.length) break;
+            const it = s.entries[s.queue[0]].item;
+            if (s.mode === 'verbs') safeSpeak(`${it.f1}, ${it.f2}, ${it.f3}`, s.lang);
+            else safeSpeak((it.article ? it.article + ' ' : '') + it.word, s.lang);
+            break;
+          }
+
+          /* Intensive Stage 1 */
+          case 'submit-int-1': {
+            if (!s || s.locked || !s.queue.length) break;
+            const item = s.entries[s.queue[0]].item;
+            const inp = document.getElementById('int-input');
+            const val = inp ? inp.value.trim() : '';
+            s.typed = val;
+            const res = checkSpelling(val, item.word);
+            if (res.status === 'exact') {
+              s.locked = true;
+              s.feedback = { status: 'exact' };
+              if (db.settings.autoTTS) safeSpeak((item.article ? item.article + ' ' : '') + item.word, s.lang);
+              render();
+              sessionTimer = setTimeout(() => advanceIntensive(true), 360);
+            } else {
+              s.feedback = res;
+              s.typed = '';
+              render();
+              focusActiveInput();
+            }
+            break;
+          }
+
+          /* Intensive Stage 2: Choice */
+          case 'pick-choice': {
+            if (!s || s.locked || s.pickedOptionId || !s.queue.length) break;
+            const optId = el.dataset.id;
+            const entry = s.entries[s.queue[0]];
+            const item = entry.item;
+            s.pickedOptionId = optId;
+            s.totalChecks++;
+
+            if (optId === item.id) {
+              s.correctChecks++;
+              s.locked = true;
+              if (db.settings.autoTTS) safeSpeak((item.article ? item.article + ' ' : '') + item.word, s.lang);
+              render();
+              sessionTimer = setTimeout(() => advanceIntensive(true), 420);
+            } else {
+              item.mistakes = (item.mistakes || 0) + 1;
+              s.hardIds.add(item.id);
+              saveDB();
+              s.feedback = { status: 'error', diff: null };
+              s.mustRetype = true;
+              s.typed = '';
+              render();
+              focusActiveInput();
+            }
+            break;
+          }
+
+          /* Intensive Stage 3: Letter Builder */
+          case 'pick-tile': {
+            if (!s || s.locked) break;
+            const idx = Number(el.dataset.idx);
+            if (!s.pickedTileIndices.includes(idx)) {
+              s.pickedTileIndices.push(idx);
+              render();
+            }
+            break;
+          }
+          case 'unpick-tile': {
+            if (!s || s.locked) break;
+            const pos = Number(el.dataset.idx);
+            s.pickedTileIndices.splice(pos, 1);
+            render();
+            break;
+          }
+          case 'tile-backspace':
+            if (s && !s.locked) { s.pickedTileIndices.pop(); render(); }
+            break;
+          case 'tile-reset':
+            if (s && !s.locked) { s.pickedTileIndices = []; render(); }
+            break;
+          case 'submit-int-3': {
+            if (!s || s.locked || !s.queue.length) break;
+            const item = s.entries[s.queue[0]].item;
+            const built = s.pickedTileIndices.map(i => s.tiles[i].ch).join('');
+            const expectedNoSpace = item.word.replace(/\s+/g, '');
+            const res = checkSpelling(built, expectedNoSpace);
+            s.totalChecks++;
+
+            if (res.status === 'exact') {
+              s.correctChecks++;
+              s.locked = true;
+              if (db.settings.autoTTS) safeSpeak((item.article ? item.article + ' ' : '') + item.word, s.lang);
+              showToast('Верно');
+              sessionTimer = setTimeout(() => advanceIntensive(true), 320);
+            } else {
+              item.mistakes = (item.mistakes || 0) + 1;
+              s.hardIds.add(item.id);
+              saveDB();
+              s.feedback = res;
+              s.mustRetype = true;
+              s.typed = '';
+              render();
+              focusActiveInput();
+            }
+            break;
+          }
+
+          /* Intensive Stage 4: Strict Recall */
+          case 'submit-int-4': {
+            if (!s || s.locked || !s.queue.length) break;
+            const item = s.entries[s.queue[0]].item;
+            const expected = getExpectedWordWithArticle(item, s.lang);
+            const inp = document.getElementById('int-input');
+            const val = inp ? inp.value.trim() : '';
+            s.typed = val;
+            const res = checkSpelling(val, expected);
+
+            if (s.mustRetype) {
+              if (res.status === 'exact') {
+                advanceIntensive(false, true);
+              } else {
+                s.feedback = res;
+                s.typed = '';
+                render();
+                focusActiveInput();
+              }
+              break;
+            }
+
+            s.totalChecks++;
+            if (res.status === 'exact') {
+              s.correctChecks++;
+              s.locked = true;
+              s.feedback = { status: 'exact' };
+              if (db.settings.autoTTS) safeSpeak((item.article ? item.article + ' ' : '') + item.word, s.lang);
+              render();
+              sessionTimer = setTimeout(() => advanceIntensive(true), 420);
+            } else {
+              item.mistakes = (item.mistakes || 0) + 1;
+              s.hardIds.add(item.id);
+              saveDB();
+              s.feedback = res;
+              s.mustRetype = true;
+              s.typed = '';
+              render();
+              focusActiveInput();
+            }
+            break;
+          }
+
+          /* Shared Retype Submit for Stage 2 & 3 */
+          case 'submit-retype': {
+            if (!s || s.locked || !s.queue.length) break;
+            const item = s.entries[s.queue[0]].item;
+            const expected = getExpectedWordWithArticle(item, s.lang);
+            const inp = document.getElementById('retype-input');
+            const val = inp ? inp.value.trim() : '';
+            const res = checkSpelling(val, expected);
+            if (res.status === 'exact') {
+              advanceIntensive(false, true);
+            } else {
+              s.feedback = res;
+              s.typed = '';
+              render();
+              focusActiveInput();
+            }
+            break;
+          }
+
+          /* Mode 2: Spelling */
+          case 'sp-hint': {
+            if (!s || !s.queue.length) break;
+            const expected = getExpectedWordWithArticle(s.entries[s.queue[0]].item, s.lang);
+            s.hintLen = Math.min(Array.from(expected).length, s.hintLen + 1);
+            render();
+            focusActiveInput();
+            break;
+          }
+          case 'submit-spelling': {
+            if (!s || s.locked || !s.queue.length) break;
+            const idx = s.queue[0];
+            const entry = s.entries[idx];
+            const item = entry.item;
+            const expected = getExpectedWordWithArticle(item, s.lang);
+            const inp = document.getElementById('sp-input');
+            const val = inp ? inp.value.trim() : '';
+            s.typed = val;
+            const res = checkSpelling(val, expected);
+
+            if (s.mustRetype) {
+              if (res.status === 'exact') {
+                s.mustRetype = false;
+                s.feedback = null;
+                s.typed = '';
+                s.hintLen = 0;
+                s.queue.shift();
+                requeue(s.queue, idx, 2);
+                render();
+                focusActiveInput();
+              } else {
+                s.feedback = res;
+                s.typed = '';
+                render();
+                focusActiveInput();
+              }
+              break;
+            }
+
+            s.totalChecks++;
+            if (res.status === 'exact') {
+              s.correctChecks++;
+              s.locked = true;
+              s.feedback = { status: 'exact' };
+              if (db.settings.autoTTS) safeSpeak((item.article ? item.article + ' ' : '') + item.word, s.lang);
+              if (s.hintLen === 0) {
+                entry.streak += 1;
+                if (entry.streak >= 2) {
+                  entry.done = true;
+                  item.mastery = Math.min(4, (item.mastery || 0) + 1);
+                  saveDB();
+                }
+              }
+              render();
+              sessionTimer = setTimeout(() => {
+                s.locked = false;
+                s.feedback = null;
+                s.typed = '';
+                s.hintLen = 0;
+                s.queue.shift();
+                if (!entry.done) requeue(s.queue, idx, 2);
+                if (!s.queue.length) {
+                  s.finished = true;
+                  s.elapsedMs = performance.now() - s.startTime;
+                }
+                render();
+                focusActiveInput();
+              }, 420);
+            } else {
+              entry.streak = 0;
+              item.mistakes = (item.mistakes || 0) + 1;
+              s.hardIds.add(item.id);
+              saveDB();
+              s.feedback = res;
+              s.mustRetype = true;
+              s.typed = '';
+              render();
+              focusActiveInput();
+            }
+            break;
+          }
+
+          /* Mode 3: Fast Pairs */
+          case 'tap-pair': {
+            if (!s || s.locked || s.wrongPair) break;
+            const side = el.dataset.side;
+            const id = el.dataset.id;
+            if (s.matched.has(id)) break;
+
+            if (side === 'L') s.selLeft = s.selLeft === id ? null : id;
+            else s.selRight = s.selRight === id ? null : id;
+
+            if (s.selLeft && s.selRight) {
+              s.totalClicks++;
+              if (s.selLeft === s.selRight) {
+                s.matched.add(s.selLeft);
+                s.combo++;
+                const it = s.items.find(x => x.id === s.selLeft);
+                if (it && db.settings.autoTTS) safeSpeak((it.article ? it.article + ' ' : '') + it.word, s.lang);
+                s.selLeft = null;
+                s.selRight = null;
+                if (s.matched.size === s.items.length) {
+                  s.elapsedMs = performance.now() - s.startTime;
+                  s.finished = true;
+                  clearTimers();
+                }
+                render();
+              } else {
+                s.mistakes++;
+                s.combo = 0;
+                s.wrongPair = [s.selLeft, s.selRight];
+                s.selLeft = null;
+                s.selRight = null;
+                render();
+                sessionTimer = setTimeout(() => {
+                  if (state.session === s) { s.wrongPair = null; render(); }
+                }, 360);
+              }
+            } else {
+              render();
+            }
+            break;
+          }
+
+          /* Mode 4: Verbs */
+          case 'set-verb-sub':
+            state.verbSubMode = el.dataset.val;
+            if (s) { s.inputs = ['', '', '']; s.results = null; }
+            render();
+            focusActiveInput();
+            break;
+          case 'submit-verbs': {
+            if (!s || !s.queue.length) break;
+            const entry = s.entries[s.queue[0]];
+            const item = entry.item;
+            const v0 = state.verbSubMode === 'v2v3' ? item.f1 : (document.getElementById('verb-in-0')?.value || '').trim();
+            const v1 = (document.getElementById('verb-in-1')?.value || '').trim();
+            const v2 = (document.getElementById('verb-in-2')?.value || '').trim();
+            s.inputs = [v0, v1, v2];
+            const r0 = checkSpelling(v0, item.f1);
+            const r1 = checkSpelling(v1, item.f2);
+            const r2 = checkSpelling(v2, item.f3);
+            s.results = [r0, r1, r2];
+            s.totalChecks++;
+
+            const ok = r0.status === 'exact' && r1.status === 'exact' && r2.status === 'exact';
+            if (ok) {
+              s.correctChecks++;
+              entry.done = true;
+              item.mastery = Math.min(4, (item.mastery || 0) + 1);
+              if (db.settings.autoTTS) safeSpeak(`${item.f1}, ${item.f2}, ${item.f3}`, s.lang);
+              saveDB();
+            } else {
+              item.mistakes = (item.mistakes || 0) + 1;
+              s.hardIds.add(item.id);
+              saveDB();
+            }
+            render();
+            break;
+          }
+          case 'next-verb': {
+            if (!s || !s.queue.length) break;
+            const idx = s.queue.shift();
+            if (!s.entries[idx].done) requeue(s.queue, idx, 2);
+            s.inputs = ['', '', ''];
+            s.results = null;
+            if (!s.queue.length) {
+              s.finished = true;
+              s.elapsedMs = performance.now() - s.startTime;
+            }
+            render();
+            focusActiveInput();
+            break;
+          }
+
+          /* Dictionary */
+          case 'dict-sec':
+            state.dictSection = el.dataset.val;
+            render();
+            break;
+          case 'dict-lec':
+            state.dictLectureId = el.dataset.id;
+            render();
+            break;
+          case 'dict-filter':
+            state.dictFilter = el.dataset.val;
+            render();
+            break;
+          case 'speak-dict': {
+            const list = state.dictSection === 'verbs' ? db[state.lang].verbs
+              : state.dictSection === 'math' ? db[state.lang].math : db[state.lang].words;
+            const it = list.find(x => x.id === el.dataset.id);
+            if (!it) break;
+            if (state.dictSection === 'verbs') safeSpeak(`${it.f1}, ${it.f2}, ${it.f3}`, state.lang);
+            else safeSpeak((it.article ? it.article + ' ' : '') + it.word, state.lang);
+            break;
+          }
+          case 'open-item':
+            openItemModal(el.dataset.id || null);
+            break;
+          case 'delete-item-quick': {
+            const id = el.dataset.id;
+            const lang = state.lang;
+            if (state.dictSection === 'verbs') db[lang].verbs = db[lang].verbs.filter(x => x.id !== id);
+            else if (state.dictSection === 'math') db[lang].math = db[lang].math.filter(x => x.id !== id);
+            else db[lang].words = db[lang].words.filter(x => x.id !== id);
+            saveDB();
+            showToast('Удалено');
+            render();
+            break;
+          }
+          case 'save-item': {
+            const editId = el.dataset.id;
+            const lang = state.lang;
+            const sec = state.dictSection;
+            const list = sec === 'verbs' ? db[lang].verbs : sec === 'math' ? db[lang].math : db[lang].words;
+            if (sec === 'verbs') {
+              const translation = (document.getElementById('m-trans')?.value || '').trim();
+              const f1 = (document.getElementById('m-f1')?.value || '').trim();
+              const f2 = (document.getElementById('m-f2')?.value || '').trim();
+              const f3 = (document.getElementById('m-f3')?.value || '').trim();
+              if (!translation || !f1 || !f2 || !f3) { showToast('Заполните все поля'); break; }
+              if (editId) Object.assign(list.find(x => x.id === editId), { translation, f1, f2, f3 });
+              else list.unshift(makeVerb(translation, f1, f2, f3));
+            } else {
+              const word = (document.getElementById('m-word')?.value || '').trim();
+              const translation = (document.getElementById('m-trans')?.value || '').trim();
+              const article = lang === 'de' ? (document.getElementById('m-art')?.value || '') : '';
+              const lectureId = (lang === 'cs' && sec === 'words') ? document.getElementById('m-lec')?.value : null;
+              if (!word || !translation) { showToast('Заполните слово и перевод'); break; }
+              if (editId) Object.assign(list.find(x => x.id === editId), { word, translation, article, lectureId });
+              else list.unshift(makeWord(word, translation, { article, lectureId }));
+            }
+            saveDB();
+            closeModal();
+            showToast(editId ? 'Сохранено' : 'Добавлено');
+            render();
+            break;
+          }
+
+          /* Lectures */
+          case 'open-lec-modal':
+            openLectureModal(el.dataset.id || null);
+            break;
+          case 'save-lec': {
+            const editId = el.dataset.id;
+            const name = (document.getElementById('m-lec-name')?.value || '').trim();
+            if (!name) { showToast('Введите название'); break; }
+            if (editId) {
+              const l = db.cs.lectures.find(x => x.id === editId);
+              if (l) l.name = name;
+            } else {
+              const nl = { id: uid(), name };
+              db.cs.lectures.push(nl);
+              state.csLectureId = nl.id;
+              state.dictLectureId = nl.id;
+            }
+            saveDB();
+            closeModal();
+            render();
+            break;
+          }
+          case 'delete-lec': {
+            const id = el.dataset.id;
+            db.cs.lectures = db.cs.lectures.filter(l => l.id !== id);
+            const fb = db.cs.lectures[0]?.id || null;
+            db.cs.words.forEach(w => { if (w.lectureId === id) w.lectureId = fb; });
+            state.csLectureId = fb;
+            state.dictLectureId = 'all';
+            saveDB();
+            closeModal();
+            render();
+            break;
+          }
+
+          /* Bulk Import */
+          case 'open-bulk':
+            openBulkModal();
+            break;
+          case 'run-bulk': {
+            const raw = document.getElementById('bulk-ta')?.value || '';
+            const lang = state.lang;
+            const sec = state.dictSection;
+            const isVerb = sec === 'verbs';
+            const rows = parseBulk(raw, isVerb, lang);
+            if (!rows.length) { showToast('Не удалось распознать строки'); break; }
+            const lecId = (lang === 'cs' && sec === 'words') ? document.getElementById('bulk-lec')?.value : null;
+            rows.forEach(r => {
+              if (isVerb) db[lang].verbs.unshift(makeVerb(r.translation, r.f1, r.f2, r.f3));
+              else if (sec === 'math') db[lang].math.unshift(makeWord(r.word, r.translation, { article: r.article }));
+              else db[lang].words.unshift(makeWord(r.word, r.translation, { article: r.article, lectureId: lecId }));
+            });
+            saveDB();
+            closeModal();
+            showToast(`Импортировано: ${rows.length}`);
+            render();
+            break;
+          }
+
+          /* Settings */
+          case 'toggle-theme':
+            db.settings.theme = db.settings.theme === 'dark' ? 'light' : 'dark';
+            saveDB();
+            render();
+            break;
+          case 'toggle-setting':
+            db.settings[el.dataset.key] = !db.settings[el.dataset.key];
+            saveDB();
+            render();
+            break;
+          case 'export-json': {
+            try {
+              const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' });
+              const url = URL.createObjectURL(blob);
+              const a = document.createElement('a');
+              a.href = url;
+              a.download = `lexis-backup-${new Date().toISOString().slice(0,10)}.json`;
+              a.click();
+              URL.revokeObjectURL(url);
+              showToast('Резервная копия скачана');
+            } catch (e) {
+              showToast('Не удалось экспортировать');
+            }
+            break;
+          }
+          case 'open-reset-modal':
+            openModal(`
+              <strong style="font-size:17px;display:block;margin-bottom:6px;">Сбросить прогресс (${LANG_META[state.lang].name})?</strong>
+              <p style="font-size:13.5px;color:var(--text-secondary);margin:0 0 18px;">Все слова сохранятся, но статус освоения и счётчик ошибок обнулятся.</p>
+              <div class="row">
+                <button type="button" class="btn btn-secondary" style="flex:1;" data-action="close-modal">Отмена</button>
+                <button type="button" class="btn btn-danger" style="flex:1;" data-action="confirm-reset">Сбросить</button>
+              </div>
+            `);
+            break;
+          case 'confirm-reset': {
+            const d = db[state.lang];
+            [...d.words, ...d.math, ...(d.verbs || [])].forEach(x => { x.mastery = 0; x.mistakes = 0; });
+            saveDB();
+            closeModal();
+            showToast('Прогресс сброшен');
+            render();
+            break;
+          }
+          case 'close-modal':
+            closeModal();
+            break;
+        }
+      }
+
+      /* Global Click Delegation */
+      document.addEventListener('click', e => {
+        const btn = e.target.closest('[data-action]');
+        if (btn) {
+          e.preventDefault();
+          handleAction(btn.dataset.action, btn);
+        }
+      });
+
+      /* Prevent focus loss when tapping diacritic keys */
+      document.addEventListener('mousedown', e => {
+        if (e.target.closest('#diacritic-bar')) e.preventDefault();
+      });
+
+      /* Track active input for diacritic insertion */
+      document.addEventListener('focusin', e => {
+        if (e.target && e.target.tagName === 'INPUT' && e.target.type === 'text' && e.target.id) {
+          state.activeInputId = e.target.id;
+        }
+      });
+
+      /* Input listeners (Dict search & Bulk preview) */
+      document.addEventListener('input', e => {
+        if (e.target.id === 'dict-search') {
+          state.dictSearch = e.target.value;
+          const wrap = document.getElementById('dict-list-wrap');
+          if (wrap) wrap.innerHTML = renderDictListHtml(getFilteredDictItems());
+        } else if (e.target.id === 'bulk-ta') {
+          const parsed = parseBulk(e.target.value, state.dictSection === 'verbs', state.lang);
+          const wrap = document.getElementById('bulk-preview');
+          if (!wrap) return;
+          if (!parsed.length) { wrap.innerHTML = ''; return; }
+          wrap.innerHTML = `
+            <div style="font-size:12px;color:var(--text-secondary);margin-top:8px;">Распознано строк: <strong class="mono">${parsed.length}</strong></div>
+            <table class="preview-table">
+              ${parsed.slice(0, 5).map(r => state.dictSection === 'verbs'
+                ? `<tr><td>${esc(r.f1)} / ${esc(r.f2)} / ${esc(r.f3)}</td><td>${esc(r.translation)}</td></tr>`
+                : `<tr><td>${r.article ? esc(r.article) + ' ' : ''}${esc(r.word)}</td><td>${esc(r.translation)}</td></tr>`
+              ).join('')}
+            </table>
+          `;
+        }
+      });
+
+      /* File import listener */
+      document.addEventListener('change', e => {
+        if (e.target.id === 'import-json-file') {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              const parsed = JSON.parse(reader.result);
+              if (!parsed || !parsed.cs || !parsed.en || !parsed.de) throw new Error();
+              db = parsed;
+              saveDB();
+              showToast('База восстановлена');
+              render();
+            } catch (err) {
+              showToast('Некорректный JSON-файл');
+            }
+          };
+          reader.readAsText(file);
+        }
+      });
+
+      /* Keyboard shortcuts: Enter to submit, 1-4 for Stage 2 choice */
+      document.addEventListener('keydown', e => {
+        const s = state.session;
+        if (!s || s.finished || s.locked) return;
+
+        if (e.key === 'Enter') {
+          const active = document.activeElement;
+          if (active && active.tagName === 'INPUT') {
+            e.preventDefault();
+            if (active.id === 'int-input') {
+              const entry = s.entries[s.queue[0]];
+              if (entry && entry.stage === 1) handleAction('submit-int-1', active);
+              else if (entry && entry.stage === 4) handleAction('submit-int-4', active);
+            } else if (active.id === 'retype-input') {
+              handleAction('submit-retype', active);
+            } else if (active.id === 'sp-input') {
+              handleAction('submit-spelling', active);
+            } else if (active.id && active.id.startsWith('verb-in-')) {
+              const idx = Number(active.id.slice(-1));
+              const nextInp = document.getElementById(`verb-in-${idx + 1}`);
+              if (nextInp && !nextInp.disabled) nextInp.focus();
+              else handleAction(s.results ? 'next-verb' : 'submit-verbs', active);
+            }
+          }
+        } else if (s.mode === 'intensive' && s.entries[s.queue[0]]?.stage === 2 && !s.mustRetype && ['1','2','3','4'].includes(e.key)) {
+          const optIdx = Number(e.key) - 1;
+          const opt = s.options[optIdx];
+          if (opt) handleAction('pick-choice', { dataset: { id: opt.id } });
+        }
+      });
+
+      /* Header & Bottom Nav static listeners */
+      document.getElementById('brand-icon').innerHTML = ICONS.logo;
+      document.getElementById('ico-nav-train').innerHTML = ICONS.train;
+      document.getElementById('ico-nav-dict').innerHTML = ICONS.dict;
+      document.getElementById('ico-nav-settings').innerHTML = ICONS.settings;
+
+      document.getElementById('theme-toggle-btn').addEventListener('click', () => {
+        db.settings.theme = db.settings.theme === 'dark' ? 'light' : 'dark';
+        saveDB();
+        render();
+      });
+
+      document.getElementById('lang-switcher').addEventListener('click', e => {
+        const btn = e.target.closest('.seg-btn');
+        if (!btn) return;
+        clearTimers();
+        state.session = null;
+        state.lang = btn.dataset.lang;
+        state.dictLectureId = 'all';
+        render();
+      });
+
+      document.getElementById('bottom-nav').addEventListener('click', e => {
+        const btn = e.target.closest('.nav-btn');
+        if (!btn) return;
+        if (btn.dataset.tab !== 'train') {
+          clearTimers();
+          state.session = null;
+        }
+        state.tab = btn.dataset.tab;
+        render();
+      });
+
+      document.getElementById('modal-backdrop').addEventListener('click', e => {
+        if (e.target.id === 'modal-backdrop') closeModal();
+      });
+
+      /* Boot */
+      render();
+    })();
+  </script>
+</body>
+</html>
