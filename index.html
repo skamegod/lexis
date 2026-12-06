@@ -6,27 +6,29 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Lexis" />
-  <meta name="theme-color" content="#09090B" id="meta-theme-color" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%2309090B'/%3E%3Crect x='24' y='24' width='132' height='132' rx='28' fill='%23131317' stroke='rgba(255,255,255,0.12)' stroke-width='3'/%3E%3Cpath d='M62 54v72h56' fill='none' stroke='%233B82F6' stroke-width='15' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='120' cy='58' r='9' fill='%2310B981'/%3E%3C/svg%3E" />
+  <meta name="theme-color" content="#090A0F" id="meta-theme-color" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%23090A0F'/%3E%3Crect x='22' y='22' width='136' height='136' rx='28' fill='%2312141C' stroke='rgba(255,255,255,0.12)' stroke-width='3'/%3E%3Cpath d='M62 54v72h56' fill='none' stroke='%233B82F6' stroke-width='15' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='120' cy='58' r='9' fill='%2310B981'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%23090A0F'/%3E%3Crect x='22' y='22' width='136' height='136' rx='28' fill='%2312141C' stroke='rgba(255,255,255,0.12)' stroke-width='3'/%3E%3Cpath d='M62 54v72h56' fill='none' stroke='%233B82F6' stroke-width='15' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='120' cy='58' r='9' fill='%2310B981'/%3E%3C/svg%3E" />
+  <link rel="manifest" id="pwa-manifest" />
   <title>Lexis — Персональный тренажёр слов</title>
 
   <style>
     /* =====================================================================
-       DESIGN SYSTEM: APPLE iOS 18 + LINEAR + VERCEL
+       DESIGN TOKENS: APPLE iOS 18 + LINEAR + GITHUB PRIMER
        ===================================================================== */
     :root, [data-theme="dark"] {
-      --bg-canvas: #09090B;
-      --bg-card: #131317;
-      --bg-card-2: #1B1B21;
-      --bg-input: #0E0E12;
-      --bg-glass: rgba(9, 9, 11, 0.78);
-      --bg-outer: #030304;
+      --bg-canvas: #090A0F;
+      --bg-card: #12141C;
+      --bg-card-2: #1A1D28;
+      --bg-input: #0D0F16;
+      --bg-glass: rgba(9, 10, 15, 0.78);
+      --bg-outer: #040508;
 
       --border: rgba(255, 255, 255, 0.08);
       --border-strong: rgba(255, 255, 255, 0.14);
-      --text-primary: #F4F4F6;
-      --text-secondary: #A1A1AA;
-      --text-muted: #71717A;
+      --text-primary: #F4F5F8;
+      --text-secondary: #9CA3AF;
+      --text-muted: #6B7280;
 
       --success: #34D399;
       --success-bg: rgba(52, 211, 153, 0.12);
@@ -41,29 +43,29 @@
       --danger-border: rgba(248, 113, 113, 0.4);
 
       --art-der-fg: #60A5FA;
-      --art-der-bg: rgba(96, 165, 250, 0.15);
+      --art-der-bg: rgba(96, 165, 250, 0.16);
       --art-die-fg: #FB7185;
-      --art-die-bg: rgba(251, 113, 133, 0.15);
+      --art-die-bg: rgba(251, 113, 133, 0.16);
       --art-das-fg: #34D399;
-      --art-das-bg: rgba(52, 211, 153, 0.15);
+      --art-das-bg: rgba(52, 211, 153, 0.16);
 
-      --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 8px 24px rgba(0, 0, 0, 0.32);
-      --shadow-shell: 0 24px 72px rgba(0, 0, 0, 0.65);
+      --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 8px 24px rgba(0, 0, 0, 0.36);
+      --shadow-shell: 0 24px 72px rgba(0, 0, 0, 0.68);
     }
 
     [data-theme="light"] {
-      --bg-canvas: #F2F2F7;
+      --bg-canvas: #F3F4F8;
       --bg-card: #FFFFFF;
-      --bg-card-2: #F4F4F8;
-      --bg-input: #F7F7FA;
-      --bg-glass: rgba(242, 242, 247, 0.82);
-      --bg-outer: #E5E5EA;
+      --bg-card-2: #F0F2F7;
+      --bg-input: #F7F8FC;
+      --bg-glass: rgba(243, 244, 248, 0.82);
+      --bg-outer: #E5E7EB;
 
-      --border: rgba(0, 0, 0, 0.06);
-      --border-strong: rgba(0, 0, 0, 0.12);
-      --text-primary: #111114;
-      --text-secondary: #636366;
-      --text-muted: #8E8E93;
+      --border: rgba(15, 23, 42, 0.08);
+      --border-strong: rgba(15, 23, 42, 0.14);
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
 
       --success: #059669;
       --success-bg: rgba(5, 150, 105, 0.1);
@@ -84,31 +86,31 @@
       --art-das-fg: #059669;
       --art-das-bg: rgba(5, 150, 105, 0.1);
 
-      --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.04);
-      --shadow-shell: 0 20px 60px rgba(0, 0, 0, 0.1);
+      --shadow-card: 0 2px 12px rgba(15, 23, 42, 0.04);
+      --shadow-shell: 0 20px 60px rgba(15, 23, 42, 0.12);
     }
 
-    /* Language-specific refined accents */
+    /* Language-specific ambient accents */
     [data-lang="cs"] {
       --accent: #3B82F6;
       --accent-hi: #60A5FA;
       --accent-soft: rgba(59, 130, 246, 0.14);
       --accent-border: rgba(59, 130, 246, 0.38);
-      --accent-glow: rgba(59, 130, 246, 0.16);
+      --accent-glow: rgba(59, 130, 246, 0.18);
     }
     [data-lang="en"] {
       --accent: #10B981;
       --accent-hi: #34D399;
       --accent-soft: rgba(16, 185, 129, 0.14);
       --accent-border: rgba(16, 185, 129, 0.38);
-      --accent-glow: rgba(16, 185, 129, 0.15);
+      --accent-glow: rgba(16, 185, 129, 0.17);
     }
     [data-lang="de"] {
       --accent: #F59E0B;
       --accent-hi: #FBBF24;
       --accent-soft: rgba(245, 158, 11, 0.14);
       --accent-border: rgba(245, 158, 11, 0.38);
-      --accent-glow: rgba(245, 158, 11, 0.15);
+      --accent-glow: rgba(245, 158, 11, 0.17);
     }
 
     :root {
@@ -141,7 +143,7 @@
     .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
 
     /* =====================================================================
-       APP SHELL
+       APP SHELL & AMBIENT TOP GLOW
        ===================================================================== */
     .app-shell {
       width: 100%;
@@ -158,12 +160,12 @@
     .app-shell::before {
       content: "";
       position: absolute;
-      top: -90px;
+      top: -95px;
       left: 50%;
       transform: translateX(-50%);
-      width: 130%;
-      height: 260px;
-      background: radial-gradient(ellipse at center, var(--accent-glow) 0%, transparent 70%);
+      width: 135%;
+      height: 270px;
+      background: radial-gradient(ellipse at center, var(--accent-glow) 0%, transparent 72%);
       pointer-events: none;
       z-index: 0;
       transition: background 0.35s ease;
@@ -183,10 +185,10 @@
     .app-header {
       position: relative;
       z-index: 20;
-      padding: calc(12px + var(--safe-top)) 18px 12px;
+      padding: calc(10px + var(--safe-top)) 16px 12px;
       background: var(--bg-glass);
-      backdrop-filter: blur(24px) saturate(180%);
-      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
       border-bottom: 1px solid var(--border);
       flex-shrink: 0;
     }
@@ -195,7 +197,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
+      gap: 8px;
     }
 
     .brand {
@@ -208,9 +211,9 @@
     }
 
     .brand-icon {
-      width: 26px;
-      height: 26px;
-      border-radius: 8px;
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
       background: var(--bg-card);
       border: 1px solid var(--border-strong);
       display: inline-flex;
@@ -223,18 +226,64 @@
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
     }
 
     .mastery-pill {
       font-size: 12px;
       font-weight: 600;
-      padding: 4px 10px;
+      padding: 6px 10px;
       border-radius: 999px;
       background: var(--bg-card);
       border: 1px solid var(--border);
       color: var(--text-secondary);
       font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Cloud Sync Status Button in Header */
+    .sync-btn {
+      position: relative;
+      height: 36px;
+      min-width: 36px;
+      padding: 0 9px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: transform 0.14s var(--ease-spring), border-color 0.16s ease, color 0.16s ease;
+    }
+
+    .sync-btn:active { transform: scale(0.94); }
+    .sync-btn:hover { border-color: var(--border-strong); color: var(--text-primary); }
+
+    .sync-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .sync-btn[data-status="synced"] .sync-dot { background: var(--success); box-shadow: 0 0 8px var(--success); }
+    .sync-btn[data-status="unsaved"] .sync-dot { background: var(--warning); box-shadow: 0 0 8px var(--warning); }
+    .sync-btn[data-status="syncing"] .sync-dot { background: #3B82F6; }
+    .sync-btn[data-status="syncing"] { color: #60A5FA; border-color: rgba(59, 130, 246, 0.35); }
+    .sync-btn[data-status="error"] .sync-dot { background: var(--danger); box-shadow: 0 0 8px var(--danger); }
+    .sync-btn[data-status="unconfigured"] .sync-dot { background: var(--text-muted); opacity: 0.65; }
+
+    .spin {
+      animation: spin360 0.9s linear infinite;
+    }
+
+    @keyframes spin360 {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
     }
 
     /* iOS Segmented Control */
@@ -255,7 +304,8 @@
       font-family: inherit;
       font-size: 13px;
       font-weight: 600;
-      padding: 7px 6px;
+      min-height: 36px;
+      padding: 6px 6px;
       border-radius: 9px;
       cursor: pointer;
       display: flex;
@@ -270,7 +320,7 @@
     .seg-btn.active {
       background: var(--bg-card);
       color: var(--text-primary);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
     }
 
     .seg-code {
@@ -289,7 +339,7 @@
     }
 
     /* =====================================================================
-       MAIN SCROLL CONTAINER
+       MAIN SCROLL VIEW & CARDS
        ===================================================================== */
     .main-view {
       position: relative;
@@ -297,7 +347,7 @@
       flex: 1;
       overflow-y: auto;
       overflow-x: hidden;
-      padding: 18px 18px 28px;
+      padding: 16px 16px 28px;
       -webkit-overflow-scrolling: touch;
     }
 
@@ -305,13 +355,13 @@
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 20px;
-      padding: 18px;
+      padding: 16px;
       margin-bottom: 14px;
       box-shadow: var(--shadow-card);
     }
 
     .section-title {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.06em;
@@ -322,7 +372,7 @@
     .row { display: flex; align-items: center; gap: 8px; }
     .row-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 
-    /* Horizontal Scrollable Pills */
+    /* Pills */
     .pills-scroll {
       display: flex;
       gap: 7px;
@@ -339,7 +389,8 @@
       border: 1px solid var(--border);
       background: var(--bg-card-2);
       color: var(--text-secondary);
-      padding: 7px 13px;
+      min-height: 36px;
+      padding: 6px 13px;
       border-radius: 999px;
       font-family: inherit;
       font-size: 13px;
@@ -364,11 +415,11 @@
 
     .pill-count {
       font-size: 11px;
-      opacity: 0.75;
+      opacity: 0.78;
       font-variant-numeric: tabular-nums;
     }
 
-    /* Progress Summary Card */
+    /* Progress Stats */
     .progress-stats {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -410,7 +461,8 @@
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 15px 16px;
+      padding: 14px 16px;
+      min-height: 68px;
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -418,17 +470,16 @@
       color: var(--text-primary);
       font-family: inherit;
       box-shadow: var(--shadow-card);
-      transition: transform 0.16s var(--ease-spring), border-color 0.16s ease, background 0.16s ease;
+      transition: transform 0.16s var(--ease-spring), border-color 0.16s ease;
     }
 
-    .mode-card:active { transform: scale(0.98); }
+    .mode-card:active { transform: scale(0.985); }
     .mode-card:hover { border-color: var(--border-strong); }
-    .mode-card.disabled-mode { opacity: 0.45; cursor: not-allowed; }
 
     .mode-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
       background: var(--accent-soft);
       border: 1px solid var(--accent-border);
       color: var(--accent);
@@ -443,11 +494,12 @@
     .mode-desc { font-size: 12.5px; color: var(--text-secondary); line-height: 1.35; }
     .mode-arrow { color: var(--text-muted); flex-shrink: 0; }
 
-    /* Buttons */
+    /* Buttons (touch-friendly >= 44px for primary actions) */
     .btn {
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 12px 16px;
+      min-height: 44px;
+      padding: 10px 16px;
       font-family: inherit;
       font-size: 15px;
       font-weight: 600;
@@ -480,6 +532,7 @@
       background: transparent;
       border-color: transparent;
       color: var(--text-secondary);
+      min-height: 36px;
       padding: 6px 8px;
       font-size: 14px;
     }
@@ -490,11 +543,11 @@
       color: var(--danger);
     }
 
-    .btn-sm { padding: 7px 12px; font-size: 13px; border-radius: 10px; }
+    .btn-sm { min-height: 36px; padding: 6px 12px; font-size: 13px; border-radius: 10px; }
 
     .icon-btn {
-      width: 34px;
-      height: 34px;
+      width: 36px;
+      height: 36px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--bg-card-2);
@@ -517,7 +570,8 @@
       border: 1px solid var(--border-strong);
       border-radius: 13px;
       color: var(--text-primary);
-      padding: 12px 14px;
+      min-height: 44px;
+      padding: 10px 14px;
       font-family: inherit;
       font-size: 16px;
       outline: none;
@@ -536,6 +590,31 @@
       font-size: 13px;
     }
 
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-wrap .input {
+      padding-right: 46px;
+    }
+
+    .input-eye {
+      position: absolute;
+      right: 5px;
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
     .field-label {
       display: block;
       font-size: 12px;
@@ -544,12 +623,13 @@
       margin-bottom: 6px;
     }
 
-    .field-group { margin-bottom: 14px; }
+    .field-group { margin-bottom: 13px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
     /* Switch */
     .switch {
-      width: 46px;
-      height: 26px;
+      width: 48px;
+      height: 28px;
       border-radius: 999px;
       background: var(--bg-card-2);
       border: 1px solid var(--border-strong);
@@ -565,8 +645,8 @@
       position: absolute;
       top: 2px;
       left: 2px;
-      width: 20px;
-      height: 20px;
+      width: 22px;
+      height: 22px;
       border-radius: 50%;
       background: #FFFFFF;
       box-shadow: 0 1px 4px rgba(0, 0, 0, 0.28);
@@ -611,7 +691,7 @@
       background: var(--bg-card-2);
       border-radius: 999px;
       overflow: hidden;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .progress-fill {
@@ -625,7 +705,7 @@
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 6px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .stage-seg {
@@ -649,10 +729,10 @@
     }
 
     .word-hero {
-      font-size: 26px;
+      font-size: 25px;
       font-weight: 700;
       letter-spacing: -0.025em;
-      line-height: 1.2;
+      line-height: 1.22;
       word-break: break-word;
       margin-bottom: 6px;
     }
@@ -660,7 +740,17 @@
     .word-sub {
       font-size: 15px;
       color: var(--text-secondary);
-      margin-bottom: 18px;
+      margin-bottom: 6px;
+    }
+
+    .word-note {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 10px;
+      margin: 8px 0 14px;
     }
 
     /* Choice Cards (Stage 2) */
@@ -673,11 +763,12 @@
 
     .choice-btn {
       width: 100%;
+      min-height: 48px;
       text-align: left;
       background: var(--bg-card-2);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 13px 14px;
+      padding: 12px 14px;
       font-family: inherit;
       font-size: 15px;
       font-weight: 500;
@@ -728,7 +819,7 @@
 
     /* Letter Builder (Stage 3) */
     .slot-box {
-      min-height: 54px;
+      min-height: 56px;
       padding: 10px 12px;
       border-radius: 14px;
       background: var(--bg-input);
@@ -748,9 +839,9 @@
     }
 
     .letter-tile {
-      min-width: 38px;
-      height: 40px;
-      padding: 0 10px;
+      min-width: 40px;
+      height: 42px;
+      padding: 0 11px;
       border-radius: 11px;
       border: 1px solid var(--border-strong);
       background: var(--bg-card-2);
@@ -793,8 +884,8 @@
     }
 
     .char-key {
-      min-width: 34px;
-      height: 36px;
+      min-width: 35px;
+      height: 38px;
       padding: 0 8px;
       border-radius: 9px;
       border: 1px solid var(--border);
@@ -926,7 +1017,7 @@
     }
 
     /* =====================================================================
-       DICTIONARY LIST
+       DICTIONARY & SETTINGS
        ===================================================================== */
     .dict-card {
       background: var(--bg-card);
@@ -943,6 +1034,7 @@
 
     .dict-word { font-size: 15px; font-weight: 600; color: var(--text-primary); }
     .dict-trans { font-size: 13px; color: var(--text-secondary); margin-top: 2px; }
+    .dict-note-small { font-size: 11.5px; color: var(--text-muted); margin-top: 3px; }
     .dict-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 7px; }
 
     .dots-4 { display: inline-flex; gap: 3px; align-items: center; }
@@ -964,7 +1056,6 @@
       border: 1px solid var(--danger-border);
     }
 
-    /* Settings */
     .setting-row {
       display: flex;
       align-items: center;
@@ -978,8 +1069,61 @@
     .setting-title { font-size: 14px; font-weight: 600; }
     .setting-sub { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
 
+    /* GitHub Sync Card */
+    .sync-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 13px;
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+      font-size: 12.5px;
+    }
+
+    .sync-banner.status-synced { border-color: var(--success-border); background: var(--success-bg); color: var(--success); }
+    .sync-banner.status-unsaved { border-color: var(--warning-border); background: var(--warning-bg); color: var(--warning); }
+    .sync-banner.status-error { border-color: var(--danger-border); background: var(--danger-bg); color: var(--danger); }
+    .sync-banner.status-syncing { border-color: var(--accent-border); background: var(--accent-soft); color: var(--accent-hi); }
+
+    details.guide-box {
+      margin-top: 14px;
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 10px 13px;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+
+    details.guide-box summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--text-primary);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      user-select: none;
+    }
+
+    details.guide-box summary::-webkit-details-marker { display: none; }
+    details.guide-box ol { margin: 10px 0 4px; padding-left: 18px; line-height: 1.55; }
+    details.guide-box li { margin-bottom: 5px; }
+    details.guide-box code {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+    }
+
     /* =====================================================================
-       BOTTOM NAVIGATION (FROSTED iOS TAB BAR)
+       FROSTED BOTTOM TAB BAR
        ===================================================================== */
     .bottom-nav {
       position: relative;
@@ -987,8 +1131,8 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       background: var(--bg-glass);
-      backdrop-filter: blur(24px) saturate(180%);
-      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
       border-top: 1px solid var(--border);
       padding: 8px 14px calc(8px + var(--safe-bottom));
       flex-shrink: 0;
@@ -1001,9 +1145,11 @@
       font-family: inherit;
       font-size: 11px;
       font-weight: 600;
+      min-height: 44px;
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: center;
       gap: 4px;
       padding: 4px;
       cursor: pointer;
@@ -1014,12 +1160,12 @@
     .nav-btn.active { color: var(--accent); }
 
     /* =====================================================================
-       BOTTOM SHEET MODAL & TOAST
+       iOS BOTTOM SHEET MODAL & TOAST
        ===================================================================== */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.56);
+      background: rgba(0, 0, 0, 0.58);
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
       display: none;
@@ -1075,16 +1221,16 @@
       background: var(--bg-card);
       color: var(--text-primary);
       border: 1px solid var(--border-strong);
-      padding: 9px 16px;
+      padding: 10px 16px;
       border-radius: 999px;
       font-size: 13px;
       font-weight: 600;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.32);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.34);
       opacity: 0;
       pointer-events: none;
       transition: all 0.22s var(--ease-spring);
       z-index: 100;
-      max-width: 90%;
+      max-width: 92%;
       text-align: center;
     }
 
@@ -1123,6 +1269,10 @@
         </div>
         <div class="header-actions">
           <span id="header-mastery" class="mastery-pill tabular">0% освоено</span>
+          <button type="button" class="sync-btn" id="gh-sync-btn" data-status="unconfigured" title="Синхронизация GitHub" aria-label="Синхронизация GitHub">
+            <span id="gh-sync-icon"></span>
+            <span class="sync-dot"></span>
+          </button>
           <button type="button" class="icon-btn" id="theme-toggle-btn" aria-label="Переключить тему"></button>
         </div>
       </div>
@@ -1137,7 +1287,7 @@
     <!-- Main Dynamic View -->
     <main id="main-view" class="main-view"></main>
 
-    <!-- Bottom Navigation -->
+    <!-- Frosted Bottom Navigation -->
     <nav class="bottom-nav" id="bottom-nav">
       <button type="button" class="nav-btn active" data-tab="train">
         <span id="ico-nav-train"></span>
@@ -1159,7 +1309,7 @@
     <div id="modal-sheet" class="modal-sheet"></div>
   </div>
 
-  <!-- Toast -->
+  <!-- Toast Notification -->
   <div id="toast" class="toast"></div>
 
   <script>
@@ -1167,10 +1317,32 @@
       'use strict';
 
       /* =====================================================================
-         VECTOR SVG ICONS (1.75px stroke, Apple SF Symbols / Linear style)
+         INLINE PWA MANIFEST (Blob URI for standalone iOS/Android support)
+         ===================================================================== */
+      try {
+        const manifest = {
+          name: 'Lexis — Персональный тренажёр слов',
+          short_name: 'Lexis',
+          start_url: '.',
+          display: 'standalone',
+          background_color: '#090A0F',
+          theme_color: '#090A0F',
+          icons: [{
+            src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%23090A0F'/%3E%3Cpath d='M62 54v72h56' fill='none' stroke='%233B82F6' stroke-width='15' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='120' cy='58' r='9' fill='%2310B981'/%3E%3C/svg%3E",
+            sizes: '180x180',
+            type: 'image/svg+xml'
+          }]
+        };
+        const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+        const link = document.getElementById('pwa-manifest');
+        if (link) link.href = URL.createObjectURL(blob);
+      } catch (e) {}
+
+      /* =====================================================================
+         VECTOR SVG ICONS (Inline, crisp 1.75px stroke)
          ===================================================================== */
       const ICONS = {
-        logo: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4v16h14"/><circle cx="17" cy="6" r="2.3" fill="currentColor" stroke="none"/></svg>`,
+        logo: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4v16h14"/><circle cx="17" cy="6" r="2.3" fill="currentColor" stroke="none"/></svg>`,
         train: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`,
         dict: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>`,
         settings: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>`,
@@ -1178,47 +1350,53 @@
         keyboard: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M6 12h.01M10 12h.01M14 12h.01M18 12h.01M7 16h10"/></svg>`,
         grid: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>`,
         verbs: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>`,
+        cloud: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>`,
+        spinner: `<svg class="spin" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>`,
+        refresh: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>`,
         chevRight: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>`,
         chevLeft: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>`,
+        chevDown: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>`,
         volume: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>`,
         edit: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>`,
         trash: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>`,
         plus: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>`,
         x: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`,
-        check: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`,
+        check: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`,
         sun: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>`,
         moon: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`,
         alert: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>`,
         bulb: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>`,
         download: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>`,
-        upload: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>`
+        upload: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>`,
+        eye: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>`,
+        eyeOff: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>`
       };
 
       /* =====================================================================
-         SAFE BROWSER WRAPPERS (Zero runtime crashes in sandboxed iframes)
+         SAFE STORAGE & TTS WRAPPERS
          ===================================================================== */
-      const memoryStorage = {};
+      const memFallback = {};
       const safeStorage = {
         get(key) {
           try {
             return window.localStorage.getItem(key);
           } catch (e) {
-            return Object.prototype.hasOwnProperty.call(memoryStorage, key) ? memoryStorage[key] : null;
+            return Object.prototype.hasOwnProperty.call(memFallback, key) ? memFallback[key] : null;
           }
         },
         set(key, val) {
           try {
             window.localStorage.setItem(key, val);
           } catch (e) {
-            memoryStorage[key] = val;
+            memFallback[key] = val;
           }
         }
       };
 
       const LANG_META = {
-        cs: { name: 'Чешский', code: 'CZ', tts: 'cs-CZ' },
-        en: { name: 'Английский', code: 'EN', tts: 'en-US' },
-        de: { name: 'Немецкий', code: 'DE', tts: 'de-DE' }
+        cs: { name: 'Чешский', code: 'CZ', tts: 'cs-CZ', prefix: 'cs' },
+        en: { name: 'Английский', code: 'EN', tts: 'en-US', prefix: 'en' },
+        de: { name: 'Немецкий', code: 'DE', tts: 'de-DE', prefix: 'de' }
       };
 
       function safeSpeak(text, lang) {
@@ -1230,54 +1408,91 @@
           if (!clean) return;
           window.speechSynthesis.cancel();
           const u = new SpeechSynthesisUtterance(clean);
-          u.lang = (LANG_META[lang] && LANG_META[lang].tts) || 'en-US';
+          const meta = LANG_META[lang] || LANG_META.en;
+          u.lang = meta.tts;
           u.rate = 0.94;
+          try {
+            const voices = window.speechSynthesis.getVoices() || [];
+            const match = voices.find(v => v.lang && v.lang.toLowerCase() === meta.tts.toLowerCase())
+              || voices.find(v => v.lang && v.lang.toLowerCase().startsWith(meta.prefix));
+            if (match) u.voice = match;
+          } catch (err) {}
           window.speechSynthesis.speak(u);
-        } catch (e) {
-          // Silently ignore TTS errors on restricted browsers
-        }
+        } catch (e) {}
       }
 
       /* =====================================================================
-         DATA MODEL & STARTER DATASETS
+         UTF-8 SAFE BASE64 HELPERS (Handles Cyrillic, čárky/háčky, umlauts)
          ===================================================================== */
-      const STORAGE_KEY = 'lexis_v3_db';
+      function utf8ToBase64(str) {
+        const bytes = new TextEncoder().encode(str);
+        let binary = '';
+        const chunk = 0x8000;
+        for (let i = 0; i < bytes.length; i += chunk) {
+          binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+        }
+        return btoa(binary);
+      }
+
+      function base64ToUtf8(b64) {
+        const clean = String(b64 || '').replace(/\s+/g, '');
+        const binary = atob(clean);
+        const bytes = new Uint8Array(binary.length);
+        for (let i = 0; i < binary.length; i++) {
+          bytes[i] = binary.charCodeAt(i);
+        }
+        return new TextDecoder().decode(bytes);
+      }
+
+      /* =====================================================================
+         DATA MODEL, DETERMINISTIC STARTER DATA & STORAGE KEYS
+         ===================================================================== */
+      const DB_KEY = 'lexis_v4_db';
+      const GH_CONFIG_KEY = 'lexis_gh_config'; // Strictly isolated from synced/exported JSON
+      const STARTER_TS = 1700000000000;        // Fixed baseline timestamp so fresh devices merge cleanly
+
       const CS_CHARS = ['á','č','ď','é','ě','í','ň','ó','ř','š','ť','ú','ů','ý','ž'];
       const DE_CHARS = ['ä','ö','ü','ß'];
 
       function uid() {
-        return 'id' + Math.random().toString(36).slice(2, 9) + Date.now().toString(36).slice(-4);
+        return 'id_' + Math.random().toString(36).slice(2, 9) + Date.now().toString(36).slice(-4);
       }
 
       function makeWord(word, translation, opts = {}) {
         return {
-          id: uid(),
+          id: opts.id || uid(),
           word,
           translation,
           article: opts.article || '',
+          note: opts.note || '',
           lectureId: opts.lectureId || null,
-          mastery: 0, // 0..4 (4 dots)
-          mistakes: 0
+          mastery: opts.mastery || 0,
+          mistakes: opts.mistakes || 0,
+          updatedAt: opts.updatedAt || Date.now()
         };
       }
 
-      function makeVerb(translation, f1, f2, f3) {
+      function makeVerb(translation, f1, f2, f3, opts = {}) {
         return {
-          id: uid(),
+          id: opts.id || uid(),
           translation,
           f1,
           f2,
           f3,
-          mastery: 0,
-          mistakes: 0
+          mastery: opts.mastery || 0,
+          mistakes: opts.mistakes || 0,
+          updatedAt: opts.updatedAt || Date.now()
         };
       }
 
       function createStarterDB() {
-        const l1 = { id: 'lec_1', name: 'Лекция 1' };
-        const l2 = { id: 'lec_2', name: 'Лекция 2' };
+        const l1 = { id: 'cs_lec_1', name: 'Лекция 1', updatedAt: STARTER_TS };
+        const l2 = { id: 'cs_lec_2', name: 'Лекция 2', updatedAt: STARTER_TS };
+        const st = { updatedAt: STARTER_TS };
+
         return {
-          version: 3,
+          version: 4,
+          deletedIds: {},
           settings: {
             theme: 'dark',
             autoTTS: true,
@@ -1287,164 +1502,636 @@
           cs: {
             lectures: [l1, l2],
             words: [
-              makeWord('důležitý', 'важный', { lectureId: l1.id }),
-              makeWord('požadavek', 'требование', { lectureId: l1.id }),
-              makeWord('příliš', 'слишком', { lectureId: l1.id }),
-              makeWord('využít', 'использовать', { lectureId: l1.id }),
-              makeWord('příležitost', 'возможность', { lectureId: l1.id }),
-              makeWord('překvapení', 'сюрприз', { lectureId: l1.id }),
-              makeWord('rozhodnutí', 'решение', { lectureId: l1.id }),
-              makeWord('zkušenost', 'опыт', { lectureId: l1.id }),
-              makeWord('závěrečný', 'итоговый', { lectureId: l1.id }),
-              makeWord('vysvětlit', 'объяснить', { lectureId: l1.id }),
+              makeWord('důležitý', 'важный', { id: 'cs_w_1', lectureId: l1.id, note: 'přídavné jméno', ...st }),
+              makeWord('požadavek', 'требование', { id: 'cs_w_2', lectureId: l1.id, ...st }),
+              makeWord('příliš', 'слишком', { id: 'cs_w_3', lectureId: l1.id, ...st }),
+              makeWord('využít', 'использовать', { id: 'cs_w_4', lectureId: l1.id, ...st }),
+              makeWord('zkušenost', 'опыт', { id: 'cs_w_5', lectureId: l1.id, ...st }),
 
-              makeWord('souviset', 'быть связанным', { lectureId: l2.id }),
-              makeWord('porovnání', 'сравнение', { lectureId: l2.id }),
-              makeWord('podmínka', 'условие', { lectureId: l2.id }),
-              makeWord('zlepšit', 'улучшить', { lectureId: l2.id }),
-              makeWord('přístup', 'подход', { lectureId: l2.id }),
-              makeWord('schopnost', 'способность', { lectureId: l2.id }),
-              makeWord('přednáška', 'лекция', { lectureId: l2.id }),
-              makeWord('zkouška', 'экзамен', { lectureId: l2.id })
+              makeWord('úspěch', 'успех', { id: 'cs_w_6', lectureId: l2.id, ...st }),
+              makeWord('příležitost', 'возможность', { id: 'cs_w_7', lectureId: l2.id, ...st }),
+              makeWord('řešení', 'решение', { id: 'cs_w_8', lectureId: l2.id, ...st }),
+              makeWord('srovnání', 'сравнение', { id: 'cs_w_9', lectureId: l2.id, ...st }),
+              makeWord('prostředí', 'среда / окружение', { id: 'cs_w_10', lectureId: l2.id, ...st })
             ],
             math: [
-              makeWord('rovnice', 'уравнение'),
-              makeWord('zlomek', 'дробь'),
-              makeWord('odmocnina', 'корень'),
-              makeWord('mocnina', 'степень'),
-              makeWord('čitatel', 'числитель'),
-              makeWord('jmenovatel', 'знаменатель'),
-              makeWord('množina', 'множество'),
-              makeWord('průnik', 'пересечение'),
-              makeWord('sjednocení', 'объединение'),
-              makeWord('nerovnice', 'неравенство')
+              makeWord('rovnice', 'уравнение', { id: 'cs_m_1', ...st }),
+              makeWord('zlomek', 'дробь', { id: 'cs_m_2', ...st }),
+              makeWord('odmocnina', 'корень', { id: 'cs_m_3', ...st }),
+              makeWord('derivace', 'производная', { id: 'cs_m_4', ...st }),
+              makeWord('množina', 'множество', { id: 'cs_m_5', ...st }),
+              makeWord('nerovnost', 'неравенство', { id: 'cs_m_6', ...st }),
+              makeWord('pravděpodobnost', 'вероятность', { id: 'cs_m_7', ...st }),
+              makeWord('jmenovatel', 'знаменатель', { id: 'cs_m_8', ...st })
             ]
           },
           en: {
             words: [
-              makeWord('inevitable', 'неизбежный'),
-              makeWord('sufficient', 'достаточный'),
-              makeWord('ambiguous', 'двусмысленный'),
-              makeWord('consequence', 'последствие'),
-              makeWord('implement', 'внедрять'),
-              makeWord('arbitrary', 'произвольный'),
-              makeWord('coherent', 'связный / логичный'),
-              makeWord('substantial', 'значительный')
+              makeWord('inevitable', 'неизбежный', { id: 'en_w_1', ...st }),
+              makeWord('sufficient', 'достаточный', { id: 'en_w_2', ...st }),
+              makeWord('ambiguous', 'двусмысленный', { id: 'en_w_3', ...st }),
+              makeWord('consequence', 'последствие', { id: 'en_w_4', ...st }),
+              makeWord('implement', 'внедрять / реализовать', { id: 'en_w_5', ...st }),
+              makeWord('arbitrary', 'произвольный', { id: 'en_w_6', ...st }),
+              makeWord('coherent', 'связный / логичный', { id: 'en_w_7', ...st }),
+              makeWord('substantial', 'значительный', { id: 'en_w_8', ...st })
             ],
             math: [
-              makeWord('equation', 'уравнение'),
-              makeWord('fraction', 'дробь'),
-              makeWord('square root', 'квадратный корень'),
-              makeWord('denominator', 'знаменатель'),
-              makeWord('numerator', 'числитель'),
-              makeWord('inequality', 'неравенство'),
-              makeWord('derivative', 'производная'),
-              makeWord('intersection', 'пересечение')
+              makeWord('equation', 'уравнение', { id: 'en_m_1', ...st }),
+              makeWord('derivative', 'производная', { id: 'en_m_2', ...st }),
+              makeWord('denominator', 'знаменатель', { id: 'en_m_3', ...st }),
+              makeWord('inequality', 'неравенство', { id: 'en_m_4', ...st }),
+              makeWord('probability', 'вероятность', { id: 'en_m_5', ...st }),
+              makeWord('integer', 'целое число', { id: 'en_m_6', ...st }),
+              makeWord('numerator', 'числитель', { id: 'en_m_7', ...st }),
+              makeWord('square root', 'квадратный корень', { id: 'en_m_8', ...st })
             ],
             verbs: [
-              makeVerb('возникать', 'arise', 'arose', 'arisen'),
-              makeVerb('запрещать', 'forbid', 'forbade', 'forbidden'),
-              makeVerb('уменьшаться', 'shrink', 'shrank', 'shrunk'),
-              makeVerb('отзывать / снимать', 'withdraw', 'withdrew', 'withdrawn'),
-              makeVerb('искать', 'seek', 'sought', 'sought'),
-              makeVerb('выбирать', 'choose', 'chose', 'chosen'),
-              makeVerb('расти', 'grow', 'grew', 'grown'),
-              makeVerb('понимать', 'understand', 'understood', 'understood')
+              makeVerb('писать', 'write', 'wrote', 'written', { id: 'en_v_1', ...st }),
+              makeVerb('выбирать', 'choose', 'chose', 'chosen', { id: 'en_v_2', ...st }),
+              makeVerb('возникать', 'arise', 'arose', 'arisen', { id: 'en_v_3', ...st }),
+              makeVerb('запрещать', 'forbid', 'forbade', 'forbidden', { id: 'en_v_4', ...st }),
+              makeVerb('отзывать / снимать', 'withdraw', 'withdrew', 'withdrawn', { id: 'en_v_5', ...st }),
+              makeVerb('подвергаться / проходить', 'undergo', 'underwent', 'undergone', { id: 'en_v_6', ...st }),
+              makeVerb('искать', 'seek', 'sought', 'sought', { id: 'en_v_7', ...st }),
+              makeVerb('разделять / раскалывать', 'split', 'split', 'split', { id: 'en_v_8', ...st })
             ]
           },
           de: {
             words: [
-              makeWord('Möglichkeit', 'возможность', { article: 'die' }),
-              makeWord('Lösung', 'решение', { article: 'die' }),
-              makeWord('Erfahrung', 'опыт', { article: 'die' }),
-              makeWord('Verhältnis', 'соотношение', { article: 'das' }),
-              makeWord('Voraussetzung', 'условие / предпосылка', { article: 'die' }),
-              makeWord('überzeugen', 'убеждать'),
-              makeWord('schließlich', 'в конце концов'),
-              makeWord('außerdem', 'кроме того')
+              makeWord('Möglichkeit', 'возможность', { id: 'de_w_1', article: 'die', ...st }),
+              makeWord('Lösung', 'решение', { id: 'de_w_2', article: 'die', ...st }),
+              makeWord('Erfahrung', 'опыт', { id: 'de_w_3', article: 'die', ...st }),
+              makeWord('Verhältnis', 'соотношение', { id: 'de_w_4', article: 'das', ...st }),
+              makeWord('Voraussetzung', 'условие / предпосылка', { id: 'de_w_5', article: 'die', ...st }),
+              makeWord('überzeugen', 'убеждать', { id: 'de_w_6', ...st }),
+              makeWord('schließlich', 'в конце концов', { id: 'de_w_7', ...st }),
+              makeWord('außerdem', 'кроме того', { id: 'de_w_8', ...st })
             ],
             math: [
-              makeWord('Gleichung', 'уравнение', { article: 'die' }),
-              makeWord('Bruch', 'дробь', { article: 'der' }),
-              makeWord('Wurzel', 'корень', { article: 'die' }),
-              makeWord('Menge', 'множество', { article: 'die' }),
-              makeWord('Ungleichung', 'неравенство', { article: 'die' }),
-              makeWord('Nenner', 'знаменатель', { article: 'der' }),
-              makeWord('Zähler', 'числитель', { article: 'der' }),
-              makeWord('Ableitung', 'производная', { article: 'die' })
+              makeWord('Gleichung', 'уравнение', { id: 'de_m_1', article: 'die', ...st }),
+              makeWord('Bruch', 'дробь', { id: 'de_m_2', article: 'der', ...st }),
+              makeWord('Wurzel', 'корень', { id: 'de_m_3', article: 'die', ...st }),
+              makeWord('Ableitung', 'производная', { id: 'de_m_4', article: 'die', ...st }),
+              makeWord('Menge', 'множество', { id: 'de_m_5', article: 'die', ...st }),
+              makeWord('Ungleichung', 'неравенство', { id: 'de_m_6', article: 'die', ...st }),
+              makeWord('Wahrscheinlichkeit', 'вероятность', { id: 'de_m_7', article: 'die', ...st }),
+              makeWord('Nenner', 'знаменатель', { id: 'de_m_8', article: 'der', ...st })
             ],
             verbs: [
-              makeVerb('начинать', 'beginnen', 'begann', 'hat begonnen'),
-              makeVerb('решать', 'entscheiden', 'entschied', 'hat entschieden'),
-              makeVerb('сравнивать', 'vergleichen', 'verglich', 'hat verglichen'),
-              makeVerb('расти', 'wachsen', 'wuchs', 'ist gewachsen'),
-              makeVerb('оставаться', 'bleiben', 'blieb', 'ist geblieben'),
-              makeVerb('тянуть', 'ziehen', 'zog', 'hat gezogen'),
-              makeVerb('находить', 'finden', 'fand', 'hat gefunden'),
-              makeVerb('понимать', 'verstehen', 'verstand', 'hat verstanden')
+              makeVerb('писать', 'schreiben', 'schrieb', 'hat geschrieben', { id: 'de_v_1', ...st }),
+              makeVerb('ехать', 'fahren', 'fuhr', 'ist gefahren', { id: 'de_v_2', ...st }),
+              makeVerb('забывать', 'vergessen', 'vergaß', 'hat vergessen', { id: 'de_v_3', ...st }),
+              makeVerb('решать', 'entscheiden', 'entschied', 'hat entschieden', { id: 'de_v_4', ...st }),
+              makeVerb('начинать', 'beginnen', 'begann', 'hat begonnen', { id: 'de_v_5', ...st }),
+              makeVerb('понимать', 'verstehen', 'verstand', 'hat verstanden', { id: 'de_v_6', ...st }),
+              makeVerb('расти', 'wachsen', 'wuchs', 'ist gewachsen', { id: 'de_v_7', ...st }),
+              makeVerb('предлагать', 'bieten', 'bot', 'hat geboten', { id: 'de_v_8', ...st })
             ]
+          }
+        };
+      }
+
+      function normalizeDB(raw) {
+        if (!raw || !raw.cs || !raw.en || !raw.de) return createStarterDB();
+        const def = createStarterDB();
+        const normItems = (arr, isVerb = false) => (Array.isArray(arr) ? arr : []).map(it => {
+          if (isVerb) {
+            return {
+              id: it.id || uid(),
+              translation: String(it.translation || ''),
+              f1: String(it.f1 || ''),
+              f2: String(it.f2 || ''),
+              f3: String(it.f3 || ''),
+              mastery: Number(it.mastery) || 0,
+              mistakes: Number(it.mistakes) || 0,
+              updatedAt: Number(it.updatedAt) || STARTER_TS
+            };
+          }
+          return {
+            id: it.id || uid(),
+            word: String(it.word || ''),
+            translation: String(it.translation || ''),
+            article: String(it.article || ''),
+            note: String(it.note || ''),
+            lectureId: it.lectureId || null,
+            mastery: Number(it.mastery) || 0,
+            mistakes: Number(it.mistakes) || 0,
+            updatedAt: Number(it.updatedAt) || STARTER_TS
+          };
+        });
+
+        const lectures = (Array.isArray(raw.cs.lectures) ? raw.cs.lectures : def.cs.lectures).map(l => ({
+          id: l.id || uid(),
+          name: String(l.name || 'Лекция'),
+          updatedAt: Number(l.updatedAt) || STARTER_TS
+        }));
+
+        return {
+          version: 4,
+          deletedIds: (raw.deletedIds && typeof raw.deletedIds === 'object') ? { ...raw.deletedIds } : {},
+          settings: {
+            theme: raw.settings?.theme === 'light' ? 'light' : 'dark',
+            autoTTS: raw.settings?.autoTTS !== false,
+            checkDeArticles: Boolean(raw.settings?.checkDeArticles),
+            batchSize: Number(raw.settings?.batchSize) || 7
+          },
+          cs: {
+            lectures: lectures.length ? lectures : def.cs.lectures,
+            words: normItems(raw.cs.words),
+            math: normItems(raw.cs.math)
+          },
+          en: {
+            words: normItems(raw.en.words),
+            math: normItems(raw.en.math),
+            verbs: normItems(raw.en.verbs, true)
+          },
+          de: {
+            words: normItems(raw.de.words),
+            math: normItems(raw.de.math),
+            verbs: normItems(raw.de.verbs, true)
           }
         };
       }
 
       function loadDB() {
         try {
-          const raw = safeStorage.get(STORAGE_KEY);
+          const raw = safeStorage.get(DB_KEY);
           if (!raw) {
             const starter = createStarterDB();
-            safeStorage.set(STORAGE_KEY, JSON.stringify(starter));
+            safeStorage.set(DB_KEY, JSON.stringify(starter));
             return starter;
           }
-          const parsed = JSON.parse(raw);
-          if (!parsed || !parsed.cs || !parsed.en || !parsed.de) return createStarterDB();
-          return parsed;
+          return normalizeDB(JSON.parse(raw));
         } catch (e) {
           return createStarterDB();
         }
       }
 
-      let db = loadDB();
-      function saveDB() {
+      /* Isolated GitHub Config (NEVER serialized into db or backups) */
+      function loadGhConfig() {
+        const defaults = {
+          owner: '',
+          repo: '',
+          branch: 'main',
+          path: 'lexis-data.json',
+          token: '',
+          autoSync: true,
+          lastSyncAt: null
+        };
         try {
-          safeStorage.set(STORAGE_KEY, JSON.stringify(db));
+          const raw = safeStorage.get(GH_CONFIG_KEY);
+          if (!raw) return defaults;
+          return { ...defaults, ...JSON.parse(raw) };
+        } catch (e) {
+          return defaults;
+        }
+      }
+
+      let db = loadDB();
+      let ghConfig = loadGhConfig();
+
+      function saveGhConfig() {
+        try {
+          safeStorage.set(GH_CONFIG_KEY, JSON.stringify(ghConfig));
         } catch (e) {}
       }
 
+      function isGhConfigured() {
+        return Boolean(
+          ghConfig.owner.trim() &&
+          ghConfig.repo.trim() &&
+          ghConfig.path.trim() &&
+          ghConfig.token.trim()
+        );
+      }
+
       /* =====================================================================
-         APPLICATION STATE & TIMERS
+         APP STATE, TIMERS & SYNC STATE
          ===================================================================== */
       const state = {
         lang: 'cs',
-        tab: 'train',           // 'train' | 'dict' | 'settings'
-        // Train selection
-        csSection: 'lectures',  // 'lectures' | 'math'
-        csLectureId: 'lec_1',
-        otherSection: 'words',  // 'words' | 'math' | 'verbs'
+        tab: 'train',            // 'train' | 'dict' | 'settings'
+        csSection: 'lectures',   // 'lectures' | 'math'
+        csLectureId: 'all',      // 'all' | lectureId
+        otherSection: 'words',   // 'words' | 'math' | 'verbs'
         onlyHard: false,
-        verbSubMode: 'v2v3',    // 'v2v3' | 'all3'
-        // Dictionary
-        dictSection: 'words',   // 'words' | 'math' | 'verbs'
+        verbSubMode: 'v2v3',     // 'v2v3' | 'all3'
+        dictSection: 'words',    // 'words' | 'math' | 'verbs'
         dictLectureId: 'all',
-        dictFilter: 'all',      // 'all' | 'hard'
+        dictFilter: 'all',       // 'all' | 'hard'
         dictSearch: '',
-        // Active Session
         session: null,
-        // Keyboard / Diacritics
         shiftOn: false,
-        activeInputId: null
+        activeInputId: null,
+        showToken: false,
+        sync: {
+          status: isGhConfigured() ? 'synced' : 'unconfigured', // synced | unsaved | syncing | error | unconfigured
+          message: '',
+          inFlight: false
+        }
       };
 
       let sessionTimer = null;
       let pairsInterval = null;
       let toastTimer = null;
+      let autoPushTimer = null;
 
-      function clearTimers() {
+      function clearSessionTimers() {
         if (sessionTimer) { clearTimeout(sessionTimer); sessionTimer = null; }
         if (pairsInterval) { clearInterval(pairsInterval); pairsInterval = null; }
       }
 
+      function saveDB(markDirty = true) {
+        try {
+          safeStorage.set(DB_KEY, JSON.stringify(db));
+        } catch (e) {}
+
+        if (markDirty && isGhConfigured()) {
+          if (state.sync.status !== 'syncing') {
+            state.sync.status = 'unsaved';
+            state.sync.message = 'Есть несинхронизированные изменения';
+            updateSyncUI();
+          }
+          if (ghConfig.autoSync) {
+            scheduleAutoPush();
+          }
+        }
+      }
+
+      function scheduleAutoPush() {
+        if (!isGhConfigured() || !ghConfig.autoSync) return;
+        clearTimeout(autoPushTimer);
+        autoPushTimer = setTimeout(() => {
+          if (!state.sync.inFlight && isGhConfigured() && ghConfig.autoSync) {
+            syncSmartMerge({ silent: true });
+          }
+        }, 4000);
+      }
+
       /* =====================================================================
-         HELPERS
+         GITHUB REST API TWO-WAY SYNCHRONIZATION & SMART MERGE
+         ===================================================================== */
+      function buildSyncPayload() {
+        // Explicit deep copy ensuring zero GitHub credentials ever enter the payload
+        return {
+          version: 4,
+          deletedIds: db.deletedIds || {},
+          settings: {
+            theme: db.settings.theme,
+            autoTTS: db.settings.autoTTS,
+            checkDeArticles: db.settings.checkDeArticles,
+            batchSize: db.settings.batchSize
+          },
+          cs: db.cs,
+          en: db.en,
+          de: db.de
+        };
+      }
+
+      function mergeCollections(localArr, remoteArr, deletedMap) {
+        const map = new Map();
+        for (const item of (localArr || [])) {
+          if (item && item.id) map.set(item.id, item);
+        }
+        for (const rItem of (remoteArr || [])) {
+          if (!rItem || !rItem.id) continue;
+          const lItem = map.get(rItem.id);
+          if (!lItem) {
+            map.set(rItem.id, rItem);
+          } else {
+            const lTs = Number(lItem.updatedAt) || 0;
+            const rTs = Number(rItem.updatedAt) || 0;
+            if (rTs > lTs) {
+              map.set(rItem.id, rItem);
+            } else if (rTs === lTs && (rItem.mastery || 0) > (lItem.mastery || 0)) {
+              map.set(rItem.id, rItem);
+            }
+          }
+        }
+        const merged = [];
+        for (const item of map.values()) {
+          const delTs = Number(deletedMap[item.id]) || 0;
+          const itemTs = Number(item.updatedAt) || 0;
+          if (delTs > 0 && delTs >= itemTs) continue; // Honor tombstone deletion
+          merged.push(item);
+        }
+        return merged;
+      }
+
+      function mergeDatabases(localDb, remoteRaw) {
+        const remoteDb = normalizeDB(remoteRaw);
+        const deletedIds = { ...(localDb.deletedIds || {}) };
+        for (const [id, ts] of Object.entries(remoteDb.deletedIds || {})) {
+          deletedIds[id] = Math.max(Number(deletedIds[id]) || 0, Number(ts) || 0);
+        }
+
+        const lectures = mergeCollections(localDb.cs.lectures, remoteDb.cs.lectures, deletedIds);
+        const safeLectures = lectures.length
+          ? lectures
+          : [{ id: 'cs_lec_1', name: 'Лекция 1', updatedAt: Date.now() }];
+        const validLecIds = new Set(safeLectures.map(l => l.id));
+
+        const csWords = mergeCollections(localDb.cs.words, remoteDb.cs.words, deletedIds).map(w => ({
+          ...w,
+          lectureId: validLecIds.has(w.lectureId) ? w.lectureId : safeLectures[0].id
+        }));
+
+        return {
+          version: 4,
+          deletedIds,
+          settings: { ...localDb.settings }, // Preserve local device preferences
+          cs: {
+            lectures: safeLectures,
+            words: csWords,
+            math: mergeCollections(localDb.cs.math, remoteDb.cs.math, deletedIds)
+          },
+          en: {
+            words: mergeCollections(localDb.en.words, remoteDb.en.words, deletedIds),
+            math: mergeCollections(localDb.en.math, remoteDb.en.math, deletedIds),
+            verbs: mergeCollections(localDb.en.verbs, remoteDb.en.verbs, deletedIds)
+          },
+          de: {
+            words: mergeCollections(localDb.de.words, remoteDb.de.words, deletedIds),
+            math: mergeCollections(localDb.de.math, remoteDb.de.math, deletedIds),
+            verbs: mergeCollections(localDb.de.verbs, remoteDb.de.verbs, deletedIds)
+          }
+        };
+      }
+
+      function ghApiUrl(includeRef = false) {
+        const owner = encodeURIComponent(ghConfig.owner.trim());
+        const repo = encodeURIComponent(ghConfig.repo.trim());
+        const cleanPath = ghConfig.path.trim().replace(/^\/+/, '').split('/').map(encodeURIComponent).join('/');
+        const base = `https://api.github.com/repos/${owner}/${repo}/contents/${cleanPath}`;
+        if (includeRef && ghConfig.branch.trim()) {
+          return `${base}?ref=${encodeURIComponent(ghConfig.branch.trim())}`;
+        }
+        return base;
+      }
+
+      function ghHeaders(withJsonBody = false) {
+        const h = {
+          'Authorization': `Bearer ${ghConfig.token.trim()}`,
+          'Accept': 'application/vnd.github+json',
+          'X-GitHub-Api-Version': '2022-11-28'
+        };
+        if (withJsonBody) h['Content-Type'] = 'application/json';
+        return h;
+      }
+
+      function mapGhError(status, context = 'general') {
+        if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+          return 'Нет подключения к интернету';
+        }
+        if (status === 401) return 'Ошибка 401: неверный или истёкший токен GitHub';
+        if (status === 403) return 'Ошибка 403: недостаточно прав (нужно Contents: Read and write)';
+        if (status === 404) {
+          if (context === 'pull') return 'Ошибка 404: файл данных, репозиторий или ветка не найдены';
+          return 'Ошибка 404: репозиторий или ветка не найдены';
+        }
+        if (status === 409) return 'Конфликт версий (409) — повторите синхронизацию';
+        if (status === 422) return 'Ошибка 422: некорректное имя ветки или пути файла';
+        return `Ошибка GitHub API (${status || 'сеть'})`;
+      }
+
+      async function ghGetFile() {
+        if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+          throw new Error('Нет подключения к интернету');
+        }
+        let resp;
+        try {
+          resp = await fetch(ghApiUrl(true), {
+            method: 'GET',
+            headers: ghHeaders(false),
+            cache: 'no-store'
+          });
+        } catch (err) {
+          throw new Error('Нет подключения к интернету или запрос заблокирован');
+        }
+
+        if (resp.status === 404) {
+          return { exists: false, sha: null, data: null };
+        }
+        if (!resp.ok) {
+          throw new Error(mapGhError(resp.status, 'pull'));
+        }
+
+        const json = await resp.json();
+        if (!json || typeof json.content !== 'string') {
+          throw new Error('Неожиданный формат ответа GitHub');
+        }
+        let parsed;
+        try {
+          parsed = JSON.parse(base64ToUtf8(json.content));
+        } catch (e) {
+          throw new Error('Файл на GitHub повреждён (некорректный JSON)');
+        }
+        return { exists: true, sha: json.sha, data: parsed };
+      }
+
+      async function ghPutFile(payloadObj, sha = null) {
+        if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+          throw new Error('Нет подключения к интернету');
+        }
+        const body = {
+          message: 'Sync Lexis data',
+          content: utf8ToBase64(JSON.stringify(payloadObj, null, 2)),
+          branch: ghConfig.branch.trim() || 'main'
+        };
+        if (sha) body.sha = sha;
+
+        let resp;
+        try {
+          resp = await fetch(ghApiUrl(false), {
+            method: 'PUT',
+            headers: ghHeaders(true),
+            cache: 'no-store',
+            body: JSON.stringify(body)
+          });
+        } catch (err) {
+          throw new Error('Нет подключения к интернету или запрос заблокирован');
+        }
+
+        if (resp.status === 409) {
+          const e = new Error('CONFLICT');
+          e.status = 409;
+          throw e;
+        }
+        if (!resp.ok) {
+          throw new Error(mapGhError(resp.status, 'push'));
+        }
+        return await resp.json();
+      }
+
+      async function syncSmartMerge(opts = {}) {
+        if (!isGhConfigured()) {
+          state.sync.status = 'unconfigured';
+          state.sync.message = 'Укажите логин, репозиторий и токен';
+          updateSyncUI();
+          if (!opts.silent) showToast('Сначала настройте GitHub');
+          return;
+        }
+        if (state.sync.inFlight) return;
+        clearTimeout(autoPushTimer);
+
+        state.sync.inFlight = true;
+        state.sync.status = 'syncing';
+        state.sync.message = 'Синхронизация с GitHub...';
+        updateSyncUI();
+
+        try {
+          let attempt = 0;
+          while (attempt < 2) {
+            attempt++;
+            const remote = await ghGetFile();
+            if (remote.exists && remote.data) {
+              db = mergeDatabases(db, remote.data);
+            }
+            const payload = buildSyncPayload();
+            try {
+              await ghPutFile(payload, remote.sha);
+              break;
+            } catch (putErr) {
+              if (putErr.status === 409 && attempt < 2) {
+                continue; // Re-fetch latest SHA & re-merge once
+              }
+              throw putErr;
+            }
+          }
+
+          saveDB(false);
+          ghConfig.lastSyncAt = Date.now();
+          saveGhConfig();
+          state.sync.status = 'synced';
+          state.sync.message = 'Синхронизировано';
+          updateHeaderMastery();
+          if (!opts.silent) showToast('Синхронизировано с GitHub');
+          // Refresh view only if user is not mid-typing in a session
+          if (!state.session) render();
+        } catch (err) {
+          state.sync.status = 'error';
+          state.sync.message = err.message || 'Ошибка синхронизации';
+          if (!opts.silent) showToast(state.sync.message);
+        } finally {
+          state.sync.inFlight = false;
+          updateSyncUI();
+        }
+      }
+
+      async function syncPullReplace() {
+        if (!isGhConfigured()) {
+          showToast('Заполните настройки GitHub');
+          return;
+        }
+        if (state.sync.inFlight) return;
+        clearTimeout(autoPushTimer);
+
+        state.sync.inFlight = true;
+        state.sync.status = 'syncing';
+        state.sync.message = 'Загрузка с GitHub...';
+        updateSyncUI();
+
+        try {
+          const remote = await ghGetFile();
+          if (!remote.exists || !remote.data) {
+            throw new Error('Файл данных на GitHub пока не создан');
+          }
+          const preservedTheme = db.settings.theme;
+          db = normalizeDB(remote.data);
+          db.settings.theme = preservedTheme;
+          saveDB(false);
+          ghConfig.lastSyncAt = Date.now();
+          saveGhConfig();
+          state.sync.status = 'synced';
+          state.sync.message = 'Загружено с GitHub';
+          showToast('Данные загружены с GitHub');
+          render();
+        } catch (err) {
+          state.sync.status = 'error';
+          state.sync.message = err.message || 'Ошибка загрузки';
+          showToast(state.sync.message);
+        } finally {
+          state.sync.inFlight = false;
+          updateSyncUI();
+        }
+      }
+
+      async function syncPushForce() {
+        if (!isGhConfigured()) {
+          showToast('Заполните настройки GitHub');
+          return;
+        }
+        if (state.sync.inFlight) return;
+        clearTimeout(autoPushTimer);
+
+        state.sync.inFlight = true;
+        state.sync.status = 'syncing';
+        state.sync.message = 'Отправка на GitHub...';
+        updateSyncUI();
+
+        try {
+          let attempt = 0;
+          while (attempt < 2) {
+            attempt++;
+            const remote = await ghGetFile();
+            try {
+              await ghPutFile(buildSyncPayload(), remote.sha);
+              break;
+            } catch (putErr) {
+              if (putErr.status === 409 && attempt < 2) continue;
+              throw putErr;
+            }
+          }
+          ghConfig.lastSyncAt = Date.now();
+          saveGhConfig();
+          state.sync.status = 'synced';
+          state.sync.message = 'Отправлено на GitHub';
+          showToast('Данные отправлены на GitHub');
+        } catch (err) {
+          state.sync.status = 'error';
+          state.sync.message = err.message || 'Ошибка отправки';
+          showToast(state.sync.message);
+        } finally {
+          state.sync.inFlight = false;
+          updateSyncUI();
+        }
+      }
+
+      function formatSyncTime(ts) {
+        if (!ts) return 'ещё не выполнялась';
+        try {
+          const d = new Date(ts);
+          return d.toLocaleString('ru-RU', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+        } catch (e) {
+          return '';
+        }
+      }
+
+      function updateSyncUI() {
+        const btn = document.getElementById('gh-sync-btn');
+        const ico = document.getElementById('gh-sync-icon');
+        if (btn && ico) {
+          const status = isGhConfigured() ? state.sync.status : 'unconfigured';
+          btn.dataset.status = status;
+          ico.innerHTML = status === 'syncing' ? ICONS.spinner : ICONS.cloud;
+        }
+        const banner = document.getElementById('gh-status-banner');
+        if (banner) {
+          const st = isGhConfigured() ? state.sync.status : 'unconfigured';
+          banner.className = `sync-banner status-${st}`;
+          const label = st === 'unconfigured'
+            ? 'GitHub не подключён'
+            : (state.sync.message || (st === 'synced' ? 'Синхронизировано' : 'Готово'));
+          banner.innerHTML = `
+            <span style="font-weight:600;">${esc(label)}</span>
+            <span class="tabular" style="opacity:0.85;font-size:11.5px;">${esc(formatSyncTime(ghConfig.lastSyncAt))}</span>
+          `;
+        }
+      }
+
+      /* =====================================================================
+         GENERAL UTILITIES
          ===================================================================== */
       function esc(s) {
         return String(s == null ? '' : s)
@@ -1493,7 +2180,7 @@
         el.textContent = msg;
         el.classList.add('show');
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
       }
 
       function openModal(html) {
@@ -1518,7 +2205,7 @@
         for (let i = 0; i < len; i++) {
           const tc = tChars[i] || '';
           const ec = eChars[i] || '';
-          if (tc === ec) {
+          if (tc.toLowerCase() === ec.toLowerCase() && tc !== '' && ec !== '') {
             tHtml += `<span class="ch-ok">${esc(tc)}</span>`;
             eHtml += `<span class="ch-ok">${esc(ec)}</span>`;
           } else if (tc && ec && stripDia(tc.toLowerCase()) === stripDia(ec.toLowerCase())) {
@@ -1541,6 +2228,10 @@
         if (stripDia(tLow) === stripDia(eLow)) {
           return { status: 'diacritics', diff: buildDiff(typed, expected) };
         }
+        // Also detect German ß vs ss mismatch as diacritics/orthography warning
+        if (tLow.replace(/ss/g, 'ß') === eLow.replace(/ss/g, 'ß')) {
+          return { status: 'diacritics', diff: buildDiff(typed, expected) };
+        }
         return { status: 'error', diff: buildDiff(typed, expected) };
       }
 
@@ -1556,7 +2247,7 @@
         if (!chars.length) return '';
         return `
           <div class="diacritic-bar" id="diacritic-bar">
-            <button type="button" class="char-key ${state.shiftOn ? 'shift-on' : ''}" data-action="toggle-shift">⇧</button>
+            <button type="button" class="char-key ${state.shiftOn ? 'shift-on' : ''}" data-action="toggle-shift" aria-label="Регистр">⇧</button>
             ${chars.map(c => `<button type="button" class="char-key" data-action="insert-char" data-ch="${c}">${state.shiftOn ? c.toUpperCase() : c}</button>`).join('')}
           </div>
         `;
@@ -1578,7 +2269,7 @@
         document.documentElement.setAttribute('data-theme', theme);
         document.documentElement.setAttribute('data-lang', state.lang);
         const meta = document.getElementById('meta-theme-color');
-        if (meta) meta.setAttribute('content', theme === 'dark' ? '#09090B' : '#F2F2F7');
+        if (meta) meta.setAttribute('content', theme === 'dark' ? '#090A0F' : '#F3F4F8');
         const btn = document.getElementById('theme-toggle-btn');
         if (btn) btn.innerHTML = theme === 'dark' ? ICONS.sun : ICONS.moon;
       }
@@ -1595,15 +2286,15 @@
       }
 
       /* =====================================================================
-         SECTION DATA ACCESS
+         SECTION ACCESSORS
          ===================================================================== */
       function ensureValidSelection() {
         if (state.lang === 'cs') {
           if (!db.cs.lectures.length) {
-            db.cs.lectures.push({ id: 'lec_1', name: 'Лекция 1' });
+            db.cs.lectures.push({ id: 'cs_lec_1', name: 'Лекция 1', updatedAt: Date.now() });
           }
-          if (!db.cs.lectures.some(l => l.id === state.csLectureId)) {
-            state.csLectureId = db.cs.lectures[0].id;
+          if (state.csLectureId !== 'all' && !db.cs.lectures.some(l => l.id === state.csLectureId)) {
+            state.csLectureId = 'all';
           }
         }
       }
@@ -1611,19 +2302,14 @@
       function getActiveTrainItems() {
         ensureValidSelection();
         const lang = state.lang;
-        let items = [];
         if (lang === 'cs') {
-          items = state.csSection === 'math'
-            ? db.cs.math
-            : db.cs.words.filter(w => w.lectureId === state.csLectureId);
-        } else {
-          items = state.otherSection === 'math'
-            ? db[lang].math
-            : state.otherSection === 'verbs'
-              ? db[lang].verbs
-              : db[lang].words;
+          if (state.csSection === 'math') return db.cs.math;
+          if (state.csLectureId === 'all') return db.cs.words;
+          return db.cs.words.filter(w => w.lectureId === state.csLectureId);
         }
-        return items;
+        if (state.otherSection === 'math') return db[lang].math;
+        if (state.otherSection === 'verbs') return db[lang].verbs;
+        return db[lang].words;
       }
 
       function getAllWordsInLang(lang) {
@@ -1637,9 +2323,9 @@
         ensureValidSelection();
         const lang = state.lang;
         const allItems = getActiveTrainItems();
-        const filtered = state.onlyHard ? allItems.filter(x => (x.mistakes || 0) > 0) : allItems;
+        const weakItems = allItems.filter(x => (x.mistakes || 0) > 0);
+        const readyCount = state.onlyHard ? (weakItems.length || allItems.length) : allItems.length;
         const masteredCount = allItems.filter(x => (x.mastery || 0) >= 4).length;
-        const hardCount = allItems.filter(x => (x.mistakes || 0) > 0).length;
         const isVerbSection = lang !== 'cs' && state.otherSection === 'verbs';
         const batchSize = db.settings.batchSize || 7;
 
@@ -1652,12 +2338,13 @@
             </div>
             ${state.csSection === 'lectures' ? `
               <div class="pills-scroll" style="margin-bottom:14px;">
+                <button type="button" class="pill ${state.csLectureId === 'all' ? 'active' : ''}" data-action="set-cs-lec" data-id="all">Все лекции <span class="pill-count">${db.cs.words.length}</span></button>
                 ${db.cs.lectures.map(l => {
                   const cnt = db.cs.words.filter(w => w.lectureId === l.id).length;
                   return `<button type="button" class="pill ${state.csLectureId === l.id ? 'active' : ''}" data-action="set-cs-lec" data-id="${esc(l.id)}">${esc(l.name)} <span class="pill-count">${cnt}</span></button>`;
                 }).join('')}
                 <button type="button" class="pill" data-action="open-lec-modal">${ICONS.plus} Лекция</button>
-                <button type="button" class="pill" data-action="open-lec-modal" data-id="${esc(state.csLectureId)}">${ICONS.edit}</button>
+                ${state.csLectureId !== 'all' ? `<button type="button" class="pill" data-action="open-lec-modal" data-id="${esc(state.csLectureId)}" aria-label="Редактировать лекцию">${ICONS.edit}</button>` : ''}
               </div>
             ` : ''}
           `;
@@ -1678,11 +2365,11 @@
             <div class="row-between">
               <div>
                 <div class="section-title" style="margin-bottom:2px;">Прогресс раздела</div>
-                <div style="font-size:13px;color:var(--text-secondary);">Готово к тренировке: <strong class="tabular" style="color:var(--text-primary);">${filtered.length}</strong></div>
+                <div style="font-size:13px;color:var(--text-secondary);">Готово к тренировке: <strong class="tabular" style="color:var(--text-primary);">${readyCount}</strong></div>
               </div>
               <div class="row" style="gap:8px;">
-                <span style="font-size:12px;color:var(--text-secondary);">Только сложные</span>
-                <button type="button" class="switch ${state.onlyHard ? 'on' : ''}" data-action="toggle-only-hard" aria-label="Только сложные"></button>
+                <span style="font-size:12px;color:var(--text-secondary);">Слабые слова</span>
+                <button type="button" class="switch ${state.onlyHard ? 'on' : ''}" data-action="toggle-only-hard" aria-label="Приоритет слабых слов"></button>
               </div>
             </div>
 
@@ -1696,8 +2383,8 @@
                 <div class="stat-lbl">Освоено</div>
               </div>
               <div class="stat-box">
-                <div class="stat-val" style="color:${hardCount ? 'var(--warning)' : 'var(--text-primary)'};">${hardCount}</div>
-                <div class="stat-lbl">Повторить</div>
+                <div class="stat-val" style="color:${weakItems.length ? 'var(--warning)' : 'var(--text-primary)'};">${weakItems.length}</div>
+                <div class="stat-lbl">С ошибками</div>
               </div>
             </div>
 
@@ -1718,7 +2405,7 @@
                 <div class="mode-icon">${ICONS.layers}</div>
                 <div class="mode-body">
                   <div class="mode-name">Интенсив</div>
-                  <div class="mode-desc">4 этапа до полного усвоения: знакомство, выбор, сборка по буквам и ввод по памяти.</div>
+                  <div class="mode-desc">4 этапа на каждое слово: знакомство с вводом, выбор, сборка по буквам и ввод по памяти.</div>
                 </div>
                 <span class="mode-arrow">${ICONS.chevRight}</span>
               </button>
@@ -1727,7 +2414,7 @@
                 <div class="mode-icon">${ICONS.keyboard}</div>
                 <div class="mode-body">
                   <div class="mode-name">Правописание</div>
-                  <div class="mode-desc">Отработка орфографии и диакритики до двух безошибочных вводов подряд.</div>
+                  <div class="mode-desc">Тренажёр орфографии и диакритики до двух чистых попаданий подряд.</div>
                 </div>
                 <span class="mode-arrow">${ICONS.chevRight}</span>
               </button>
@@ -1747,7 +2434,7 @@
                 <div class="mode-icon">${ICONS.verbs}</div>
                 <div class="mode-body">
                   <div class="mode-name">Формы глаголов</div>
-                  <div class="mode-desc">${lang === 'de' ? 'Infinitiv, Präteritum и Perfekt с независимой проверкой каждой формы.' : 'V1, V2 и V3 с независимой проверкой каждой формы.'}</div>
+                  <div class="mode-desc">${lang === 'de' ? 'Infinitiv, Präteritum и Perfekt с раздельной проверкой каждой формы.' : 'V1, V2 и V3 с раздельной проверкой каждой формы.'}</div>
                 </div>
                 <span class="mode-arrow">${ICONS.chevRight}</span>
               </button>
@@ -1757,32 +2444,39 @@
       }
 
       /* =====================================================================
-         START TRAINING SESSION
+         SESSION LIFECYCLE
          ===================================================================== */
       function startMode(mode, customItems = null) {
-        clearTimers();
+        clearSessionTimers();
         const lang = state.lang;
 
         let sourceItems = customItems;
         if (!sourceItems) {
-          if (mode === 'verbs') {
-            if (lang === 'cs') return;
-            sourceItems = db[lang].verbs;
-          } else {
-            sourceItems = getActiveTrainItems();
-          }
+          sourceItems = (mode === 'verbs' && lang !== 'cs') ? db[lang].verbs : getActiveTrainItems();
           if (state.onlyHard) {
-            sourceItems = sourceItems.filter(x => (x.mistakes || 0) > 0);
+            const weak = sourceItems.filter(x => (x.mistakes || 0) > 0);
+            if (weak.length) {
+              sourceItems = weak;
+            } else if (sourceItems.length) {
+              showToast('Слов с ошибками пока нет — запущена общая пачка');
+            }
           }
         }
 
         if (!sourceItems.length) {
-          showToast('Нет слов для выбранного фильтра');
+          showToast('В этом разделе пока нет слов');
           return;
         }
 
         const batchSize = db.settings.batchSize || 7;
-        const prioritized = shuffle(sourceItems).sort((a, b) => (a.mastery || 0) - (b.mastery || 0));
+        // Prioritize weak words (more mistakes) and lower mastery
+        const prioritized = shuffle(sourceItems).sort((a, b) => {
+          if (state.onlyHard) {
+            const mDiff = (b.mistakes || 0) - (a.mistakes || 0);
+            if (mDiff !== 0) return mDiff;
+          }
+          return (a.mastery || 0) - (b.mastery || 0);
+        });
         const batch = prioritized.slice(0, Math.min(batchSize, prioritized.length));
 
         if (mode === 'intensive') {
@@ -1797,7 +2491,6 @@
             totalChecks: 0,
             correctChecks: 0,
             hardIds: new Set(),
-            // Step state
             options: [],
             pickedOptionId: null,
             tiles: [],
@@ -1850,7 +2543,7 @@
           };
           pairsInterval = setInterval(() => {
             if (!state.session || state.session.mode !== 'pairs' || state.session.finished) {
-              clearTimers();
+              clearSessionTimers();
               return;
             }
             const tEl = document.getElementById('pairs-timer');
@@ -1880,7 +2573,7 @@
       }
 
       function exitSession() {
-        clearTimers();
+        clearSessionTimers();
         state.session = null;
         render();
       }
@@ -1891,7 +2584,7 @@
       }
 
       /* =====================================================================
-         MODE 1: INTENSIVE (4 STAGES)
+         MODE 1: INTENSIVE (4 PROGRESSIVE STAGES)
          ===================================================================== */
       function prepareIntensiveStep() {
         const s = state.session;
@@ -1899,12 +2592,14 @@
         if (!s.queue.length) {
           s.finished = true;
           s.elapsedMs = performance.now() - s.startTime;
+          saveDB(true);
           return;
         }
         const entry = s.entries[s.queue[0]];
         if (!entry) {
           s.finished = true;
           s.elapsedMs = performance.now() - s.startTime;
+          saveDB(true);
           return;
         }
 
@@ -1921,7 +2616,6 @@
         }
 
         if (entry.stage === 2) {
-          // Safe distractor selection (no infinite loops even with <4 words)
           const sameSection = getActiveTrainItems().filter(x => x.id !== entry.item.id);
           const distractors = [];
           const usedIds = new Set([entry.item.id]);
@@ -1946,7 +2640,6 @@
         }
 
         if (entry.stage === 3) {
-          // Build letter tiles cleanly; spaces are shown as automatic dividers
           const chars = Array.from(entry.item.word);
           const nonSpace = [];
           chars.forEach((ch, idx) => {
@@ -1967,39 +2660,41 @@
         const entry = s.entries[s.queue[0]];
         if (!entry) return renderSummary(s, 'Интенсив завершён');
         const item = entry.item;
+        const expected = getExpectedWordWithArticle(item, s.lang);
 
         const stageTitles = {
           1: 'Этап 1 из 4 · Знакомство',
-          2: 'Этап 2 из 4 · Выбор перевода',
-          3: 'Этап 3 из 4 · Сборка по буквам',
-          4: 'Этап 4 из 4 · Ввод по памяти'
+          2: 'Этап 2 из 4 · Выбор',
+          3: 'Этап 3 из 4 · Сборка',
+          4: 'Этап 4 из 4 · По памяти'
         };
 
         let body = '';
 
-        /* Stage 1: Intro + Copy */
+        /* Stage 1: Знакомство */
         if (entry.stage === 1) {
           state.activeInputId = 'int-input';
           body = `
             <div class="row-between" style="margin-bottom:4px;">
               <div class="word-hero" style="margin:0;">${renderArt(item.article)}${esc(item.word)}</div>
-              <button type="button" class="icon-btn" data-action="speak-current">${ICONS.volume}</button>
+              <button type="button" class="icon-btn" data-action="speak-current" aria-label="Озвучить">${ICONS.volume}</button>
             </div>
             <div class="word-sub">${esc(item.translation)}</div>
+            ${item.note ? `<div class="word-note">${esc(item.note)}</div>` : '<div style="height:10px;"></div>'}
 
-            <label class="field-label">Введите слово один раз, глядя на образец:</label>
-            <input id="int-input" type="text" class="input mono" value="${esc(s.typed)}" placeholder="${esc(item.word)}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+            <label class="field-label">Напечатайте слово один раз для мышечной памяти:</label>
+            <input id="int-input" type="text" class="input mono" value="${esc(s.typed)}" placeholder="${esc(expected)}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
             ${renderDiacriticBar(s.lang)}
-            ${renderFeedbackBox(s, item)}
+            ${renderFeedbackBox(s, item, expected)}
             <button type="button" class="btn btn-primary" data-action="submit-int-1">Продолжить</button>
           `;
         }
 
-        /* Stage 2: Multiple Choice */
+        /* Stage 2: Выбор */
         else if (entry.stage === 2) {
           body = `
-            <div class="field-label">Выберите правильное слово:</div>
-            <div class="word-hero" style="margin-bottom:16px;">${esc(item.translation)}</div>
+            <div class="field-label">Выберите верный вариант:</div>
+            <div class="word-hero" style="margin-bottom:14px;">${esc(item.translation)}</div>
 
             <div class="choice-list">
               ${s.options.map((opt, i) => {
@@ -2021,7 +2716,7 @@
           `;
         }
 
-        /* Stage 3: Letter Builder */
+        /* Stage 3: Сборка */
         else if (entry.stage === 3) {
           const targetChars = Array.from(item.word);
           const spacePositions = new Set();
@@ -2033,7 +2728,7 @@
 
           let slotsHtml = '';
           if (!s.pickedTileIndices.length) {
-            slotsHtml = `<span style="color:var(--text-muted);font-size:13px;">Нажимайте на буквы ниже...</span>`;
+            slotsHtml = `<span style="color:var(--text-muted);font-size:13px;">Нажимайте на буквы по порядку...</span>`;
           } else {
             s.pickedTileIndices.forEach((tileIdx, pos) => {
               if (spacePositions.has(pos)) slotsHtml += `<span class="space-divider"></span>`;
@@ -2045,7 +2740,7 @@
           }
 
           body = `
-            <div class="field-label">Соберите слово по буквам:</div>
+            <div class="field-label">Соберите слово из букв:</div>
             <div class="word-hero" style="font-size:22px;margin-bottom:12px;">${esc(item.translation)}</div>
             ${s.lang === 'de' && item.article ? `<div style="margin-bottom:10px;">${renderArt(item.article)}</div>` : ''}
 
@@ -2058,7 +2753,7 @@
                 }).join('')}
               </div>
               <div class="row">
-                <button type="button" class="btn btn-secondary btn-sm" data-action="tile-backspace">⌫</button>
+                <button type="button" class="btn btn-secondary btn-sm" data-action="tile-backspace" aria-label="Стереть">⌫</button>
                 <button type="button" class="btn btn-secondary btn-sm" data-action="tile-reset">Сбросить</button>
                 <button type="button" class="btn btn-primary" style="flex:1;" data-action="submit-int-3" ${!s.pickedTileIndices.length ? 'disabled' : ''}>Проверить</button>
               </div>
@@ -2066,11 +2761,10 @@
           `;
         }
 
-        /* Stage 4: Strict Recall */
+        /* Stage 4: По памяти */
         else if (entry.stage === 4) {
           state.activeInputId = 'int-input';
           const showArtHint = s.lang === 'de' && item.article && !db.settings.checkDeArticles;
-          const expected = getExpectedWordWithArticle(item, s.lang);
           body = `
             <div class="field-label">Введите слово по памяти:</div>
             <div class="word-hero" style="font-size:23px;margin-bottom:10px;">${esc(item.translation)}</div>
@@ -2107,7 +2801,7 @@
         const expected = getExpectedWordWithArticle(item, s.lang);
         return `
           ${renderFeedbackBox(s, item, expected)}
-          <label class="field-label">Закрепите верное написание:</label>
+          <label class="field-label">Введите правильное слово, чтобы продолжить:</label>
           <input id="retype-input" type="text" class="input mono" value="${esc(s.typed)}" placeholder="${esc(expected)}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
           ${renderDiacriticBar(s.lang)}
           <button type="button" class="btn btn-primary" data-action="submit-retype">Продолжить</button>
@@ -2134,7 +2828,7 @@
           <div class="feedback-box ${isDia ? 'fb-dia' : 'fb-err'} shake">
             <div class="row-between">
               <strong style="color:${isDia ? 'var(--warning)' : 'var(--danger)'};font-size:13px;">
-                ${isDia ? 'Ошибка в диакритике' : 'Неверное написание'}
+                ${isDia ? 'Проверьте диакритику' : 'Неверное написание'}
               </strong>
               <button type="button" class="icon-btn" data-action="speak-current">${ICONS.volume}</button>
             </div>
@@ -2163,14 +2857,15 @@
           if (entry.stage >= 4) {
             entry.done = true;
             entry.item.mastery = Math.min(4, (entry.item.mastery || 0) + 1);
-            saveDB();
+            entry.item.updatedAt = Date.now();
+            saveDB(true);
           } else {
             entry.stage += 1;
             requeue(s.queue, idx, 2);
           }
         } else {
           if (rollback) {
-            entry.stage = Math.max(2, entry.stage - 1);
+            entry.stage = Math.max(1, entry.stage - 1);
           }
           requeue(s.queue, idx, 2);
         }
@@ -2195,7 +2890,9 @@
         const item = entry.item;
         const expected = getExpectedWordWithArticle(item, s.lang);
         const chars = Array.from(expected);
-        const hintStr = s.hintLen > 0 ? chars.slice(0, s.hintLen).join('') + '•'.repeat(Math.max(0, chars.length - s.hintLen)) : '';
+        const hintStr = s.hintLen > 0
+          ? chars.slice(0, s.hintLen).join('') + '•'.repeat(Math.max(0, chars.length - s.hintLen))
+          : '';
         state.activeInputId = 'sp-input';
 
         return `
@@ -2215,7 +2912,7 @@
             ${s.lang === 'de' && item.article && !db.settings.checkDeArticles ? `<div style="margin-bottom:10px;">${renderArt(item.article)}</div>` : ''}
             ${hintStr ? `<div class="mono" style="font-size:14px;color:var(--accent);margin-bottom:10px;">${esc(hintStr)}</div>` : ''}
 
-            <input id="sp-input" type="text" class="input mono" value="${esc(s.typed)}" placeholder="Введите слово..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+            <input id="sp-input" type="text" class="input mono" value="${esc(s.typed)}" placeholder="${s.lang === 'de' && db.settings.checkDeArticles && item.article ? 'артикль + слово...' : 'Введите слово...'}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
             ${renderDiacriticBar(s.lang)}
             ${renderFeedbackBox(s, item, expected)}
             <button type="button" class="btn btn-primary" data-action="submit-spelling">${s.mustRetype ? 'Закрепить написание' : 'Проверить'}</button>
@@ -2250,7 +2947,7 @@
           <div class="session-bar">
             <button type="button" class="btn btn-ghost" style="padding-left:0;" data-action="exit-session">${ICONS.chevLeft} Назад</button>
             <span class="tabular" style="font-size:13px;color:var(--text-secondary);font-weight:600;">
-              Комбо <strong style="color:var(--accent);">${s.combo}×</strong> · <strong id="pairs-timer" class="mono" style="color:var(--text-primary);">${formatTime(performance.now() - s.startTime)}</strong>
+              Серия <strong style="color:var(--accent);">${s.combo}×</strong> · <strong id="pairs-timer" class="mono" style="color:var(--text-primary);">${formatTime(performance.now() - s.startTime)}</strong>
             </span>
           </div>
           <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
@@ -2324,12 +3021,16 @@
               const val = lockedFirst ? item.f1 : s.inputs[i];
               const res = s.results ? s.results[i] : null;
               let borderStyle = '';
-              if (res) borderStyle = res.status === 'exact' ? 'border-color:var(--success);' : 'border-color:var(--danger);';
+              if (res) {
+                if (res.status === 'exact') borderStyle = 'border-color:var(--success);';
+                else if (res.status === 'diacritics') borderStyle = 'border-color:var(--warning);';
+                else borderStyle = 'border-color:var(--danger);';
+              }
               return `
                 <div class="field-group">
                   <label class="field-label">${labels[i]}</label>
                   <input id="verb-in-${i}" type="text" class="input mono" style="${borderStyle}${lockedFirst ? 'opacity:0.65;' : ''}" value="${esc(val)}" placeholder="${labels[i]}" ${lockedFirst ? 'disabled' : ''} autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
-                  ${res && res.status !== 'exact' ? `<div class="mono" style="font-size:12.5px;color:var(--danger);margin-top:4px;">Правильно: <strong>${esc(expected[i])}</strong></div>` : ''}
+                  ${res && res.status !== 'exact' ? `<div class="mono" style="font-size:12.5px;color:${res.status === 'diacritics' ? 'var(--warning)' : 'var(--danger)'};margin-top:4px;">${res.status === 'diacritics' ? 'Проверьте диакритику · ' : ''}Правильно: <strong>${esc(expected[i])}</strong></div>` : ''}
                 </div>
               `;
             }).join('')}
@@ -2346,7 +3047,7 @@
       }
 
       /* =====================================================================
-         SUMMARY SCREEN
+         COMPLETION SUMMARY
          ===================================================================== */
       function renderSummary(s, title) {
         const acc = s.totalChecks ? Math.round((s.correctChecks / s.totalChecks) * 100) : 100;
@@ -2361,7 +3062,7 @@
 
             ${hardItems.length ? `
               <div style="text-align:left;background:var(--bg-card-2);border:1px solid var(--border);border-radius:14px;padding:12px 14px;margin-bottom:16px;">
-                <div class="section-title" style="margin-bottom:6px;">Сложные слова (${hardItems.length})</div>
+                <div class="section-title" style="margin-bottom:6px;">Слабые слова (${hardItems.length})</div>
                 ${hardItems.map(it => `
                   <div class="row-between" style="padding:4px 0;font-size:13.5px;">
                     <span style="font-weight:600;">${it.word ? renderArt(it.article) + esc(it.word) : esc(it.f1 + ' / ' + it.f2)}</span>
@@ -2374,7 +3075,7 @@
             <div class="row">
               <button type="button" class="btn btn-secondary" style="flex:1;" data-action="exit-session">К тренировке</button>
               ${hardItems.length
-                ? `<button type="button" class="btn btn-primary" style="flex:1;" data-action="repeat-hard">Повторить сложные</button>`
+                ? `<button type="button" class="btn btn-primary" style="flex:1;" data-action="repeat-hard">Повторить слабые</button>`
                 : `<button type="button" class="btn btn-primary" style="flex:1;" data-action="start-mode" data-mode="${s.mode}">Ещё раунд</button>`
               }
             </div>
@@ -2388,7 +3089,6 @@
       function renderDictTab() {
         const lang = state.lang;
         if (lang === 'cs' && state.dictSection === 'verbs') state.dictSection = 'words';
-
         const list = getFilteredDictItems();
 
         return `
@@ -2402,20 +3102,21 @@
 
           ${lang === 'cs' && state.dictSection === 'words' ? `
             <div class="pills-scroll" style="margin-bottom:12px;">
-              <button type="button" class="pill ${state.dictLectureId === 'all' ? 'active' : ''}" data-action="dict-lec" data-id="all">Все</button>
+              <button type="button" class="pill ${state.dictLectureId === 'all' ? 'active' : ''}" data-action="dict-lec" data-id="all">Все лекции</button>
               ${db.cs.lectures.map(l => `<button type="button" class="pill ${state.dictLectureId === l.id ? 'active' : ''}" data-action="dict-lec" data-id="${esc(l.id)}">${esc(l.name)}</button>`).join('')}
               <button type="button" class="pill" data-action="open-lec-modal">${ICONS.plus} Лекция</button>
+              ${state.dictLectureId !== 'all' ? `<button type="button" class="pill" data-action="open-lec-modal" data-id="${esc(state.dictLectureId)}" aria-label="Редактировать лекцию">${ICONS.edit}</button>` : ''}
             </div>
           ` : ''}
 
           <div class="row" style="margin-bottom:10px;">
-            <input id="dict-search" type="text" class="input" style="padding:10px 13px;font-size:14px;" placeholder="Поиск по слову или переводу..." value="${esc(state.dictSearch)}" />
+            <input id="dict-search" type="text" class="input" style="font-size:15px;" placeholder="Поиск по слову или переводу..." value="${esc(state.dictSearch)}" />
           </div>
 
           <div class="row-between" style="margin-bottom:14px;">
             <div class="pills">
               <button type="button" class="pill ${state.dictFilter === 'all' ? 'active' : ''}" data-action="dict-filter" data-val="all">Все</button>
-              <button type="button" class="pill ${state.dictFilter === 'hard' ? 'active' : ''}" data-action="dict-filter" data-val="hard">Сложные</button>
+              <button type="button" class="pill ${state.dictFilter === 'hard' ? 'active' : ''}" data-action="dict-filter" data-val="hard">Слабые слова</button>
             </div>
             <div class="row" style="gap:6px;">
               <button type="button" class="btn btn-secondary btn-sm" data-action="open-bulk">Импорт</button>
@@ -2444,7 +3145,7 @@
           list = list.filter(x => {
             const hay = state.dictSection === 'verbs'
               ? `${x.translation} ${x.f1} ${x.f2} ${x.f3}`
-              : `${x.article || ''} ${x.word} ${x.translation}`;
+              : `${x.article || ''} ${x.word} ${x.translation} ${x.note || ''}`;
             return hay.toLowerCase().includes(q);
           });
         }
@@ -2463,6 +3164,7 @@
                 ${isVerb ? `${esc(item.f1)} · ${esc(item.f2)} · ${esc(item.f3)}` : `${renderArt(item.article)}${esc(item.word)}`}
               </div>
               <div class="dict-trans">${esc(item.translation)}</div>
+              ${!isVerb && item.note ? `<div class="dict-note-small">${esc(item.note)}</div>` : ''}
               <div class="dict-meta">
                 ${renderDots(item.mastery)}
                 ${item.mistakes > 0 ? `<span class="err-badge">${item.mistakes} ош.</span>` : ''}
@@ -2478,11 +3180,91 @@
       }
 
       /* =====================================================================
-         SETTINGS TAB
+         SETTINGS TAB (GITHUB SYNC + APP PREFERENCES + LOCAL BACKUP)
          ===================================================================== */
       function renderSettingsTab() {
         const s = db.settings;
+        const st = isGhConfigured() ? state.sync.status : 'unconfigured';
+        const statusText = st === 'unconfigured'
+          ? 'GitHub не подключён'
+          : (state.sync.message || (st === 'synced' ? 'Синхронизировано' : 'Готово'));
+
         return `
+          <!-- GitHub Two-Way Sync Card -->
+          <div class="card" id="gh-settings-card">
+            <div class="row-between" style="margin-bottom:10px;">
+              <div class="section-title" style="margin:0;">Синхронизация GitHub</div>
+              <span class="mono" style="font-size:11px;color:var(--text-muted);">REST API</span>
+            </div>
+
+            <div id="gh-status-banner" class="sync-banner status-${st}">
+              <span style="font-weight:600;">${esc(statusText)}</span>
+              <span class="tabular" style="opacity:0.85;font-size:11.5px;">${esc(formatSyncTime(ghConfig.lastSyncAt))}</span>
+            </div>
+
+            <div class="grid-2">
+              <div class="field-group">
+                <label class="field-label">Логин GitHub</label>
+                <input id="gh-owner" type="text" class="input mono" style="font-size:14px;" value="${esc(ghConfig.owner)}" placeholder="username" autocomplete="off" autocapitalize="off" spellcheck="false" />
+              </div>
+              <div class="field-group">
+                <label class="field-label">Репозиторий</label>
+                <input id="gh-repo" type="text" class="input mono" style="font-size:14px;" value="${esc(ghConfig.repo)}" placeholder="lexis-data" autocomplete="off" autocapitalize="off" spellcheck="false" />
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="field-group">
+                <label class="field-label">Ветка</label>
+                <input id="gh-branch" type="text" class="input mono" style="font-size:14px;" value="${esc(ghConfig.branch)}" placeholder="main" autocomplete="off" autocapitalize="off" spellcheck="false" />
+              </div>
+              <div class="field-group">
+                <label class="field-label">Файл данных</label>
+                <input id="gh-path" type="text" class="input mono" style="font-size:14px;" value="${esc(ghConfig.path)}" placeholder="lexis-data.json" autocomplete="off" autocapitalize="off" spellcheck="false" />
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label">Personal Access Token (Fine-grained PAT)</label>
+              <div class="input-wrap">
+                <input id="gh-token" type="${state.showToken ? 'text' : 'password'}" class="input mono" style="font-size:14px;" value="${esc(ghConfig.token)}" placeholder="github_pat_..." autocomplete="off" autocapitalize="off" spellcheck="false" />
+                <button type="button" class="input-eye" data-action="toggle-token-vis" aria-label="Показать или скрыть токен">${state.showToken ? ICONS.eyeOff : ICONS.eye}</button>
+              </div>
+              <div style="font-size:11.5px;color:var(--text-muted);margin-top:5px;">Токен хранится только локально на устройстве и никогда не попадает в JSON-файлы.</div>
+            </div>
+
+            <div class="setting-row" style="border-top:1px solid var(--border);margin-bottom:12px;">
+              <div>
+                <div class="setting-title">Автосинхронизация</div>
+                <div class="setting-sub">Объединение при запуске и автосохранение через 4 сек</div>
+              </div>
+              <button type="button" class="switch ${ghConfig.autoSync ? 'on' : ''}" data-action="toggle-gh-auto"></button>
+            </div>
+
+            <button type="button" class="btn btn-primary" style="margin-bottom:8px;" data-action="gh-sync-merge">
+              ${ICONS.refresh} Синхронизировать (объединить)
+            </button>
+            <div class="row">
+              <button type="button" class="btn btn-secondary btn-sm" style="flex:1;" data-action="gh-pull-confirm">${ICONS.download} Загрузить с GitHub</button>
+              <button type="button" class="btn btn-secondary btn-sm" style="flex:1;" data-action="gh-push">${ICONS.upload} Отправить на GitHub</button>
+            </div>
+
+            <details class="guide-box">
+              <summary>
+                <span>Как получить токен на GitHub</span>
+                ${ICONS.chevDown}
+              </summary>
+              <ol>
+                <li>Создайте отдельный <strong>приватный</strong> или публичный репозиторий для хранения словаря (например, <code>lexis-data</code>).</li>
+                <li>Откройте на GitHub: <strong>Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token</strong>.</li>
+                <li>В пункте <strong>Repository access</strong> выберите <strong>Only select repositories</strong> и укажите свой репозиторий.</li>
+                <li>В разделе <strong>Repository permissions</strong> найдите <strong>Contents</strong> и выберите <strong>Read and write</strong>.</li>
+                <li>Нажмите <strong>Generate token</strong>, скопируйте ключ и вставьте его в поле выше.</li>
+              </ol>
+            </details>
+          </div>
+
+          <!-- App Preferences -->
           <div class="card">
             <div class="section-title">Внешний вид и обучение</div>
             <div class="setting-row">
@@ -2508,8 +3290,9 @@
             </div>
           </div>
 
+          <!-- Local Backup -->
           <div class="card">
-            <div class="section-title">Данные и резервная копия</div>
+            <div class="section-title">Локальная резервная копия</div>
             <div class="row" style="margin-bottom:10px;">
               <button type="button" class="btn btn-secondary" style="flex:1;" data-action="export-json">${ICONS.download} Экспорт JSON</button>
               <label class="btn btn-secondary" style="flex:1;margin:0;cursor:pointer;">
@@ -2523,7 +3306,7 @@
       }
 
       /* =====================================================================
-         MODALS: ITEM, LECTURE, BULK IMPORT, RESET
+         MODALS: ITEM, LECTURE, BULK IMPORT, CONFIRMATIONS
          ===================================================================== */
       function openItemModal(editId = null) {
         const lang = state.lang;
@@ -2545,6 +3328,7 @@
             <button type="button" class="btn btn-primary" data-action="save-item" data-id="${esc(item ? item.id : '')}">Сохранить</button>
           `);
         } else {
+          const defaultLec = item ? item.lectureId : (state.dictLectureId !== 'all' ? state.dictLectureId : (db.cs.lectures[0]?.id || ''));
           openModal(`
             <div class="row-between" style="margin-bottom:14px;">
               <strong style="font-size:17px;">${item ? 'Редактировать слово' : 'Новое слово'}</strong>
@@ -2565,12 +3349,13 @@
               <div class="field-group">
                 <label class="field-label">Лекция</label>
                 <select id="m-lec" class="select">
-                  ${db.cs.lectures.map(l => `<option value="${esc(l.id)}" ${(item ? item.lectureId : (state.dictLectureId !== 'all' ? state.dictLectureId : state.csLectureId)) === l.id ? 'selected' : ''}>${esc(l.name)}</option>`).join('')}
+                  ${db.cs.lectures.map(l => `<option value="${esc(l.id)}" ${defaultLec === l.id ? 'selected' : ''}>${esc(l.name)}</option>`).join('')}
                 </select>
               </div>
             ` : ''}
             <div class="field-group"><label class="field-label">Слово (${LANG_META[lang].name})</label><input id="m-word" class="input mono" value="${esc(item ? item.word : '')}" /></div>
             <div class="field-group"><label class="field-label">Перевод</label><input id="m-trans" class="input" value="${esc(item ? item.translation : '')}" /></div>
+            <div class="field-group"><label class="field-label">Пояснение / контекст (необязательно)</label><input id="m-note" class="input" value="${esc(item ? item.note : '')}" placeholder="Например: управление, пример..." /></div>
             <button type="button" class="btn btn-primary" data-action="save-item" data-id="${esc(item ? item.id : '')}">Сохранить</button>
           `);
         }
@@ -2599,8 +3384,8 @@
         const sec = state.dictSection;
         const isVerb = sec === 'verbs';
         const ph = isVerb
-          ? 'go ; went ; gone ; идти\nbeginnen ; begann ; hat begonnen ; начинать'
-          : (lang === 'de' ? 'der Tisch ; стол\ndie Lösung ; решение' : 'příležitost ; возможность\nodmocnina ; корень');
+          ? 'write ; wrote ; written ; писать\nbeginnen ; begann ; hat begonnen ; начинать'
+          : (lang === 'de' ? 'die Gleichung ; уравнение\nder Bruch ; дробь ; математика' : 'příležitost ; возможность\nodmocnina ; корень ; математика');
 
         openModal(`
           <div class="row-between" style="margin-bottom:10px;">
@@ -2609,7 +3394,7 @@
           </div>
           <div style="font-size:12.5px;color:var(--text-secondary);margin-bottom:10px;">
             Разделитель: <code class="mono">;</code>, <code class="mono">|</code> или Tab.<br/>
-            ${isVerb ? 'Формат: <code class="mono">v1 ; v2 ; v3 ; перевод</code>' : 'Формат: <code class="mono">слово ; перевод</code>'}
+            ${isVerb ? 'Формат: <code class="mono">v1 ; v2 ; v3 ; перевод</code>' : 'Формат: <code class="mono">слово ; перевод ; пояснение</code>'}
           </div>
           ${lang === 'cs' && sec === 'words' ? `
             <div class="field-group">
@@ -2639,7 +3424,7 @@
               const m = word.match(/^(der|die|das)\s+(.+)$/i);
               if (m) { article = m[1].toLowerCase(); word = m[2]; }
             }
-            out.push({ word, article, translation: p[1] });
+            out.push({ word, article, translation: p[1], note: p[2] || '' });
           }
         }
         return out;
@@ -2651,6 +3436,7 @@
       function render() {
         applyThemeAndLang();
         updateHeaderMastery();
+        updateSyncUI();
 
         document.querySelectorAll('#lang-switcher .seg-btn').forEach(b => {
           b.classList.toggle('active', b.dataset.lang === state.lang);
@@ -2676,13 +3462,13 @@
       }
 
       /* =====================================================================
-         CENTRALIZED EVENT DELEGATION (Zero inline onclicks)
+         CENTRALIZED EVENT DELEGATION (ZERO INLINE ONCLICK HANDLERS)
          ===================================================================== */
       function handleAction(action, el) {
         const s = state.session;
 
         switch (action) {
-          /* Navigation & Launcher */
+          /* Launcher */
           case 'set-cs-sec':
             state.csSection = el.dataset.val;
             render();
@@ -2701,7 +3487,7 @@
             break;
           case 'set-batch':
             db.settings.batchSize = Number(el.dataset.val) || 7;
-            saveDB();
+            saveDB(true);
             render();
             break;
           case 'start-mode':
@@ -2717,7 +3503,7 @@
             }
             break;
 
-          /* Diacritics Bar */
+          /* Diacritics Quick-Insert Bar */
           case 'toggle-shift':
             state.shiftOn = !state.shiftOn;
             document.querySelectorAll('#diacritic-bar [data-ch]').forEach(btn => {
@@ -2745,7 +3531,7 @@
             break;
           }
 
-          /* TTS Current */
+          /* TTS Current Word */
           case 'speak-current': {
             if (!s || !s.queue || !s.queue.length) break;
             const it = s.entries[s.queue[0]].item;
@@ -2754,14 +3540,15 @@
             break;
           }
 
-          /* Intensive Stage 1 */
+          /* Intensive Stage 1: Знакомство */
           case 'submit-int-1': {
             if (!s || s.locked || !s.queue.length) break;
             const item = s.entries[s.queue[0]].item;
+            const expected = getExpectedWordWithArticle(item, s.lang);
             const inp = document.getElementById('int-input');
             const val = inp ? inp.value.trim() : '';
             s.typed = val;
-            const res = checkSpelling(val, item.word);
+            const res = checkSpelling(val, expected);
             if (res.status === 'exact') {
               s.locked = true;
               s.feedback = { status: 'exact' };
@@ -2777,7 +3564,7 @@
             break;
           }
 
-          /* Intensive Stage 2: Choice */
+          /* Intensive Stage 2: Выбор */
           case 'pick-choice': {
             if (!s || s.locked || s.pickedOptionId || !s.queue.length) break;
             const optId = el.dataset.id;
@@ -2794,8 +3581,9 @@
               sessionTimer = setTimeout(() => advanceIntensive(true), 420);
             } else {
               item.mistakes = (item.mistakes || 0) + 1;
+              item.updatedAt = Date.now();
               s.hardIds.add(item.id);
-              saveDB();
+              saveDB(true);
               s.feedback = { status: 'error', diff: null };
               s.mustRetype = true;
               s.typed = '';
@@ -2805,7 +3593,7 @@
             break;
           }
 
-          /* Intensive Stage 3: Letter Builder */
+          /* Intensive Stage 3: Сборка */
           case 'pick-tile': {
             if (!s || s.locked) break;
             const idx = Number(el.dataset.idx);
@@ -2844,8 +3632,9 @@
               sessionTimer = setTimeout(() => advanceIntensive(true), 320);
             } else {
               item.mistakes = (item.mistakes || 0) + 1;
+              item.updatedAt = Date.now();
               s.hardIds.add(item.id);
-              saveDB();
+              saveDB(true);
               s.feedback = res;
               s.mustRetype = true;
               s.typed = '';
@@ -2855,7 +3644,7 @@
             break;
           }
 
-          /* Intensive Stage 4: Strict Recall */
+          /* Intensive Stage 4: По памяти */
           case 'submit-int-4': {
             if (!s || s.locked || !s.queue.length) break;
             const item = s.entries[s.queue[0]].item;
@@ -2887,8 +3676,9 @@
               sessionTimer = setTimeout(() => advanceIntensive(true), 420);
             } else {
               item.mistakes = (item.mistakes || 0) + 1;
+              item.updatedAt = Date.now();
               s.hardIds.add(item.id);
-              saveDB();
+              saveDB(true);
               s.feedback = res;
               s.mustRetype = true;
               s.typed = '';
@@ -2898,7 +3688,7 @@
             break;
           }
 
-          /* Shared Retype Submit for Stage 2 & 3 */
+          /* Shared Retype for Stages 2 & 3 */
           case 'submit-retype': {
             if (!s || s.locked || !s.queue.length) break;
             const item = s.entries[s.queue[0]].item;
@@ -2917,7 +3707,7 @@
             break;
           }
 
-          /* Mode 2: Spelling */
+          /* Mode 2: Правописание */
           case 'sp-hint': {
             if (!s || !s.queue.length) break;
             const expected = getExpectedWordWithArticle(s.entries[s.queue[0]].item, s.lang);
@@ -2967,11 +3757,13 @@
                 if (entry.streak >= 2) {
                   entry.done = true;
                   item.mastery = Math.min(4, (item.mastery || 0) + 1);
-                  saveDB();
+                  item.updatedAt = Date.now();
+                  saveDB(true);
                 }
               }
               render();
               sessionTimer = setTimeout(() => {
+                if (state.session !== s) return;
                 s.locked = false;
                 s.feedback = null;
                 s.typed = '';
@@ -2981,6 +3773,7 @@
                 if (!s.queue.length) {
                   s.finished = true;
                   s.elapsedMs = performance.now() - s.startTime;
+                  saveDB(true);
                 }
                 render();
                 focusActiveInput();
@@ -2988,8 +3781,9 @@
             } else {
               entry.streak = 0;
               item.mistakes = (item.mistakes || 0) + 1;
+              item.updatedAt = Date.now();
               s.hardIds.add(item.id);
-              saveDB();
+              saveDB(true);
               s.feedback = res;
               s.mustRetype = true;
               s.typed = '';
@@ -2999,7 +3793,7 @@
             break;
           }
 
-          /* Mode 3: Fast Pairs */
+          /* Mode 3: Быстрые пары */
           case 'tap-pair': {
             if (!s || s.locked || s.wrongPair) break;
             const side = el.dataset.side;
@@ -3021,12 +3815,19 @@
                 if (s.matched.size === s.items.length) {
                   s.elapsedMs = performance.now() - s.startTime;
                   s.finished = true;
-                  clearTimers();
+                  clearSessionTimers();
+                  saveDB(true);
                 }
                 render();
               } else {
                 s.mistakes++;
                 s.combo = 0;
+                const badItem = s.items.find(x => x.id === s.selLeft);
+                if (badItem) {
+                  badItem.mistakes = (badItem.mistakes || 0) + 1;
+                  badItem.updatedAt = Date.now();
+                  saveDB(true);
+                }
                 s.wrongPair = [s.selLeft, s.selRight];
                 s.selLeft = null;
                 s.selRight = null;
@@ -3041,7 +3842,7 @@
             break;
           }
 
-          /* Mode 4: Verbs */
+          /* Mode 4: Формы глаголов */
           case 'set-verb-sub':
             state.verbSubMode = el.dataset.val;
             if (s) { s.inputs = ['', '', '']; s.results = null; }
@@ -3067,12 +3868,14 @@
               s.correctChecks++;
               entry.done = true;
               item.mastery = Math.min(4, (item.mastery || 0) + 1);
+              item.updatedAt = Date.now();
               if (db.settings.autoTTS) safeSpeak(`${item.f1}, ${item.f2}, ${item.f3}`, s.lang);
-              saveDB();
+              saveDB(true);
             } else {
               item.mistakes = (item.mistakes || 0) + 1;
+              item.updatedAt = Date.now();
               s.hardIds.add(item.id);
-              saveDB();
+              saveDB(true);
             }
             render();
             break;
@@ -3086,6 +3889,7 @@
             if (!s.queue.length) {
               s.finished = true;
               s.elapsedMs = performance.now() - s.startTime;
+              saveDB(true);
             }
             render();
             focusActiveInput();
@@ -3120,10 +3924,11 @@
           case 'delete-item-quick': {
             const id = el.dataset.id;
             const lang = state.lang;
+            db.deletedIds[id] = Date.now();
             if (state.dictSection === 'verbs') db[lang].verbs = db[lang].verbs.filter(x => x.id !== id);
             else if (state.dictSection === 'math') db[lang].math = db[lang].math.filter(x => x.id !== id);
             else db[lang].words = db[lang].words.filter(x => x.id !== id);
-            saveDB();
+            saveDB(true);
             showToast('Удалено');
             render();
             break;
@@ -3133,61 +3938,78 @@
             const lang = state.lang;
             const sec = state.dictSection;
             const list = sec === 'verbs' ? db[lang].verbs : sec === 'math' ? db[lang].math : db[lang].words;
+            const now = Date.now();
+
             if (sec === 'verbs') {
               const translation = (document.getElementById('m-trans')?.value || '').trim();
               const f1 = (document.getElementById('m-f1')?.value || '').trim();
               const f2 = (document.getElementById('m-f2')?.value || '').trim();
               const f3 = (document.getElementById('m-f3')?.value || '').trim();
               if (!translation || !f1 || !f2 || !f3) { showToast('Заполните все поля'); break; }
-              if (editId) Object.assign(list.find(x => x.id === editId), { translation, f1, f2, f3 });
-              else list.unshift(makeVerb(translation, f1, f2, f3));
+              if (editId) {
+                const target = list.find(x => x.id === editId);
+                if (target) Object.assign(target, { translation, f1, f2, f3, updatedAt: now });
+              } else {
+                list.unshift(makeVerb(translation, f1, f2, f3, { updatedAt: now }));
+              }
             } else {
               const word = (document.getElementById('m-word')?.value || '').trim();
               const translation = (document.getElementById('m-trans')?.value || '').trim();
+              const note = (document.getElementById('m-note')?.value || '').trim();
               const article = lang === 'de' ? (document.getElementById('m-art')?.value || '') : '';
               const lectureId = (lang === 'cs' && sec === 'words') ? document.getElementById('m-lec')?.value : null;
               if (!word || !translation) { showToast('Заполните слово и перевод'); break; }
-              if (editId) Object.assign(list.find(x => x.id === editId), { word, translation, article, lectureId });
-              else list.unshift(makeWord(word, translation, { article, lectureId }));
+              if (editId) {
+                const target = list.find(x => x.id === editId);
+                if (target) Object.assign(target, { word, translation, note, article, lectureId, updatedAt: now });
+              } else {
+                list.unshift(makeWord(word, translation, { article, note, lectureId, updatedAt: now }));
+              }
             }
-            saveDB();
+            saveDB(true);
             closeModal();
             showToast(editId ? 'Сохранено' : 'Добавлено');
             render();
             break;
           }
 
-          /* Lectures */
+          /* Czech Lectures Management */
           case 'open-lec-modal':
             openLectureModal(el.dataset.id || null);
             break;
           case 'save-lec': {
             const editId = el.dataset.id;
             const name = (document.getElementById('m-lec-name')?.value || '').trim();
-            if (!name) { showToast('Введите название'); break; }
+            if (!name) { showToast('Введите название лекции'); break; }
+            const now = Date.now();
             if (editId) {
               const l = db.cs.lectures.find(x => x.id === editId);
-              if (l) l.name = name;
+              if (l) { l.name = name; l.updatedAt = now; }
             } else {
-              const nl = { id: uid(), name };
+              const nl = { id: uid(), name, updatedAt: now };
               db.cs.lectures.push(nl);
               state.csLectureId = nl.id;
               state.dictLectureId = nl.id;
             }
-            saveDB();
+            saveDB(true);
             closeModal();
             render();
             break;
           }
           case 'delete-lec': {
             const id = el.dataset.id;
+            const now = Date.now();
+            db.deletedIds[id] = now;
             db.cs.lectures = db.cs.lectures.filter(l => l.id !== id);
             const fb = db.cs.lectures[0]?.id || null;
-            db.cs.words.forEach(w => { if (w.lectureId === id) w.lectureId = fb; });
-            state.csLectureId = fb;
+            db.cs.words.forEach(w => {
+              if (w.lectureId === id) { w.lectureId = fb; w.updatedAt = now; }
+            });
+            state.csLectureId = 'all';
             state.dictLectureId = 'all';
-            saveDB();
+            saveDB(true);
             closeModal();
+            showToast('Лекция удалена');
             render();
             break;
           }
@@ -3204,32 +4026,66 @@
             const rows = parseBulk(raw, isVerb, lang);
             if (!rows.length) { showToast('Не удалось распознать строки'); break; }
             const lecId = (lang === 'cs' && sec === 'words') ? document.getElementById('bulk-lec')?.value : null;
+            const now = Date.now();
             rows.forEach(r => {
-              if (isVerb) db[lang].verbs.unshift(makeVerb(r.translation, r.f1, r.f2, r.f3));
-              else if (sec === 'math') db[lang].math.unshift(makeWord(r.word, r.translation, { article: r.article }));
-              else db[lang].words.unshift(makeWord(r.word, r.translation, { article: r.article, lectureId: lecId }));
+              if (isVerb) db[lang].verbs.unshift(makeVerb(r.translation, r.f1, r.f2, r.f3, { updatedAt: now }));
+              else if (sec === 'math') db[lang].math.unshift(makeWord(r.word, r.translation, { article: r.article, note: r.note, updatedAt: now }));
+              else db[lang].words.unshift(makeWord(r.word, r.translation, { article: r.article, note: r.note, lectureId: lecId, updatedAt: now }));
             });
-            saveDB();
+            saveDB(true);
             closeModal();
             showToast(`Импортировано: ${rows.length}`);
             render();
             break;
           }
 
-          /* Settings */
+          /* GitHub Sync Actions */
+          case 'toggle-token-vis':
+            state.showToken = !state.showToken;
+            render();
+            break;
+          case 'toggle-gh-auto':
+            ghConfig.autoSync = !ghConfig.autoSync;
+            saveGhConfig();
+            render();
+            break;
+          case 'gh-sync-merge':
+            syncSmartMerge({ silent: false });
+            break;
+          case 'gh-push':
+            syncPushForce();
+            break;
+          case 'gh-pull-confirm':
+            if (!isGhConfigured()) { showToast('Заполните настройки GitHub'); break; }
+            openModal(`
+              <strong style="font-size:17px;display:block;margin-bottom:6px;">Загрузить данные с GitHub?</strong>
+              <p style="font-size:13.5px;color:var(--text-secondary);margin:0 0 18px;">Текущие локальные слова и прогресс будут заменены версией из репозитория <code class="mono">${esc(ghConfig.owner)}/${esc(ghConfig.repo)}</code>.</p>
+              <div class="row">
+                <button type="button" class="btn btn-secondary" style="flex:1;" data-action="close-modal">Отмена</button>
+                <button type="button" class="btn btn-primary" style="flex:1;" data-action="gh-pull-confirmed">Загрузить</button>
+              </div>
+            `);
+            break;
+          case 'gh-pull-confirmed':
+            closeModal();
+            syncPullReplace();
+            break;
+
+          /* Settings & Local Backup */
           case 'toggle-theme':
             db.settings.theme = db.settings.theme === 'dark' ? 'light' : 'dark';
-            saveDB();
+            saveDB(false);
             render();
             break;
           case 'toggle-setting':
             db.settings[el.dataset.key] = !db.settings[el.dataset.key];
-            saveDB();
+            saveDB(true);
             render();
             break;
           case 'export-json': {
             try {
-              const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' });
+              // Strictly export buildSyncPayload() so lexis_gh_config token is NEVER included
+              const blob = new Blob([JSON.stringify(buildSyncPayload(), null, 2)], { type: 'application/json' });
               const url = URL.createObjectURL(blob);
               const a = document.createElement('a');
               a.href = url;
@@ -3245,7 +4101,7 @@
           case 'open-reset-modal':
             openModal(`
               <strong style="font-size:17px;display:block;margin-bottom:6px;">Сбросить прогресс (${LANG_META[state.lang].name})?</strong>
-              <p style="font-size:13.5px;color:var(--text-secondary);margin:0 0 18px;">Все слова сохранятся, но статус освоения и счётчик ошибок обнулятся.</p>
+              <p style="font-size:13.5px;color:var(--text-secondary);margin:0 0 18px;">Все слова сохранятся, но уровень освоения и счётчик ошибок обнулятся.</p>
               <div class="row">
                 <button type="button" class="btn btn-secondary" style="flex:1;" data-action="close-modal">Отмена</button>
                 <button type="button" class="btn btn-danger" style="flex:1;" data-action="confirm-reset">Сбросить</button>
@@ -3254,8 +4110,13 @@
             break;
           case 'confirm-reset': {
             const d = db[state.lang];
-            [...d.words, ...d.math, ...(d.verbs || [])].forEach(x => { x.mastery = 0; x.mistakes = 0; });
-            saveDB();
+            const now = Date.now();
+            [...d.words, ...d.math, ...(d.verbs || [])].forEach(x => {
+              x.mastery = 0;
+              x.mistakes = 0;
+              x.updatedAt = now;
+            });
+            saveDB(true);
             closeModal();
             showToast('Прогресс сброшен');
             render();
@@ -3276,25 +4137,26 @@
         }
       });
 
-      /* Prevent focus loss when tapping diacritic keys */
+      /* Keep input focused when tapping diacritic keys */
       document.addEventListener('mousedown', e => {
         if (e.target.closest('#diacritic-bar')) e.preventDefault();
       });
 
-      /* Track active input for diacritic insertion */
+      /* Track focused text input for diacritic insertion */
       document.addEventListener('focusin', e => {
         if (e.target && e.target.tagName === 'INPUT' && e.target.type === 'text' && e.target.id) {
           state.activeInputId = e.target.id;
         }
       });
 
-      /* Input listeners (Dict search & Bulk preview) */
+      /* Live Input Listeners (Search, Bulk Preview, GitHub Config) */
       document.addEventListener('input', e => {
-        if (e.target.id === 'dict-search') {
+        const id = e.target.id;
+        if (id === 'dict-search') {
           state.dictSearch = e.target.value;
           const wrap = document.getElementById('dict-list-wrap');
           if (wrap) wrap.innerHTML = renderDictListHtml(getFilteredDictItems());
-        } else if (e.target.id === 'bulk-ta') {
+        } else if (id === 'bulk-ta') {
           const parsed = parseBulk(e.target.value, state.dictSection === 'verbs', state.lang);
           const wrap = document.getElementById('bulk-preview');
           if (!wrap) return;
@@ -3308,10 +4170,17 @@
               ).join('')}
             </table>
           `;
+        } else if (id === 'gh-owner' || id === 'gh-repo' || id === 'gh-branch' || id === 'gh-path' || id === 'gh-token') {
+          const key = id.replace('gh-', '');
+          ghConfig[key] = e.target.value;
+          saveGhConfig();
+          state.sync.status = isGhConfigured() ? 'unsaved' : 'unconfigured';
+          state.sync.message = isGhConfigured() ? 'Настройки обновлены — нажмите синхронизацию' : 'GitHub не подключён';
+          updateSyncUI();
         }
       });
 
-      /* File import listener */
+      /* Local JSON Backup Import */
       document.addEventListener('change', e => {
         if (e.target.id === 'import-json-file') {
           const file = e.target.files && e.target.files[0];
@@ -3321,8 +4190,8 @@
             try {
               const parsed = JSON.parse(reader.result);
               if (!parsed || !parsed.cs || !parsed.en || !parsed.de) throw new Error();
-              db = parsed;
-              saveDB();
+              db = normalizeDB(parsed);
+              saveDB(true);
               showToast('База восстановлена');
               render();
             } catch (err) {
@@ -3333,7 +4202,7 @@
         }
       });
 
-      /* Keyboard shortcuts: Enter to submit, 1-4 for Stage 2 choice */
+      /* Keyboard Shortcuts (Enter submit & 1-4 in Stage 2) */
       document.addEventListener('keydown', e => {
         const s = state.session;
         if (!s || s.finished || s.locked) return;
@@ -3364,7 +4233,7 @@
         }
       });
 
-      /* Header & Bottom Nav static listeners */
+      /* Static Shell Listeners */
       document.getElementById('brand-icon').innerHTML = ICONS.logo;
       document.getElementById('ico-nav-train').innerHTML = ICONS.train;
       document.getElementById('ico-nav-dict').innerHTML = ICONS.dict;
@@ -3372,14 +4241,27 @@
 
       document.getElementById('theme-toggle-btn').addEventListener('click', () => {
         db.settings.theme = db.settings.theme === 'dark' ? 'light' : 'dark';
-        saveDB();
+        saveDB(false);
         render();
+      });
+
+      document.getElementById('gh-sync-btn').addEventListener('click', () => {
+        if (!isGhConfigured()) {
+          clearSessionTimers();
+          state.session = null;
+          state.tab = 'settings';
+          render();
+          const card = document.getElementById('gh-settings-card');
+          if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else {
+          syncSmartMerge({ silent: false });
+        }
       });
 
       document.getElementById('lang-switcher').addEventListener('click', e => {
         const btn = e.target.closest('.seg-btn');
         if (!btn) return;
-        clearTimers();
+        clearSessionTimers();
         state.session = null;
         state.lang = btn.dataset.lang;
         state.dictLectureId = 'all';
@@ -3390,7 +4272,7 @@
         const btn = e.target.closest('.nav-btn');
         if (!btn) return;
         if (btn.dataset.tab !== 'train') {
-          clearTimers();
+          clearSessionTimers();
           state.session = null;
         }
         state.tab = btn.dataset.tab;
@@ -3401,8 +4283,11 @@
         if (e.target.id === 'modal-backdrop') closeModal();
       });
 
-      /* Boot */
+      /* Initial Boot + Startup Auto-Sync */
       render();
+      if (isGhConfigured() && ghConfig.autoSync) {
+        syncSmartMerge({ silent: true });
+      }
     })();
   </script>
 </body>
