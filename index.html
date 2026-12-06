@@ -432,6 +432,21 @@
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 10px 12px;
+      width: 100%;
+      text-align: left;
+      font-family: inherit;
+      cursor: pointer;
+      display: block;
+      transition: transform 0.14s var(--ease-spring), border-color 0.16s ease, background 0.16s ease;
+    }
+
+    .stat-box:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-input);
+    }
+
+    .stat-box:active {
+      transform: scale(0.97);
     }
 
     .stat-val {
@@ -446,6 +461,31 @@
       font-size: 11px;
       color: var(--text-muted);
       margin-top: 1px;
+    }
+
+    .section-progress-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 12px;
+      margin-bottom: 6px;
+    }
+
+    .section-progress-track {
+      height: 6px;
+      background: var(--bg-card-2);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .section-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--success));
+      border-radius: 999px;
+      transition: width 0.35s var(--ease-spring);
     }
 
     /* Mode Cards */
@@ -1056,312 +1096,44 @@
       border: 1px solid var(--danger-border);
     }
 
-    .setting-row {
-      display: flex;
+    .mastered-badge {
+      display: inline-flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 12px 0;
-      border-bottom: 1px solid var(--border);
-    }
-    .setting-row:first-child { padding-top: 2px; }
-    .setting-row:last-child { border-bottom: none; padding-bottom: 2px; }
-    .setting-title { font-size: 14px; font-weight: 600; }
-    .setting-sub { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
-
-    /* GitHub Sync Card */
-    .sync-banner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 10px 12px;
-      border-radius: 13px;
-      background: var(--bg-card-2);
-      border: 1px solid var(--border);
-      margin-bottom: 14px;
-      font-size: 12.5px;
-    }
-
-    .sync-banner.status-synced { border-color: var(--success-border); background: var(--success-bg); color: var(--success); }
-    .sync-banner.status-unsaved { border-color: var(--warning-border); background: var(--warning-bg); color: var(--warning); }
-    .sync-banner.status-error { border-color: var(--danger-border); background: var(--danger-bg); color: var(--danger); }
-    .sync-banner.status-syncing { border-color: var(--accent-border); background: var(--accent-soft); color: var(--accent-hi); }
-
-    details.guide-box {
-      margin-top: 14px;
-      background: var(--bg-card-2);
-      border: 1px solid var(--border);
-      border-radius: 13px;
-      padding: 10px 13px;
-      font-size: 12.5px;
-      color: var(--text-secondary);
-    }
-
-    details.guide-box summary {
-      cursor: pointer;
+      gap: 4px;
+      font-size: 11px;
       font-weight: 600;
-      color: var(--text-primary);
-      list-style: none;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--success-bg);
+      color: var(--success);
+      border: 1px solid var(--success-border);
+    }
+
+    .dict-actions {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      user-select: none;
-    }
-
-    details.guide-box summary::-webkit-details-marker { display: none; }
-    details.guide-box ol { margin: 10px 0 4px; padding-left: 18px; line-height: 1.55; }
-    details.guide-box li { margin-bottom: 5px; }
-    details.guide-box code {
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      padding: 1px 5px;
-      border-radius: 5px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      color: var(--text-primary);
-    }
-
-    /* =====================================================================
-       FROSTED BOTTOM TAB BAR
-       ===================================================================== */
-    .bottom-nav {
-      position: relative;
-      z-index: 20;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      background: var(--bg-glass);
-      backdrop-filter: blur(20px) saturate(180%);
-      -webkit-backdrop-filter: blur(20px) saturate(180%);
-      border-top: 1px solid var(--border);
-      padding: 8px 14px calc(8px + var(--safe-bottom));
+      gap: 5px;
       flex-shrink: 0;
     }
 
-    .nav-btn {
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      font-family: inherit;
-      font-size: 11px;
-      font-weight: 600;
-      min-height: 44px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      padding: 4px;
-      cursor: pointer;
-      transition: color 0.16s ease, transform 0.14s var(--ease-spring);
+    .dict-actions .icon-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
     }
 
-    .nav-btn:active { transform: scale(0.94); }
-    .nav-btn.active { color: var(--accent); }
-
-    /* =====================================================================
-       iOS BOTTOM SHEET MODAL & TOAST
-       ===================================================================== */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.58);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
-      display: none;
-      align-items: flex-end;
-      justify-content: center;
-      z-index: 50;
+    .icon-btn.is-mastered {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success);
     }
 
-    .modal-backdrop.open { display: flex; }
-
-    .modal-sheet {
-      width: 100%;
-      max-width: 460px;
-      max-height: 88dvh;
-      overflow-y: auto;
-      background: var(--bg-card);
-      border-top-left-radius: 24px;
-      border-top-right-radius: 24px;
-      border: 1px solid var(--border-strong);
-      border-bottom: none;
-      padding: 12px 20px calc(22px + var(--safe-bottom));
-      animation: sheetUp 0.24s var(--ease-spring);
-    }
-
-    .sheet-handle {
-      width: 36px;
-      height: 4px;
-      border-radius: 999px;
-      background: var(--border-strong);
-      margin: 0 auto 14px;
-    }
-
-    @keyframes sheetUp {
-      from { transform: translateY(32px); opacity: 0; }
-      to { transform: translateY(0); opacity: 1; }
-    }
-
-    @keyframes shake {
-      0%, 100% { transform: translateX(0); }
-      20% { transform: translateX(-6px); }
-      40% { transform: translateX(6px); }
-      60% { transform: translateX(-4px); }
-      80% { transform: translateX(4px); }
-    }
-
-    .shake { animation: shake 0.34s ease; }
-
-    .toast {
-      position: fixed;
-      top: calc(16px + var(--safe-top));
-      left: 50%;
-      transform: translateX(-50%) translateY(-18px);
-      background: var(--bg-card);
-      color: var(--text-primary);
-      border: 1px solid var(--border-strong);
-      padding: 10px 16px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.34);
-      opacity: 0;
-      pointer-events: none;
-      transition: all 0.22s var(--ease-spring);
-      z-index: 100;
-      max-width: 92%;
-      text-align: center;
-    }
-
-    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-
-    .empty-state {
-      text-align: center;
-      padding: 36px 16px;
-      color: var(--text-secondary);
-      font-size: 14px;
-    }
-
-    .preview-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      margin-top: 8px;
-    }
-    .preview-table td {
-      padding: 6px 6px;
-      border-top: 1px solid var(--border);
-      color: var(--text-secondary);
-    }
-    .preview-table td:first-child { color: var(--text-primary); font-weight: 600; }
-  </style>
-</head>
-<body>
-  <div class="app-shell">
-    <!-- Frosted Top Header -->
-    <header class="app-header">
-      <div class="header-top">
-        <div class="brand">
-          <span class="brand-icon" id="brand-icon"></span>
-          <span>Lexis</span>
-        </div>
-        <div class="header-actions">
-          <span id="header-mastery" class="mastery-pill tabular">0% освоено</span>
-          <button type="button" class="sync-btn" id="gh-sync-btn" data-status="unconfigured" title="Синхронизация GitHub" aria-label="Синхронизация GitHub">
-            <span id="gh-sync-icon"></span>
-            <span class="sync-dot"></span>
-          </button>
-          <button type="button" class="icon-btn" id="theme-toggle-btn" aria-label="Переключить тему"></button>
-        </div>
-      </div>
-
-      <div class="segmented" id="lang-switcher" role="tablist">
-        <button type="button" class="seg-btn active" data-lang="cs"><span class="seg-code">CZ</span> Чешский</button>
-        <button type="button" class="seg-btn" data-lang="en"><span class="seg-code">EN</span> Английский</button>
-        <button type="button" class="seg-btn" data-lang="de"><span class="seg-code">DE</span> Немецкий</button>
-      </div>
-    </header>
-
-    <!-- Main Dynamic View -->
-    <main id="main-view" class="main-view"></main>
-
-    <!-- Frosted Bottom Navigation -->
-    <nav class="bottom-nav" id="bottom-nav">
-      <button type="button" class="nav-btn active" data-tab="train">
-        <span id="ico-nav-train"></span>
-        <span>Тренировка</span>
-      </button>
-      <button type="button" class="nav-btn" data-tab="dict">
-        <span id="ico-nav-dict"></span>
-        <span>Словарь</span>
-      </button>
-      <button type="button" class="nav-btn" data-tab="settings">
-        <span id="ico-nav-settings"></span>
-        <span>Настройки</span>
-      </button>
-    </nav>
-  </div>
-
-  <!-- iOS Bottom Sheet Modal -->
-  <div id="modal-backdrop" class="modal-backdrop">
-    <div id="modal-sheet" class="modal-sheet"></div>
-  </div>
-
-  <!-- Toast Notification -->
-  <div id="toast" class="toast"></div>
-
-  <script>
-    (() => {
-      'use strict';
-
-      /* =====================================================================
-         INLINE PWA MANIFEST (Blob URI for standalone iOS/Android support)
-         ===================================================================== */
-      try {
-        const manifest = {
-          name: 'Lexis — Персональный тренажёр слов',
-          short_name: 'Lexis',
-          start_url: '.',
-          display: 'standalone',
-          background_color: '#090A0F',
-          theme_color: '#090A0F',
-          icons: [{
-            src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%23090A0F'/%3E%3Cpath d='M62 54v72h56' fill='none' stroke='%233B82F6' stroke-width='15' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='120' cy='58' r='9' fill='%2310B981'/%3E%3C/svg%3E",
-            sizes: '180x180',
-            type: 'image/svg+xml'
-          }]
-        };
-        const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
-        const link = document.getElementById('pwa-manifest');
-        if (link) link.href = URL.createObjectURL(blob);
-      } catch (e) {}
-
-      /* =====================================================================
-         VECTOR SVG ICONS (Inline, crisp 1.75px stroke)
-         ===================================================================== */
-      const ICONS = {
-        logo: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4v16h14"/><circle cx="17" cy="6" r="2.3" fill="currentColor" stroke="none"/></svg>`,
-        train: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`,
-        dict: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>`,
-        settings: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>`,
-        layers: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>`,
-        keyboard: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M6 12h.01M10 12h.01M14 12h.01M18 12h.01M7 16h10"/></svg>`,
-        grid: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>`,
-        verbs: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>`,
-        cloud: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>`,
-        spinner: `<svg class="spin" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>`,
-        refresh: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>`,
-        chevRight: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>`,
-        chevLeft: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>`,
-        chevDown: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>`,
-        volume: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>`,
-        edit: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>`,
-        trash: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>`,
-        plus: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>`,
+    .setting-row {
+/* ... existing code ... -->
         x: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`,
         check: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`,
+        checkSm: `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`,
+        checkCircle: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>`,
         sun: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>`,
         moon: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`,
         alert: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>`,
@@ -1459,6 +1231,9 @@
       }
 
       function makeWord(word, translation, opts = {}) {
+        const mastery = Number(opts.mastery) || 0;
+        const streak = Number(opts.streak) || 0;
+        const mastered = opts.mastered === true || mastery >= 3 || streak >= 2;
         return {
           id: opts.id || uid(),
           word,
@@ -1466,23 +1241,122 @@
           article: opts.article || '',
           note: opts.note || '',
           lectureId: opts.lectureId || null,
-          mastery: opts.mastery || 0,
-          mistakes: opts.mistakes || 0,
+          mastered,
+          mastery,
+          streak,
+          mistakes: Number(opts.mistakes) || 0,
           updatedAt: opts.updatedAt || Date.now()
         };
       }
 
       function makeVerb(translation, f1, f2, f3, opts = {}) {
+        const mastery = Number(opts.mastery) || 0;
+        const streak = Number(opts.streak) || 0;
+        const mastered = opts.mastered === true || mastery >= 3 || streak >= 2;
         return {
           id: opts.id || uid(),
           translation,
           f1,
           f2,
           f3,
-          mastery: opts.mastery || 0,
-          mistakes: opts.mistakes || 0,
+          mastered,
+          mastery,
+          streak,
+          mistakes: Number(opts.mistakes) || 0,
           updatedAt: opts.updatedAt || Date.now()
         };
+      }
+
+      /* =====================================================================
+         UNIFIED CANONICAL MASTERY HELPERS
+         ===================================================================== */
+      function isMastered(item) {
+        if (!item) return false;
+        return item.mastered === true || (Number(item.mastery) || 0) >= 3 || (Number(item.streak) || 0) >= 2;
+      }
+
+      function getLiveItem(lang, id) {
+        const d = db[lang];
+        if (!d || !id) return null;
+        return d.words.find(x => x.id === id)
+          || d.math.find(x => x.id === id)
+          || (d.verbs ? d.verbs.find(x => x.id === id) : null)
+          || null;
+      }
+
+      function markItemMastered(lang, item) {
+        if (!item) return;
+        const now = Date.now();
+        const live = getLiveItem(lang, item.id);
+        const targets = live && live !== item ? [live, item] : [item];
+        for (const t of targets) {
+          t.mastered = true;
+          t.mastery = Math.max(Number(t.mastery) || 0, 3);
+          t.streak = Math.max(Number(t.streak) || 0, 2);
+          t.updatedAt = now;
+        }
+        saveDB(true);
+        updateHeaderMastery();
+      }
+
+      function markItemPairProgress(lang, item) {
+        if (!item) return;
+        const now = Date.now();
+        const live = getLiveItem(lang, item.id);
+        const targets = live && live !== item ? [live, item] : [item];
+        for (const t of targets) {
+          const cur = Number(t.mastery) || 0;
+          const next = Math.max(cur, Math.min(3, cur + 1));
+          t.mastery = next;
+          if (next >= 3) {
+            t.mastered = true;
+            t.streak = Math.max(Number(t.streak) || 0, 2);
+          }
+          t.updatedAt = now;
+        }
+        saveDB(true);
+        updateHeaderMastery();
+      }
+
+      function markItemMistake(lang, item, demoteIfMastered = true) {
+        if (!item) return;
+        const now = Date.now();
+        const live = getLiveItem(lang, item.id);
+        const targets = live && live !== item ? [live, item] : [item];
+        for (const t of targets) {
+          t.mistakes = (Number(t.mistakes) || 0) + 1;
+          if (demoteIfMastered && isMastered(t)) {
+            t.mastered = false;
+            t.mastery = 1;
+            t.streak = 0;
+          }
+          t.updatedAt = now;
+        }
+        saveDB(true);
+        updateHeaderMastery();
+      }
+
+      function toggleItemMastered(lang, item) {
+        if (!item) return false;
+        const now = Date.now();
+        const live = getLiveItem(lang, item.id) || item;
+        const nextState = !isMastered(live);
+        const targets = live !== item ? [live, item] : [live];
+        for (const t of targets) {
+          if (nextState) {
+            t.mastered = true;
+            t.mastery = Math.max(Number(t.mastery) || 0, 3);
+            t.streak = Math.max(Number(t.streak) || 0, 2);
+          } else {
+            t.mastered = false;
+            t.mastery = 0;
+            t.streak = 0;
+          }
+          t.updatedAt = now;
+        }
+        saveDB(true);
+        updateHeaderMastery();
+        return nextState;
       }
 
       function createStarterDB() {
@@ -1596,6 +1470,9 @@
         if (!raw || !raw.cs || !raw.en || !raw.de) return createStarterDB();
         const def = createStarterDB();
         const normItems = (arr, isVerb = false) => (Array.isArray(arr) ? arr : []).map(it => {
+          const mastery = Number(it.mastery) || 0;
+          const streak = Number(it.streak) || 0;
+          const mastered = it.mastered === true || mastery >= 3 || streak >= 2;
           if (isVerb) {
             return {
               id: it.id || uid(),
@@ -1603,7 +1480,9 @@
               f1: String(it.f1 || ''),
               f2: String(it.f2 || ''),
               f3: String(it.f3 || ''),
-              mastery: Number(it.mastery) || 0,
+              mastered,
+              mastery,
+              streak,
               mistakes: Number(it.mistakes) || 0,
               updatedAt: Number(it.updatedAt) || STARTER_TS
             };
@@ -1615,7 +1494,9 @@
             article: String(it.article || ''),
             note: String(it.note || ''),
             lectureId: it.lectureId || null,
-            mastery: Number(it.mastery) || 0,
+            mastered,
+            mastery,
+            streak,
             mistakes: Number(it.mistakes) || 0,
             updatedAt: Number(it.updatedAt) || STARTER_TS
           };
@@ -1719,7 +1600,7 @@
         verbSubMode: 'v2v3',     // 'v2v3' | 'all3'
         dictSection: 'words',    // 'words' | 'math' | 'verbs'
         dictLectureId: 'all',
-        dictFilter: 'all',       // 'all' | 'hard'
+        dictFilter: 'all',       // 'all' | 'mastered' | 'learning' | 'hard'
         dictSearch: '',
         session: null,
         shiftOn: false,
@@ -1804,8 +1685,12 @@
             const rTs = Number(rItem.updatedAt) || 0;
             if (rTs > lTs) {
               map.set(rItem.id, rItem);
-            } else if (rTs === lTs && (rItem.mastery || 0) > (lItem.mastery || 0)) {
-              map.set(rItem.id, rItem);
+            } else if (rTs === lTs) {
+              const rM = isMastered(rItem) ? 1 : 0;
+              const lM = isMastered(lItem) ? 1 : 0;
+              if (rM > lM || (rM === lM && (Number(rItem.mastery) || 0) > (Number(lItem.mastery) || 0))) {
+                map.set(rItem.id, rItem);
+              }
             }
           }
         }
@@ -2167,9 +2052,9 @@
       }
 
       function renderDots(mastery) {
-        const m = Math.max(0, Math.min(4, mastery || 0));
+        const m = Math.max(0, Math.min(3, mastery || 0));
         let h = '<span class="dots-4">';
-        for (let i = 1; i <= 4; i++) h += `<span class="dot-m ${i <= m ? 'on' : ''}"></span>`;
+        for (let i = 1; i <= 3; i++) h += `<span class="dot-m ${i <= m ? 'on' : ''}"></span>`;
         h += '</span>';
         return h;
       }
@@ -2279,10 +2164,15 @@
         const all = [...d.words, ...d.math, ...(d.verbs || [])];
         const el = document.getElementById('header-mastery');
         if (!el) return;
-        if (!all.length) { el.textContent = '0% освоено'; return; }
-        const sum = all.reduce((acc, x) => acc + Math.min(4, x.mastery || 0), 0);
-        const pct = Math.round((sum / (all.length * 4)) * 100);
+        if (!all.length) {
+          el.textContent = '0% освоено';
+          el.title = `Освоено 0 из 0 (${LANG_META[state.lang].name})`;
+          return;
+        }
+        const mastered = all.filter(isMastered).length;
+        const pct = Math.round((mastered / all.length) * 100);
         el.textContent = `${pct}% освоено`;
+        el.title = `Освоено ${mastered} из ${all.length} (${LANG_META[state.lang].name})`;
       }
 
       /* =====================================================================
@@ -2324,8 +2214,9 @@
         const lang = state.lang;
         const allItems = getActiveTrainItems();
         const weakItems = allItems.filter(x => (x.mistakes || 0) > 0);
-        const readyCount = state.onlyHard ? (weakItems.length || allItems.length) : allItems.length;
-        const masteredCount = allItems.filter(x => (x.mastery || 0) >= 4).length;
+        const masteredCount = allItems.filter(isMastered).length;
+        const remainingCount = allItems.length - masteredCount;
+        const sectionPct = allItems.length ? Math.round((masteredCount / allItems.length) * 100) : 0;
         const isVerbSection = lang !== 'cs' && state.otherSection === 'verbs';
         const batchSize = db.settings.batchSize || 7;
 
@@ -2358,6 +2249,10 @@
           `;
         }
 
+        const subtitleHtml = state.onlyHard
+          ? `Слабых для повтора: <strong class="tabular" style="color:var(--warning);">${weakItems.length}</strong>`
+          : `Осталось выучить: <strong class="tabular" style="color:var(--text-primary);">${remainingCount}</strong>`;
+
         return `
           ${subNavHtml}
 
@@ -2365,7 +2260,7 @@
             <div class="row-between">
               <div>
                 <div class="section-title" style="margin-bottom:2px;">Прогресс раздела</div>
-                <div style="font-size:13px;color:var(--text-secondary);">Готово к тренировке: <strong class="tabular" style="color:var(--text-primary);">${readyCount}</strong></div>
+                <div style="font-size:13px;color:var(--text-secondary);">${subtitleHtml}</div>
               </div>
               <div class="row" style="gap:8px;">
                 <span style="font-size:12px;color:var(--text-secondary);">Слабые слова</span>
@@ -2373,19 +2268,27 @@
               </div>
             </div>
 
+            <div class="section-progress-row">
+              <span>Освоение раздела</span>
+              <span class="tabular" style="font-weight:600;color:${sectionPct === 100 && allItems.length ? 'var(--success)' : 'var(--text-secondary)'};">${masteredCount} / ${allItems.length} (${sectionPct}%)</span>
+            </div>
+            <div class="section-progress-track">
+              <div class="section-progress-fill" style="width:${sectionPct}%"></div>
+            </div>
+
             <div class="progress-stats">
-              <div class="stat-box">
+              <button type="button" class="stat-box" data-action="jump-dict" data-filter="all">
                 <div class="stat-val">${allItems.length}</div>
                 <div class="stat-lbl">Всего</div>
-              </div>
-              <div class="stat-box">
+              </button>
+              <button type="button" class="stat-box" data-action="jump-dict" data-filter="mastered">
                 <div class="stat-val" style="color:var(--success);">${masteredCount}</div>
                 <div class="stat-lbl">Освоено</div>
-              </div>
-              <div class="stat-box">
+              </button>
+              <button type="button" class="stat-box" data-action="jump-dict" data-filter="hard">
                 <div class="stat-val" style="color:${weakItems.length ? 'var(--warning)' : 'var(--text-primary)'};">${weakItems.length}</div>
                 <div class="stat-lbl">С ошибками</div>
-              </div>
+              </button>
             </div>
 
             <div style="margin-top:14px;">
@@ -2469,12 +2372,12 @@
         }
 
         const batchSize = db.settings.batchSize || 7;
-        // Prioritize weak words (more mistakes) and lower mastery
+        // Always prioritize unmastered words first, then words with mistakes, then lower mastery
         const prioritized = shuffle(sourceItems).sort((a, b) => {
-          if (state.onlyHard) {
-            const mDiff = (b.mistakes || 0) - (a.mistakes || 0);
-            if (mDiff !== 0) return mDiff;
-          }
+          const mastDiff = Number(isMastered(a)) - Number(isMastered(b));
+          if (mastDiff !== 0) return mastDiff;
+          const mDiff = (b.mistakes || 0) - (a.mistakes || 0);
+          if (mDiff !== 0) return mDiff;
           return (a.mastery || 0) - (b.mastery || 0);
         });
         const batch = prioritized.slice(0, Math.min(batchSize, prioritized.length));
@@ -2522,7 +2425,7 @@
             elapsedMs: 0
           };
         } else if (mode === 'pairs') {
-          const subset = shuffle(sourceItems).slice(0, Math.min(6, sourceItems.length));
+          const subset = prioritized.slice(0, Math.min(6, prioritized.length));
           state.session = {
             mode: 'pairs',
             lang,
@@ -2856,9 +2759,7 @@
         if (success) {
           if (entry.stage >= 4) {
             entry.done = true;
-            entry.item.mastery = Math.min(4, (entry.item.mastery || 0) + 1);
-            entry.item.updatedAt = Date.now();
-            saveDB(true);
+            markItemMastered(s.lang, entry.item);
           } else {
             entry.stage += 1;
             requeue(s.queue, idx, 2);
@@ -3086,9 +2987,26 @@
       /* =====================================================================
          DICTIONARY TAB
          ===================================================================== */
+      function getBaseDictItems() {
+        const lang = state.lang;
+        let list = state.dictSection === 'verbs' ? db[lang].verbs
+          : state.dictSection === 'math' ? db[lang].math
+          : db[lang].words;
+
+        if (lang === 'cs' && state.dictSection === 'words' && state.dictLectureId !== 'all') {
+          list = list.filter(w => w.lectureId === state.dictLectureId);
+        }
+        return list;
+      }
+
       function renderDictTab() {
         const lang = state.lang;
         if (lang === 'cs' && state.dictSection === 'verbs') state.dictSection = 'words';
+        const baseList = getBaseDictItems();
+        const cntAll = baseList.length;
+        const cntMastered = baseList.filter(isMastered).length;
+        const cntLearning = cntAll - cntMastered;
+        const cntHard = baseList.filter(x => (x.mistakes || 0) > 0).length;
         const list = getFilteredDictItems();
 
         return `
@@ -3113,11 +3031,15 @@
             <input id="dict-search" type="text" class="input" style="font-size:15px;" placeholder="Поиск по слову или переводу..." value="${esc(state.dictSearch)}" />
           </div>
 
+          <div class="pills-scroll" style="margin-bottom:10px;">
+            <button type="button" class="pill ${state.dictFilter === 'all' ? 'active' : ''}" data-action="dict-filter" data-val="all">Все <span class="pill-count">${cntAll}</span></button>
+            <button type="button" class="pill ${state.dictFilter === 'mastered' ? 'active' : ''}" data-action="dict-filter" data-val="mastered">Освоено <span class="pill-count">${cntMastered}</span></button>
+            <button type="button" class="pill ${state.dictFilter === 'learning' ? 'active' : ''}" data-action="dict-filter" data-val="learning">Учить <span class="pill-count">${cntLearning}</span></button>
+            <button type="button" class="pill ${state.dictFilter === 'hard' ? 'active' : ''}" data-action="dict-filter" data-val="hard">С ошибками <span class="pill-count">${cntHard}</span></button>
+          </div>
+
           <div class="row-between" style="margin-bottom:14px;">
-            <div class="pills">
-              <button type="button" class="pill ${state.dictFilter === 'all' ? 'active' : ''}" data-action="dict-filter" data-val="all">Все</button>
-              <button type="button" class="pill ${state.dictFilter === 'hard' ? 'active' : ''}" data-action="dict-filter" data-val="hard">Слабые слова</button>
-            </div>
+            <span style="font-size:12px;color:var(--text-muted);" class="tabular">Показано: ${list.length}</span>
             <div class="row" style="gap:6px;">
               <button type="button" class="btn btn-secondary btn-sm" data-action="open-bulk">Импорт</button>
               <button type="button" class="btn btn-primary btn-sm" style="width:auto;" data-action="open-item">${ICONS.plus} Добавить</button>
@@ -3126,6 +3048,65 @@
 
           <div id="dict-list-wrap">${renderDictListHtml(list)}</div>
         `;
+      }
+
+      function getFilteredDictItems() {
+        let list = getBaseDictItems();
+        if (state.dictFilter === 'mastered') {
+          list = list.filter(isMastered);
+        } else if (state.dictFilter === 'learning') {
+          list = list.filter(x => !isMastered(x));
+        } else if (state.dictFilter === 'hard') {
+          list = list.filter(x => (x.mistakes || 0) > 0);
+        }
+        const q = state.dictSearch.trim().toLowerCase();
+        if (q) {
+          list = list.filter(x => {
+            const hay = state.dictSection === 'verbs'
+              ? `${x.translation} ${x.f1} ${x.f2} ${x.f3}`
+              : `${x.article || ''} ${x.word} ${x.translation} ${x.note || ''}`;
+            return hay.toLowerCase().includes(q);
+          });
+        }
+        return list;
+      }
+
+      function renderDictListHtml(list) {
+        if (!list.length) {
+          const emptyMsg = state.dictFilter === 'mastered'
+            ? 'Пока нет освоенных слов в этом разделе.'
+            : state.dictFilter === 'hard'
+            ? 'Слов с ошибками в этом разделе нет.'
+            : state.dictFilter === 'learning'
+            ? 'Все слова в этом разделе уже освоены!'
+            : 'Список пуст. Добавьте слова или измените фильтр.';
+          return `<div class="empty-state">${emptyMsg}</div>`;
+        }
+        const isVerb = state.dictSection === 'verbs';
+        return list.map(item => {
+          const mastered = isMastered(item);
+          return `
+            <div class="dict-card">
+              <div style="min-width:0;flex:1;">
+                <div class="dict-word ${isVerb ? 'mono' : ''}" style="${isVerb ? 'font-size:13.5px;' : ''}">
+                  ${isVerb ? `${esc(item.f1)} · ${esc(item.f2)} · ${esc(item.f3)}` : `${renderArt(item.article)}${esc(item.word)}`}
+                </div>
+                <div class="dict-trans">${esc(item.translation)}</div>
+                ${!isVerb && item.note ? `<div class="dict-note-small">${esc(item.note)}</div>` : ''}
+                <div class="dict-meta">
+                  ${mastered ? `<span class="mastered-badge">${ICONS.checkSm} Освоено</span>` : renderDots(item.mastery)}
+                  ${item.mistakes > 0 ? `<span class="err-badge">${item.mistakes} ош.</span>` : ''}
+                </div>
+              </div>
+              <div class="dict-actions">
+                <button type="button" class="icon-btn ${mastered ? 'is-mastered' : ''}" data-action="toggle-item-mastered" data-id="${esc(item.id)}" aria-label="${mastered ? 'Снять статус освоенного' : 'Отметить как освоенное'}" title="${mastered ? 'Сбросить «Освоено»' : 'Отметить «Освоено»'}">${ICONS.checkCircle}</button>
+                <button type="button" class="icon-btn" data-action="speak-dict" data-id="${esc(item.id)}" aria-label="Озвучить">${ICONS.volume}</button>
+                <button type="button" class="icon-btn" data-action="open-item" data-id="${esc(item.id)}" aria-label="Редактировать">${ICONS.edit}</button>
+                <button type="button" class="icon-btn" data-action="delete-item-quick" data-id="${esc(item.id)}" aria-label="Удалить">${ICONS.trash}</button>
+              </div>
+            </div>
+          `;
+        }).join('');
       }
 
       function getFilteredDictItems() {
@@ -3313,6 +3294,11 @@
         const sec = state.dictSection;
         const list = sec === 'verbs' ? db[lang].verbs : sec === 'math' ? db[lang].math : db[lang].words;
         const item = editId ? list.find(x => x.id === editId) : null;
+        const masteryToggleHtml = item ? `
+          <button type="button" class="btn btn-secondary" style="width:100%;margin-top:8px;" data-action="toggle-item-mastered-modal" data-id="${esc(item.id)}">
+            ${isMastered(item) ? 'Сбросить статус «Освоено»' : 'Отметить как «Освоено»'}
+          </button>
+        ` : '';
 
         if (sec === 'verbs') {
           const isDe = lang === 'de';
@@ -3326,6 +3312,7 @@
             <div class="field-group"><label class="field-label">${isDe ? 'Präteritum' : 'V2 (Past Simple)'}</label><input id="m-f2" class="input mono" value="${esc(item ? item.f2 : '')}" /></div>
             <div class="field-group"><label class="field-label">${isDe ? 'Perfekt' : 'V3 (Past Participle)'}</label><input id="m-f3" class="input mono" value="${esc(item ? item.f3 : '')}" /></div>
             <button type="button" class="btn btn-primary" data-action="save-item" data-id="${esc(item ? item.id : '')}">Сохранить</button>
+            ${masteryToggleHtml}
           `);
         } else {
           const defaultLec = item ? item.lectureId : (state.dictLectureId !== 'all' ? state.dictLectureId : (db.cs.lectures[0]?.id || ''));
@@ -3357,6 +3344,7 @@
             <div class="field-group"><label class="field-label">Перевод</label><input id="m-trans" class="input" value="${esc(item ? item.translation : '')}" /></div>
             <div class="field-group"><label class="field-label">Пояснение / контекст (необязательно)</label><input id="m-note" class="input" value="${esc(item ? item.note : '')}" placeholder="Например: управление, пример..." /></div>
             <button type="button" class="btn btn-primary" data-action="save-item" data-id="${esc(item ? item.id : '')}">Сохранить</button>
+            ${masteryToggleHtml}
           `);
         }
       }
@@ -3493,6 +3481,20 @@
           case 'start-mode':
             startMode(el.dataset.mode);
             break;
+          case 'jump-dict': {
+            const filter = el.dataset.filter || 'all';
+            if (state.lang === 'cs') {
+              state.dictSection = state.csSection === 'math' ? 'math' : 'words';
+              state.dictLectureId = state.csSection === 'math' ? 'all' : state.csLectureId;
+            } else {
+              state.dictSection = state.otherSection;
+            }
+            state.dictFilter = filter;
+            state.dictSearch = '';
+            state.tab = 'dict';
+            render();
+            break;
+          }
           case 'exit-session':
             exitSession();
             break;
@@ -3580,10 +3582,8 @@
               render();
               sessionTimer = setTimeout(() => advanceIntensive(true), 420);
             } else {
-              item.mistakes = (item.mistakes || 0) + 1;
-              item.updatedAt = Date.now();
               s.hardIds.add(item.id);
-              saveDB(true);
+              markItemMistake(s.lang, item, true);
               s.feedback = { status: 'error', diff: null };
               s.mustRetype = true;
               s.typed = '';
@@ -3631,10 +3631,8 @@
               showToast('Верно');
               sessionTimer = setTimeout(() => advanceIntensive(true), 320);
             } else {
-              item.mistakes = (item.mistakes || 0) + 1;
-              item.updatedAt = Date.now();
               s.hardIds.add(item.id);
-              saveDB(true);
+              markItemMistake(s.lang, item, true);
               s.feedback = res;
               s.mustRetype = true;
               s.typed = '';
@@ -3675,10 +3673,8 @@
               render();
               sessionTimer = setTimeout(() => advanceIntensive(true), 420);
             } else {
-              item.mistakes = (item.mistakes || 0) + 1;
-              item.updatedAt = Date.now();
               s.hardIds.add(item.id);
-              saveDB(true);
+              markItemMistake(s.lang, item, true);
               s.feedback = res;
               s.mustRetype = true;
               s.typed = '';
@@ -3756,9 +3752,7 @@
                 entry.streak += 1;
                 if (entry.streak >= 2) {
                   entry.done = true;
-                  item.mastery = Math.min(4, (item.mastery || 0) + 1);
-                  item.updatedAt = Date.now();
-                  saveDB(true);
+                  markItemMastered(s.lang, item);
                 }
               }
               render();
@@ -3780,10 +3774,8 @@
               }, 420);
             } else {
               entry.streak = 0;
-              item.mistakes = (item.mistakes || 0) + 1;
-              item.updatedAt = Date.now();
               s.hardIds.add(item.id);
-              saveDB(true);
+              markItemMistake(s.lang, item, true);
               s.feedback = res;
               s.mustRetype = true;
               s.typed = '';
@@ -3809,7 +3801,10 @@
                 s.matched.add(s.selLeft);
                 s.combo++;
                 const it = s.items.find(x => x.id === s.selLeft);
-                if (it && db.settings.autoTTS) safeSpeak((it.article ? it.article + ' ' : '') + it.word, s.lang);
+                if (it) {
+                  markItemPairProgress(s.lang, it);
+                  if (db.settings.autoTTS) safeSpeak((it.article ? it.article + ' ' : '') + it.word, s.lang);
+                }
                 s.selLeft = null;
                 s.selRight = null;
                 if (s.matched.size === s.items.length) {
@@ -3824,9 +3819,7 @@
                 s.combo = 0;
                 const badItem = s.items.find(x => x.id === s.selLeft);
                 if (badItem) {
-                  badItem.mistakes = (badItem.mistakes || 0) + 1;
-                  badItem.updatedAt = Date.now();
-                  saveDB(true);
+                  markItemMistake(s.lang, badItem, false);
                 }
                 s.wrongPair = [s.selLeft, s.selRight];
                 s.selLeft = null;
@@ -3867,15 +3860,11 @@
             if (ok) {
               s.correctChecks++;
               entry.done = true;
-              item.mastery = Math.min(4, (item.mastery || 0) + 1);
-              item.updatedAt = Date.now();
+              markItemMastered(s.lang, item);
               if (db.settings.autoTTS) safeSpeak(`${item.f1}, ${item.f2}, ${item.f3}`, s.lang);
-              saveDB(true);
             } else {
-              item.mistakes = (item.mistakes || 0) + 1;
-              item.updatedAt = Date.now();
               s.hardIds.add(item.id);
-              saveDB(true);
+              markItemMistake(s.lang, item, true);
             }
             render();
             break;
@@ -3921,6 +3910,23 @@
           case 'open-item':
             openItemModal(el.dataset.id || null);
             break;
+          case 'toggle-item-mastered': {
+            const it = getLiveItem(state.lang, el.dataset.id);
+            if (!it) break;
+            const nowMastered = toggleItemMastered(state.lang, it);
+            showToast(nowMastered ? 'Отмечено как освоенное' : 'Статус «Освоено» снят');
+            render();
+            break;
+          }
+          case 'toggle-item-mastered-modal': {
+            const it = getLiveItem(state.lang, el.dataset.id);
+            if (!it) break;
+            const nowMastered = toggleItemMastered(state.lang, it);
+            closeModal();
+            showToast(nowMastered ? 'Отмечено как освоенное' : 'Статус «Освоено» снят');
+            render();
+            break;
+          }
           case 'delete-item-quick': {
             const id = el.dataset.id;
             const lang = state.lang;
@@ -4112,7 +4118,9 @@
             const d = db[state.lang];
             const now = Date.now();
             [...d.words, ...d.math, ...(d.verbs || [])].forEach(x => {
+              x.mastered = false;
               x.mastery = 0;
+              x.streak = 0;
               x.mistakes = 0;
               x.updatedAt = now;
             });
