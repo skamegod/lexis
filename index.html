@@ -439,7 +439,7 @@
       flex: 1;
       overflow-y: auto;
       overflow-x: hidden;
-      padding: 16px 16px calc(94px + var(--safe-bottom));
+      padding: 16px 16px 24px;
       -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
     }
@@ -1455,13 +1455,10 @@
     }
 
     /* =====================================================================
-       FLOATING CAPSULE DOCK NAVIGATION
+       DOCKED FROSTED CAPSULE NAVIGATION (ZERO PEEK ON iOS SAFE-AREA)
        ===================================================================== */
     .bottom-nav {
-      position: absolute;
-      left: 14px;
-      right: 14px;
-      bottom: calc(12px + var(--safe-bottom));
+      position: relative;
       z-index: 30;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -1469,22 +1466,22 @@
       background: var(--bg-dock);
       backdrop-filter: blur(26px) saturate(190%);
       -webkit-backdrop-filter: blur(26px) saturate(190%);
-      border: 1px solid var(--border-strong);
-      border-radius: 22px;
-      padding: 6px;
-      box-shadow: var(--shadow-dock);
+      border-top: 1px solid var(--border-strong);
+      padding: 8px 12px calc(10px + var(--safe-bottom));
+      flex-shrink: 0;
+      box-shadow: 0 -10px 28px rgba(0, 0, 0, 0.22);
     }
 
     .nav-btn {
       position: relative;
       border: 1px solid transparent;
-      border-radius: 16px;
+      border-radius: 15px;
       background: transparent;
       color: var(--text-muted);
       font-family: var(--font-display);
       font-size: 11px;
       font-weight: 600;
-      min-height: 48px;
+      min-height: 46px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -1564,23 +1561,24 @@
 
     .toast {
       position: fixed;
-      top: calc(16px + var(--safe-top));
+      bottom: calc(92px + var(--safe-bottom));
       left: 50%;
-      transform: translateX(-50%) translateY(-18px);
+      transform: translateX(-50%) translateY(14px);
       background: var(--bg-card-solid);
       color: var(--text-primary);
       border: 1px solid var(--accent-border);
-      padding: 10px 18px;
-      border-radius: 999px;
+      padding: 10px 16px;
+      border-radius: 16px;
       font-family: var(--font-display);
       font-size: 13px;
       font-weight: 600;
-      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.42), 0 0 18px -4px var(--accent-glow);
+      line-height: 1.35;
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.45), 0 0 18px -4px var(--accent-glow);
       opacity: 0;
       pointer-events: none;
-      transition: all 0.24s var(--ease-spring);
+      transition: all 0.22s var(--ease-spring);
       z-index: 100;
-      max-width: 92%;
+      max-width: min(420px, 90vw);
       text-align: center;
     }
 
@@ -1707,6 +1705,7 @@
         dict: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>`,
         settings: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>`,
         layers: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>`,
+        repeat: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>`,
         keyboard: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M6 12h.01M10 12h.01M14 12h.01M18 12h.01M7 16h10"/></svg>`,
         grid: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>`,
         verbs: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>`,
@@ -1992,6 +1991,7 @@
             ]
           },
           en: {
+            lectures: [],
             mathTopics: [],
             words: [
               makeWord('inevitable', 'неизбежный', { id: 'en_w_1', ...st }),
@@ -2025,6 +2025,7 @@
             ]
           },
           de: {
+            lectures: [],
             mathTopics: [],
             words: [
               makeWord('Möglichkeit', 'возможность', { id: 'de_w_1', article: 'die', ...st }),
@@ -2125,12 +2126,14 @@
             math: normItems(raw.cs.math)
           },
           en: {
+            lectures: normTopics(raw.en.lectures),
             mathTopics: normTopics(raw.en.mathTopics),
             words: normItems(raw.en.words),
             math: normItems(raw.en.math),
             verbs: normItems(raw.en.verbs, true)
           },
           de: {
+            lectures: normTopics(raw.de.lectures),
             mathTopics: normTopics(raw.de.mathTopics),
             words: normItems(raw.de.words),
             math: normItems(raw.de.math),
@@ -2200,9 +2203,11 @@
         csSection: 'lectures',   // 'lectures' | 'math'
         csLectureId: 'all',      // 'all' | lectureId
         otherSection: 'words',   // 'words' | 'math' | 'verbs'
+        otherLectureId: 'all',   // 'all' | 'none' | lectureId
         mathTopicId: 'all',      // 'all' | 'none' | topicId
         onlyHard: false,
         verbSubMode: 'v2v3',     // 'v2v3' | 'all3'
+        reviewSubMode: 'type',   // 'type' | 'mix'
         dictSection: 'words',    // 'words' | 'math' | 'verbs'
         dictLectureId: 'all',
         dictMathTopicId: 'all',  // 'all' | 'none' | topicId
@@ -2338,9 +2343,21 @@
           return { topics, items };
         };
 
+        const mergeOtherWords = (langKey) => {
+          const lecs = mergeCollections(localDb[langKey].lectures, remoteDb[langKey].lectures, deletedIds);
+          const validIds = new Set(lecs.map(l => l.id));
+          const words = mergeCollections(localDb[langKey].words, remoteDb[langKey].words, deletedIds).map(w => ({
+            ...w,
+            lectureId: (w.lectureId && validIds.has(w.lectureId)) ? w.lectureId : null
+          }));
+          return { lecs, words };
+        };
+
         const csMath = mergeMath('cs');
         const enMath = mergeMath('en');
         const deMath = mergeMath('de');
+        const enWordsData = mergeOtherWords('en');
+        const deWordsData = mergeOtherWords('de');
 
         return {
           version: 4,
@@ -2353,14 +2370,16 @@
             math: csMath.items
           },
           en: {
+            lectures: enWordsData.lecs,
             mathTopics: enMath.topics,
-            words: mergeCollections(localDb.en.words, remoteDb.en.words, deletedIds),
+            words: enWordsData.words,
             math: enMath.items,
             verbs: mergeCollections(localDb.en.verbs, remoteDb.en.verbs, deletedIds)
           },
           de: {
+            lectures: deWordsData.lecs,
             mathTopics: deMath.topics,
-            words: mergeCollections(localDb.de.words, remoteDb.de.words, deletedIds),
+            words: deWordsData.words,
             math: deMath.items,
             verbs: mergeCollections(localDb.de.verbs, remoteDb.de.verbs, deletedIds)
           }
@@ -2403,7 +2422,8 @@
         return `Ошибка GitHub API (${status || 'сеть'})`;
       }
 
-      async function ghGetFile() {
+      async function ghGetFile(opts = {}) {
+        const { shaOnly = false } = opts;
         if (typeof navigator !== 'undefined' && navigator.onLine === false) {
           throw new Error('Нет подключения к интернету');
         }
@@ -2426,14 +2446,54 @@
         }
 
         const json = await resp.json();
-        if (!json || typeof json.content !== 'string') {
+        if (!json || typeof json.sha !== 'string') {
           throw new Error('Неожиданный формат ответа GitHub');
         }
+        if (shaOnly) {
+          return { exists: true, sha: json.sha, data: null };
+        }
+
+        let b64Content = typeof json.content === 'string' ? json.content : '';
+        // GitHub Contents API omits `content` (returns "" with encoding: "none") for files > 1 MB; fallback to Git Blobs API
+        if ((!b64Content.trim() || json.encoding === 'none') && Number(json.size) > 0) {
+          const owner = encodeURIComponent(ghConfig.owner.trim());
+          const repo = encodeURIComponent(ghConfig.repo.trim());
+          const blobUrl = `https://api.github.com/repos/${owner}/${repo}/git/blobs/${encodeURIComponent(json.sha)}`;
+          const blobResp = await fetch(blobUrl, {
+            method: 'GET',
+            headers: ghHeaders(false),
+            cache: 'no-store'
+          });
+          if (!blobResp.ok) {
+            throw new Error(mapGhError(blobResp.status, 'pull'));
+          }
+          const blobJson = await blobResp.json();
+          b64Content = typeof blobJson.content === 'string' ? blobJson.content : '';
+        }
+
+        if (!b64Content.trim()) {
+          return { exists: true, sha: json.sha, data: null };
+        }
+
+        let rawText;
+        try {
+          rawText = base64ToUtf8(b64Content).replace(/^\uFEFF/, '').trim();
+        } catch (e) {
+          throw new Error('Не удалось декодировать файл с GitHub (некорректный base64)');
+        }
+
+        if (!rawText) {
+          return { exists: true, sha: json.sha, data: null };
+        }
+
         let parsed;
         try {
-          parsed = JSON.parse(base64ToUtf8(json.content));
+          parsed = JSON.parse(rawText);
         } catch (e) {
-          throw new Error('Файл на GitHub повреждён (некорректный JSON)');
+          if (rawText.startsWith('<')) {
+            throw new Error('В файле на GitHub HTML вместо JSON — проверьте «Файл данных» или нажмите «Отправить на GitHub»');
+          }
+          throw new Error('Файл на GitHub повреждён (некорректный JSON) — проверьте файл или нажмите «Отправить на GitHub»');
         }
         return { exists: true, sha: json.sha, data: parsed };
       }
@@ -2582,7 +2642,7 @@
           let attempt = 0;
           while (attempt < 2) {
             attempt++;
-            const remote = await ghGetFile();
+            const remote = await ghGetFile({ shaOnly: true });
             try {
               await ghPutFile(buildSyncPayload(), remote.sha);
               break;
@@ -2801,6 +2861,37 @@
       /* =====================================================================
          SECTION ACCESSORS
          ===================================================================== */
+      function getLangLectures(lang) {
+        if (!Array.isArray(db[lang].lectures)) db[lang].lectures = [];
+        return db[lang].lectures;
+      }
+
+      function filterWordsByLecture(list, lecId) {
+        if (lecId === 'all') return list;
+        if (lecId === 'none') return list.filter(w => !w.lectureId);
+        return list.filter(w => w.lectureId === lecId);
+      }
+
+      function renderLecturePills(lang, activeLecId, actionName, showCounts = true) {
+        const lectures = getLangLectures(lang);
+        const words = db[lang].words || [];
+        const isCs = lang === 'cs';
+        const untaggedCount = words.filter(w => !w.lectureId).length;
+        const countBadge = (n) => showCounts ? ` <span class="pill-count">${n}</span>` : '';
+        return `
+          <div class="pills-scroll" style="margin-bottom:14px;">
+            <button type="button" class="pill ${activeLecId === 'all' ? 'active' : ''}" data-action="${actionName}" data-id="all">${isCs ? 'Все лекции' : 'Все темы'}${countBadge(words.length)}</button>
+            ${lectures.map(l => {
+              const cnt = words.filter(w => w.lectureId === l.id).length;
+              return `<button type="button" class="pill ${activeLecId === l.id ? 'active' : ''}" data-action="${actionName}" data-id="${esc(l.id)}">${esc(l.name)}${countBadge(cnt)}</button>`;
+            }).join('')}
+            ${!isCs && lectures.length > 0 && untaggedCount > 0 ? `<button type="button" class="pill ${activeLecId === 'none' ? 'active' : ''}" data-action="${actionName}" data-id="none">Без темы${countBadge(untaggedCount)}</button>` : ''}
+            <button type="button" class="pill" data-action="open-lec-modal">${ICONS.plus} ${isCs ? 'Лекция' : 'Тема'}</button>
+            ${activeLecId !== 'all' && activeLecId !== 'none' ? `<button type="button" class="pill" data-action="open-lec-modal" data-id="${esc(activeLecId)}" aria-label="${isCs ? 'Редактировать лекцию' : 'Редактировать тему'}">${ICONS.edit}</button>` : ''}
+          </div>
+        `;
+      }
+
       function getMathTopics(lang) {
         if (!Array.isArray(db[lang].mathTopics)) db[lang].mathTopics = [];
         return db[lang].mathTopics;
@@ -2833,13 +2924,24 @@
 
       function ensureValidSelection() {
         const lang = state.lang;
+        const lectures = getLangLectures(lang);
         if (lang === 'cs') {
-          if (!db.cs.lectures.length) {
-            db.cs.lectures.push({ id: 'cs_lec_1', name: 'Лекция 1', updatedAt: Date.now() });
+          if (!lectures.length) {
+            lectures.push({ id: 'cs_lec_1', name: 'Лекция 1', updatedAt: Date.now() });
           }
-          if (state.csLectureId !== 'all' && !db.cs.lectures.some(l => l.id === state.csLectureId)) {
+          if (state.csLectureId !== 'all' && !lectures.some(l => l.id === state.csLectureId)) {
             state.csLectureId = 'all';
           }
+          if (state.dictLectureId !== 'all' && !lectures.some(l => l.id === state.dictLectureId)) {
+            state.dictLectureId = 'all';
+          }
+        } else {
+          const hasUntaggedWords = (db[lang].words || []).some(w => !w.lectureId);
+          const isValidLec = (id) => id === 'all'
+            || (id === 'none' && lectures.length > 0 && hasUntaggedWords)
+            || lectures.some(l => l.id === id);
+          if (!isValidLec(state.otherLectureId)) state.otherLectureId = 'all';
+          if (!isValidLec(state.dictLectureId)) state.dictLectureId = 'all';
         }
         const topics = getMathTopics(lang);
         const hasUntagged = (db[lang].math || []).some(w => !w.topicId);
@@ -2855,12 +2957,11 @@
         const lang = state.lang;
         if (lang === 'cs') {
           if (state.csSection === 'math') return filterMathByTopic(db.cs.math, state.mathTopicId);
-          if (state.csLectureId === 'all') return db.cs.words;
-          return db.cs.words.filter(w => w.lectureId === state.csLectureId);
+          return filterWordsByLecture(db.cs.words, state.csLectureId);
         }
         if (state.otherSection === 'math') return filterMathByTopic(db[lang].math, state.mathTopicId);
         if (state.otherSection === 'verbs') return db[lang].verbs;
-        return db[lang].words;
+        return filterWordsByLecture(db[lang].words, state.otherLectureId);
       }
 
       function getAllWordsInLang(lang) {
@@ -2888,25 +2989,18 @@
               <button type="button" class="seg-btn ${state.csSection === 'lectures' ? 'active' : ''}" data-action="set-cs-sec" data-val="lectures">Лекции</button>
               <button type="button" class="seg-btn ${state.csSection === 'math' ? 'active' : ''}" data-action="set-cs-sec" data-val="math">Математика</button>
             </div>
-            ${state.csSection === 'lectures' ? `
-              <div class="pills-scroll" style="margin-bottom:14px;">
-                <button type="button" class="pill ${state.csLectureId === 'all' ? 'active' : ''}" data-action="set-cs-lec" data-id="all">Все лекции <span class="pill-count">${db.cs.words.length}</span></button>
-                ${db.cs.lectures.map(l => {
-                  const cnt = db.cs.words.filter(w => w.lectureId === l.id).length;
-                  return `<button type="button" class="pill ${state.csLectureId === l.id ? 'active' : ''}" data-action="set-cs-lec" data-id="${esc(l.id)}">${esc(l.name)} <span class="pill-count">${cnt}</span></button>`;
-                }).join('')}
-                <button type="button" class="pill" data-action="open-lec-modal">${ICONS.plus} Лекция</button>
-                ${state.csLectureId !== 'all' ? `<button type="button" class="pill" data-action="open-lec-modal" data-id="${esc(state.csLectureId)}" aria-label="Редактировать лекцию">${ICONS.edit}</button>` : ''}
-              </div>
-            ` : renderMathTopicPills('cs', state.mathTopicId, 'set-math-topic', true)}
+            ${state.csSection === 'lectures'
+              ? renderLecturePills('cs', state.csLectureId, 'set-cs-lec', true)
+              : renderMathTopicPills('cs', state.mathTopicId, 'set-math-topic', true)}
           `;
         } else {
           subNavHtml = `
-            <div class="segmented" style="margin-bottom:${state.otherSection === 'math' ? '12px' : '14px'};">
+            <div class="segmented" style="margin-bottom:${state.otherSection === 'verbs' ? '14px' : '12px'};">
               <button type="button" class="seg-btn ${state.otherSection === 'words' ? 'active' : ''}" data-action="set-other-sec" data-val="words">Слова</button>
               <button type="button" class="seg-btn ${state.otherSection === 'math' ? 'active' : ''}" data-action="set-other-sec" data-val="math">Математика</button>
               <button type="button" class="seg-btn ${state.otherSection === 'verbs' ? 'active' : ''}" data-action="set-other-sec" data-val="verbs">Глаголы</button>
             </div>
+            ${state.otherSection === 'words' ? renderLecturePills(lang, state.otherLectureId, 'set-other-lec', true) : ''}
             ${state.otherSection === 'math' ? renderMathTopicPills(lang, state.mathTopicId, 'set-math-topic', true) : ''}
           `;
         }
@@ -2971,6 +3065,15 @@
                 <div class="mode-body">
                   <div class="mode-name">Интенсив</div>
                   <div class="mode-desc">4 этапа на каждое слово: знакомство с вводом, выбор, сборка по буквам и ввод по памяти.</div>
+                </div>
+                <span class="mode-arrow">${ICONS.chevRight}</span>
+              </button>
+
+              <button type="button" class="mode-card" data-action="start-mode" data-mode="review">
+                <div class="mode-icon">${ICONS.repeat}</div>
+                <div class="mode-body">
+                  <div class="mode-name">Повторение темы</div>
+                  <div class="mode-desc">Все слова раздела (${allItems.length}) подряд по памяти или в миксе — без повторного изучения с нуля.</div>
                 </div>
                 <span class="mode-arrow">${ICONS.chevRight}</span>
               </button>
@@ -3067,6 +3170,33 @@
             elapsedMs: 0
           };
           prepareIntensiveStep();
+        } else if (mode === 'review') {
+          const allShuffled = shuffle(sourceItems);
+          const entries = allShuffled.map((item, idx) => ({
+            item,
+            task: idx % 2 === 0 ? 'type' : 'choice',
+            done: false
+          }));
+          state.session = {
+            mode: 'review',
+            lang,
+            entries,
+            queue: entries.map((_, i) => i),
+            locked: false,
+            startTime: performance.now(),
+            totalChecks: 0,
+            correctChecks: 0,
+            hardIds: new Set(),
+            hintLen: 0,
+            options: [],
+            pickedOptionId: null,
+            feedback: null,
+            mustRetype: false,
+            typed: '',
+            finished: false,
+            elapsedMs: 0
+          };
+          prepareReviewStep();
         } else if (mode === 'spelling') {
           const entries = batch.map(item => ({ item, streak: 0, done: false }));
           state.session = {
@@ -3439,6 +3569,166 @@
       }
 
       /* =====================================================================
+         MODE 1B: TOPIC REVIEW (ALL WORDS FROM MEMORY / MIX)
+         ===================================================================== */
+      function prepareReviewStep() {
+        const s = state.session;
+        if (!s || s.mode !== 'review') return;
+        if (!s.queue.length) {
+          s.finished = true;
+          s.elapsedMs = performance.now() - s.startTime;
+          saveDB(true);
+          return;
+        }
+        const entry = s.entries[s.queue[0]];
+        if (!entry) {
+          s.finished = true;
+          s.elapsedMs = performance.now() - s.startTime;
+          saveDB(true);
+          return;
+        }
+
+        s.locked = false;
+        s.pickedOptionId = null;
+        s.feedback = null;
+        s.mustRetype = false;
+        s.typed = '';
+        s.hintLen = 0;
+
+        const activeTask = state.reviewSubMode === 'mix' ? entry.task : 'type';
+        if (activeTask === 'choice') {
+          const sameSection = getActiveTrainItems().filter(x => x.id !== entry.item.id);
+          const distractors = [];
+          const usedIds = new Set([entry.item.id]);
+          for (const cand of shuffle(sameSection)) {
+            if (distractors.length >= 3) break;
+            if (!usedIds.has(cand.id)) {
+              usedIds.add(cand.id);
+              distractors.push(cand);
+            }
+          }
+          if (distractors.length < 3) {
+            for (const cand of shuffle(getAllWordsInLang(s.lang))) {
+              if (distractors.length >= 3) break;
+              if (!usedIds.has(cand.id)) {
+                usedIds.add(cand.id);
+                distractors.push(cand);
+              }
+            }
+          }
+          s.options = shuffle([entry.item, ...distractors]);
+        } else {
+          s.options = [];
+        }
+      }
+
+      function advanceReview(success) {
+        const s = state.session;
+        if (!s || s.mode !== 'review' || !s.queue.length) return;
+        const idx = s.queue.shift();
+        const entry = s.entries[idx];
+        if (!entry) return;
+
+        if (success) {
+          entry.done = true;
+          if (s.hintLen === 0) {
+            markItemMastered(s.lang, entry.item);
+          }
+        } else {
+          entry.task = 'type'; // Always recall by typing when it returns
+          requeue(s.queue, idx, 3);
+        }
+
+        prepareReviewStep();
+        render();
+        focusActiveInput();
+      }
+
+      function renderReview() {
+        const s = state.session;
+        if (s.finished) return renderSummary(s, 'Повторение завершено');
+
+        const doneCount = s.entries.filter(e => e.done).length;
+        const total = s.entries.length;
+        const pct = Math.round((doneCount / total) * 100);
+        const entry = s.entries[s.queue[0]];
+        if (!entry) return renderSummary(s, 'Повторение завершено');
+
+        const item = entry.item;
+        const expected = getExpectedWordWithArticle(item, s.lang);
+        const activeTask = state.reviewSubMode === 'mix' ? entry.task : 'type';
+        let body = '';
+
+        if (activeTask === 'choice') {
+          body = `
+            <div class="stage-label">
+              <span>Повторение · Выбор</span>
+            </div>
+            <div class="word-hero" style="margin-bottom:14px;">${esc(item.translation)}</div>
+
+            <div class="choice-list">
+              ${s.options.map((opt, i) => {
+                let cls = '';
+                if (s.pickedOptionId) {
+                  if (opt.id === item.id) cls = 'is-correct';
+                  else if (opt.id === s.pickedOptionId) cls = 'is-wrong';
+                }
+                return `
+                  <button type="button" class="choice-btn ${cls}" data-action="pick-rev-choice" data-id="${esc(opt.id)}" ${s.locked || s.pickedOptionId ? 'disabled' : ''}>
+                    <span class="choice-num">${i + 1}</span>
+                    <span style="flex:1;">${renderArt(opt.article)}${esc(opt.word)}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            ${s.mustRetype ? renderRetypeBlock(s, item) : ''}
+          `;
+        } else {
+          const chars = Array.from(expected);
+          const hintStr = s.hintLen > 0
+            ? chars.slice(0, s.hintLen).join('') + '•'.repeat(Math.max(0, chars.length - s.hintLen))
+            : '';
+          state.activeInputId = 'rev-input';
+          body = `
+            <div class="row-between" style="margin-bottom:8px;">
+              <span class="section-title" style="margin:0;">Повторение · По памяти</span>
+              <div class="row" style="gap:4px;">
+                <button type="button" class="btn btn-ghost btn-sm" data-action="rev-hint" ${s.mustRetype || s.locked ? 'disabled' : ''}>${ICONS.bulb} Подсказка</button>
+                <button type="button" class="btn btn-ghost btn-sm" style="color:var(--warning);" data-action="rev-reveal" ${s.mustRetype || s.locked ? 'disabled' : ''}>Не помню</button>
+              </div>
+            </div>
+
+            <div class="word-hero" style="font-size:24px;margin-bottom:8px;">${esc(item.translation)}</div>
+            ${s.lang === 'de' && item.article && !db.settings.checkDeArticles ? `<div style="margin-bottom:10px;">${renderArt(item.article)}</div>` : ''}
+            ${hintStr ? `<div class="mono" style="font-size:14px;color:var(--accent);margin-bottom:10px;">${esc(hintStr)}</div>` : ''}
+
+            <input id="rev-input" type="text" class="input mono" value="${esc(s.typed)}" placeholder="${s.lang === 'de' && db.settings.checkDeArticles && item.article ? 'артикль + слово...' : 'Введите слово по памяти...'}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+            ${renderDiacriticBar(s.lang)}
+            ${renderFeedbackBox(s, item, expected)}
+            <button type="button" class="btn btn-primary" data-action="submit-review">${s.mustRetype ? 'Закрепить написание' : 'Проверить'}</button>
+          `;
+        }
+
+        return `
+          <div class="session-bar">
+            <button type="button" class="btn btn-ghost" style="padding-left:0;" data-action="exit-session">${ICONS.chevLeft} Назад</button>
+            <span class="tabular" style="font-size:13px;color:var(--text-secondary);font-weight:600;">Пройдено ${doneCount} из ${total}</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+
+          <div class="segmented" style="grid-template-columns:1fr 1fr;margin-bottom:14px;">
+            <button type="button" class="seg-btn ${state.reviewSubMode === 'type' ? 'active' : ''}" data-action="set-review-sub" data-val="type">По памяти</button>
+            <button type="button" class="seg-btn ${state.reviewSubMode === 'mix' ? 'active' : ''}" data-action="set-review-sub" data-val="mix">Микс (письмо + выбор)</button>
+          </div>
+
+          <div class="card">
+            ${body}
+          </div>
+        `;
+      }
+
+      /* =====================================================================
          MODE 2: SPELLING (2× CLEAN STREAK)
          ===================================================================== */
       function renderSpelling() {
@@ -3639,9 +3929,12 @@
               <button type="button" class="btn btn-secondary" style="flex:1;" data-action="exit-session">К тренировке</button>
               ${hardItems.length
                 ? `<button type="button" class="btn btn-primary" style="flex:1;" data-action="repeat-hard">Повторить слабые</button>`
-                : `<button type="button" class="btn btn-primary" style="flex:1;" data-action="start-mode" data-mode="${s.mode}">Ещё раунд</button>`
+                : `<button type="button" class="btn btn-primary" style="flex:1;" data-action="start-mode" data-mode="${s.mode}">${s.mode === 'review' ? 'Ещё круг' : 'Ещё раунд'}</button>`
               }
             </div>
+            ${s.mode === 'review' && hardItems.length ? `
+              <button type="button" class="btn btn-secondary" style="width:100%;margin-top:8px;" data-action="start-mode" data-mode="review">Ещё круг по всей теме</button>
+            ` : ''}
           </div>
         `;
       }
@@ -3656,8 +3949,8 @@
           : state.dictSection === 'math' ? db[lang].math
           : db[lang].words;
 
-        if (lang === 'cs' && state.dictSection === 'words' && state.dictLectureId !== 'all') {
-          list = list.filter(w => w.lectureId === state.dictLectureId);
+        if (state.dictSection === 'words') {
+          list = filterWordsByLecture(list, state.dictLectureId);
         } else if (state.dictSection === 'math') {
           list = filterMathByTopic(list, state.dictMathTopicId);
         }
@@ -3684,14 +3977,7 @@
             </div>
           </div>
 
-          ${lang === 'cs' && state.dictSection === 'words' ? `
-            <div class="pills-scroll" style="margin-bottom:12px;">
-              <button type="button" class="pill ${state.dictLectureId === 'all' ? 'active' : ''}" data-action="dict-lec" data-id="all">Все лекции</button>
-              ${db.cs.lectures.map(l => `<button type="button" class="pill ${state.dictLectureId === l.id ? 'active' : ''}" data-action="dict-lec" data-id="${esc(l.id)}">${esc(l.name)}</button>`).join('')}
-              <button type="button" class="pill" data-action="open-lec-modal">${ICONS.plus} Лекция</button>
-              ${state.dictLectureId !== 'all' ? `<button type="button" class="pill" data-action="open-lec-modal" data-id="${esc(state.dictLectureId)}" aria-label="Редактировать лекцию">${ICONS.edit}</button>` : ''}
-            </div>
-          ` : ''}
+          ${state.dictSection === 'words' ? renderLecturePills(lang, state.dictLectureId, 'dict-lec', true) : ''}
 
           ${state.dictSection === 'math' ? renderMathTopicPills(lang, state.dictMathTopicId, 'dict-math-topic', true) : ''}
 
@@ -3729,14 +4015,17 @@
         }
         const q = state.dictSearch.trim().toLowerCase();
         if (q) {
-          const topicMap = state.dictSection === 'math'
+          const groupMap = state.dictSection === 'math'
             ? new Map(getMathTopics(state.lang).map(t => [t.id, t.name]))
+            : state.dictSection === 'words'
+            ? new Map(getLangLectures(state.lang).map(l => [l.id, l.name]))
             : null;
           list = list.filter(x => {
-            const topicName = (topicMap && x.topicId) ? (topicMap.get(x.topicId) || '') : '';
+            const gid = state.dictSection === 'math' ? x.topicId : x.lectureId;
+            const groupName = (groupMap && gid) ? (groupMap.get(gid) || '') : '';
             const hay = state.dictSection === 'verbs'
               ? `${x.translation} ${x.f1} ${x.f2} ${x.f3}`
-              : `${x.article || ''} ${x.word} ${x.translation} ${x.note || ''} ${topicName}`;
+              : `${x.article || ''} ${x.word} ${x.translation} ${x.note || ''} ${groupName}`;
             return hay.toLowerCase().includes(q);
           });
         }
@@ -3756,10 +4045,19 @@
         }
         const isVerb = state.dictSection === 'verbs';
         const isMath = state.dictSection === 'math';
-        const topicMap = isMath ? new Map(getMathTopics(state.lang).map(t => [t.id, t.name])) : null;
+        const isWords = state.dictSection === 'words';
+        const groupMap = isMath
+          ? new Map(getMathTopics(state.lang).map(t => [t.id, t.name]))
+          : isWords
+          ? new Map(getLangLectures(state.lang).map(l => [l.id, l.name]))
+          : null;
         return list.map(item => {
           const mastered = isMastered(item);
-          const topicName = (isMath && state.dictMathTopicId === 'all' && item.topicId) ? topicMap.get(item.topicId) : '';
+          const groupName = (isMath && state.dictMathTopicId === 'all' && item.topicId)
+            ? groupMap.get(item.topicId)
+            : (isWords && state.dictLectureId === 'all' && item.lectureId)
+            ? groupMap.get(item.lectureId)
+            : '';
           return `
             <div class="dict-card">
               <div style="min-width:0;flex:1;">
@@ -3770,7 +4068,7 @@
                 ${!isVerb && item.note ? `<div class="dict-note-small">${esc(item.note)}</div>` : ''}
                 <div class="dict-meta">
                   ${mastered ? `<span class="mastered-badge">${ICONS.checkSm} Освоено</span>` : renderDots(item.mastery)}
-                  ${topicName ? `<span class="topic-badge">${esc(topicName)}</span>` : ''}
+                  ${groupName ? `<span class="topic-badge">${esc(groupName)}</span>` : ''}
                   ${item.mistakes > 0 ? `<span class="err-badge">${item.mistakes} ош.</span>` : ''}
                 </div>
               </div>
@@ -3940,7 +4238,12 @@
             ${masteryToggleHtml}
           `);
         } else {
-          const defaultLec = item ? item.lectureId : (state.dictLectureId !== 'all' ? state.dictLectureId : (db.cs.lectures[0]?.id || ''));
+          const langLectures = sec === 'words' ? getLangLectures(lang) : [];
+          const defaultLec = item
+            ? (item.lectureId || (lang === 'cs' ? (langLectures[0]?.id || '') : ''))
+            : (state.dictLectureId !== 'all' && state.dictLectureId !== 'none'
+              ? state.dictLectureId
+              : (lang === 'cs' ? (langLectures[0]?.id || '') : ''));
           const mathTopics = sec === 'math' ? getMathTopics(lang) : [];
           const defaultTopic = item
             ? (item.topicId || '')
@@ -3961,11 +4264,12 @@
                 </select>
               </div>
             ` : ''}
-            ${lang === 'cs' && sec === 'words' ? `
+            ${sec === 'words' ? `
               <div class="field-group">
-                <label class="field-label">Лекция</label>
+                <label class="field-label">${lang === 'cs' ? 'Лекция' : 'Тема / лекция'}</label>
                 <select id="m-lec" class="select">
-                  ${db.cs.lectures.map(l => `<option value="${esc(l.id)}" ${defaultLec === l.id ? 'selected' : ''}>${esc(l.name)}</option>`).join('')}
+                  ${lang !== 'cs' ? `<option value="" ${!defaultLec ? 'selected' : ''}>Без темы</option>` : ''}
+                  ${langLectures.map(l => `<option value="${esc(l.id)}" ${defaultLec === l.id ? 'selected' : ''}>${esc(l.name)}</option>`).join('')}
                 </select>
               </div>
             ` : ''}
@@ -3988,18 +4292,22 @@
       }
 
       function openLectureModal(editId = null) {
-        const lec = editId ? db.cs.lectures.find(l => l.id === editId) : null;
+        const lang = state.lang;
+        const isCs = lang === 'cs';
+        const lectures = getLangLectures(lang);
+        const lec = editId ? lectures.find(l => l.id === editId) : null;
+        const canDelete = lec && (!isCs || lectures.length > 1);
         openModal(`
           <div class="row-between" style="margin-bottom:14px;">
-            <strong style="font-size:17px;">${lec ? 'Редактировать лекцию' : 'Новая лекция'}</strong>
+            <strong style="font-size:17px;">${lec ? (isCs ? 'Редактировать лекцию' : 'Редактировать тему') : (isCs ? 'Новая лекция' : `Новая тема / лекция (${LANG_META[lang].code})`)}</strong>
             <button type="button" class="icon-btn" data-action="close-modal">${ICONS.x}</button>
           </div>
           <div class="field-group">
             <label class="field-label">Название</label>
-            <input id="m-lec-name" class="input" value="${esc(lec ? lec.name : '')}" placeholder="Лекция 3" />
+            <input id="m-lec-name" class="input" value="${esc(lec ? lec.name : '')}" placeholder="${isCs ? 'Лекция 3' : 'Например: Unit 1, Лекция 1, Грамматика...'}" />
           </div>
           <div class="row">
-            ${lec && db.cs.lectures.length > 1 ? `<button type="button" class="btn btn-danger" data-action="delete-lec" data-id="${esc(lec.id)}">Удалить</button>` : ''}
+            ${canDelete ? `<button type="button" class="btn btn-danger" data-action="delete-lec" data-id="${esc(lec.id)}">Удалить</button>` : ''}
             <button type="button" class="btn btn-primary" data-action="save-lec" data-id="${esc(lec ? lec.id : '')}">Сохранить</button>
           </div>
         `);
@@ -4028,6 +4336,10 @@
         const lang = state.lang;
         const sec = state.dictSection;
         const isVerb = sec === 'verbs';
+        const langLectures = sec === 'words' ? getLangLectures(lang) : [];
+        const defaultLec = (state.dictLectureId !== 'all' && state.dictLectureId !== 'none')
+          ? state.dictLectureId
+          : (lang === 'cs' ? (langLectures[0]?.id || '') : '');
         const mathTopics = sec === 'math' ? getMathTopics(lang) : [];
         const defaultTopic = (state.dictMathTopicId !== 'all' && state.dictMathTopicId !== 'none') ? state.dictMathTopicId : '';
         const ph = isVerb
@@ -4043,11 +4355,12 @@
             Разделитель: <code class="mono">;</code>, <code class="mono">|</code> или Tab.<br/>
             ${isVerb ? 'Формат: <code class="mono">v1 ; v2 ; v3 ; перевод</code>' : 'Формат: <code class="mono">слово ; перевод ; пояснение</code>'}
           </div>
-          ${lang === 'cs' && sec === 'words' ? `
+          ${sec === 'words' ? `
             <div class="field-group">
-              <label class="field-label">Лекция</label>
+              <label class="field-label">${lang === 'cs' ? 'Лекция' : 'Тема / лекция'}</label>
               <select id="bulk-lec" class="select">
-                ${db.cs.lectures.map(l => `<option value="${esc(l.id)}" ${state.dictLectureId === l.id ? 'selected' : ''}>${esc(l.name)}</option>`).join('')}
+                ${lang !== 'cs' ? `<option value="" ${!defaultLec ? 'selected' : ''}>Без темы</option>` : ''}
+                ${langLectures.map(l => `<option value="${esc(l.id)}" ${defaultLec === l.id ? 'selected' : ''}>${esc(l.name)}</option>`).join('')}
               </select>
             </div>
           ` : ''}
@@ -4107,6 +4420,7 @@
         if (state.tab === 'train') {
           if (!state.session) view.innerHTML = renderTrainLauncher();
           else if (state.session.mode === 'intensive') view.innerHTML = renderIntensive();
+          else if (state.session.mode === 'review') view.innerHTML = renderReview();
           else if (state.session.mode === 'spelling') view.innerHTML = renderSpelling();
           else if (state.session.mode === 'pairs') view.innerHTML = renderPairs();
           else if (state.session.mode === 'verbs') view.innerHTML = renderVerbs();
@@ -4137,6 +4451,10 @@
             state.otherSection = el.dataset.val;
             render();
             break;
+          case 'set-other-lec':
+            state.otherLectureId = el.dataset.id;
+            render();
+            break;
           case 'set-math-topic':
             state.mathTopicId = el.dataset.id;
             render();
@@ -4161,6 +4479,7 @@
               if (state.csSection === 'math') state.dictMathTopicId = state.mathTopicId;
             } else {
               state.dictSection = state.otherSection;
+              if (state.otherSection === 'words') state.dictLectureId = state.otherLectureId;
               if (state.otherSection === 'math') state.dictMathTopicId = state.mathTopicId;
             }
             state.dictFilter = filter;
@@ -4358,7 +4677,7 @@
             break;
           }
 
-          /* Shared Retype for Stages 2 & 3 */
+          /* Shared Retype for Stages 2 & 3 and Review Mix Choice */
           case 'submit-retype': {
             if (!s || s.locked || !s.queue.length) break;
             const item = s.entries[s.queue[0]].item;
@@ -4367,9 +4686,108 @@
             const val = inp ? inp.value.trim() : '';
             const res = checkSpelling(val, expected);
             if (res.status === 'exact') {
-              advanceIntensive(false, true);
+              if (s.mode === 'review') advanceReview(false);
+              else advanceIntensive(false, true);
             } else {
               s.feedback = res;
+              s.typed = '';
+              render();
+              focusActiveInput();
+            }
+            break;
+          }
+
+          /* Mode 1B: Повторение темы */
+          case 'set-review-sub':
+            state.reviewSubMode = el.dataset.val === 'mix' ? 'mix' : 'type';
+            if (s && s.mode === 'review' && !s.finished) {
+              prepareReviewStep();
+            }
+            render();
+            focusActiveInput();
+            break;
+          case 'rev-hint': {
+            if (!s || s.mode !== 'review' || s.locked || s.mustRetype || !s.queue.length) break;
+            const expected = getExpectedWordWithArticle(s.entries[s.queue[0]].item, s.lang);
+            s.hintLen = Math.min(Array.from(expected).length, s.hintLen + 1);
+            render();
+            focusActiveInput();
+            break;
+          }
+          case 'rev-reveal': {
+            if (!s || s.mode !== 'review' || s.locked || s.mustRetype || !s.queue.length) break;
+            const item = s.entries[s.queue[0]].item;
+            s.totalChecks++;
+            s.hardIds.add(item.id);
+            markItemMistake(s.lang, item, false);
+            if (db.settings.autoTTS) safeSpeak((item.article ? item.article + ' ' : '') + item.word, s.lang);
+            s.feedback = { status: 'error', diff: null };
+            s.mustRetype = true;
+            s.typed = '';
+            render();
+            focusActiveInput();
+            break;
+          }
+          case 'submit-review': {
+            if (!s || s.mode !== 'review' || s.locked || !s.queue.length) break;
+            const item = s.entries[s.queue[0]].item;
+            const expected = getExpectedWordWithArticle(item, s.lang);
+            const inp = document.getElementById('rev-input');
+            const val = inp ? inp.value.trim() : '';
+            s.typed = val;
+            const res = checkSpelling(val, expected);
+
+            if (s.mustRetype) {
+              if (res.status === 'exact') {
+                advanceReview(false);
+              } else {
+                s.feedback = res;
+                s.typed = '';
+                render();
+                focusActiveInput();
+              }
+              break;
+            }
+
+            s.totalChecks++;
+            if (res.status === 'exact') {
+              s.correctChecks++;
+              s.locked = true;
+              s.feedback = { status: 'exact' };
+              if (db.settings.autoTTS) safeSpeak((item.article ? item.article + ' ' : '') + item.word, s.lang);
+              render();
+              sessionTimer = setTimeout(() => {
+                if (state.session === s) advanceReview(true);
+              }, 360);
+            } else {
+              s.hardIds.add(item.id);
+              markItemMistake(s.lang, item, false);
+              s.feedback = res;
+              s.mustRetype = true;
+              s.typed = '';
+              render();
+              focusActiveInput();
+            }
+            break;
+          }
+          case 'pick-rev-choice': {
+            if (!s || s.mode !== 'review' || s.locked || s.pickedOptionId || !s.queue.length) break;
+            const item = s.entries[s.queue[0]].item;
+            s.pickedOptionId = el.dataset.id;
+            s.totalChecks++;
+            if (el.dataset.id === item.id) {
+              s.correctChecks++;
+              s.locked = true;
+              if (db.settings.autoTTS) safeSpeak((item.article ? item.article + ' ' : '') + item.word, s.lang);
+              render();
+              sessionTimer = setTimeout(() => {
+                if (state.session === s) advanceReview(true);
+              }, 380);
+            } else {
+              s.hardIds.add(item.id);
+              markItemMistake(s.lang, item, false);
+              s.feedback = { status: 'error', diff: null };
+              s.mustRetype = true;
               s.typed = '';
               render();
               focusActiveInput();
@@ -4641,7 +5059,7 @@
               const translation = (document.getElementById('m-trans')?.value || '').trim();
               const note = (document.getElementById('m-note')?.value || '').trim();
               const article = lang === 'de' ? (document.getElementById('m-art')?.value || '') : '';
-              const lectureId = (lang === 'cs' && sec === 'words') ? document.getElementById('m-lec')?.value : null;
+              const lectureId = sec === 'words' ? (document.getElementById('m-lec')?.value || null) : null;
               const topicId = sec === 'math' ? (document.getElementById('m-topic')?.value || null) : null;
               if (!word || !translation) { showToast('Заполните слово и перевод'); break; }
               if (editId) {
@@ -4658,43 +5076,51 @@
             break;
           }
 
-          /* Czech Lectures Management */
+          /* Lectures / Word Topics Management (CS, EN, DE) */
           case 'open-lec-modal':
             openLectureModal(el.dataset.id || null);
             break;
           case 'save-lec': {
             const editId = el.dataset.id;
+            const lang = state.lang;
+            const isCs = lang === 'cs';
             const name = (document.getElementById('m-lec-name')?.value || '').trim();
-            if (!name) { showToast('Введите название лекции'); break; }
+            if (!name) { showToast(isCs ? 'Введите название лекции' : 'Введите название темы'); break; }
+            const lectures = getLangLectures(lang);
             const now = Date.now();
             if (editId) {
-              const l = db.cs.lectures.find(x => x.id === editId);
+              const l = lectures.find(x => x.id === editId);
               if (l) { l.name = name; l.updatedAt = now; }
             } else {
               const nl = { id: uid(), name, updatedAt: now };
-              db.cs.lectures.push(nl);
-              state.csLectureId = nl.id;
+              lectures.push(nl);
+              if (isCs) state.csLectureId = nl.id;
+              else state.otherLectureId = nl.id;
               state.dictLectureId = nl.id;
             }
             saveDB(true);
             closeModal();
+            showToast(editId ? (isCs ? 'Лекция сохранена' : 'Тема сохранена') : (isCs ? 'Лекция добавлена' : 'Тема добавлена'));
             render();
             break;
           }
           case 'delete-lec': {
             const id = el.dataset.id;
+            const lang = state.lang;
+            const isCs = lang === 'cs';
             const now = Date.now();
             db.deletedIds[id] = now;
-            db.cs.lectures = db.cs.lectures.filter(l => l.id !== id);
-            const fb = db.cs.lectures[0]?.id || null;
-            db.cs.words.forEach(w => {
+            db[lang].lectures = getLangLectures(lang).filter(l => l.id !== id);
+            const fb = isCs ? (db[lang].lectures[0]?.id || null) : null;
+            db[lang].words.forEach(w => {
               if (w.lectureId === id) { w.lectureId = fb; w.updatedAt = now; }
             });
-            state.csLectureId = 'all';
+            if (isCs) state.csLectureId = 'all';
+            else state.otherLectureId = 'all';
             state.dictLectureId = 'all';
             saveDB(true);
             closeModal();
-            showToast('Лекция удалена');
+            showToast(isCs ? 'Лекция удалена' : 'Тема удалена (слова сохранены)');
             render();
             break;
           }
@@ -4753,7 +5179,7 @@
             const isVerb = sec === 'verbs';
             const rows = parseBulk(raw, isVerb, lang);
             if (!rows.length) { showToast('Не удалось распознать строки'); break; }
-            const lecId = (lang === 'cs' && sec === 'words') ? document.getElementById('bulk-lec')?.value : null;
+            const lecId = sec === 'words' ? (document.getElementById('bulk-lec')?.value || null) : null;
             const topicId = sec === 'math' ? (document.getElementById('bulk-topic')?.value || null) : null;
             const now = Date.now();
             rows.forEach(r => {
@@ -4948,6 +5374,8 @@
               else if (entry && entry.stage === 4) handleAction('submit-int-4', active);
             } else if (active.id === 'retype-input') {
               handleAction('submit-retype', active);
+            } else if (active.id === 'rev-input') {
+              handleAction('submit-review', active);
             } else if (active.id === 'sp-input') {
               handleAction('submit-spelling', active);
             } else if (active.id && active.id.startsWith('verb-in-')) {
@@ -4961,6 +5389,10 @@
           const optIdx = Number(e.key) - 1;
           const opt = s.options[optIdx];
           if (opt) handleAction('pick-choice', { dataset: { id: opt.id } });
+        } else if (s.mode === 'review' && state.reviewSubMode === 'mix' && s.entries[s.queue[0]]?.task === 'choice' && !s.mustRetype && ['1','2','3','4'].includes(e.key)) {
+          const optIdx = Number(e.key) - 1;
+          const opt = s.options[optIdx];
+          if (opt) handleAction('pick-rev-choice', { dataset: { id: opt.id } });
         }
       });
 
@@ -4995,6 +5427,7 @@
         clearSessionTimers();
         state.session = null;
         state.lang = btn.dataset.lang;
+        state.otherLectureId = 'all';
         state.mathTopicId = 'all';
         state.dictLectureId = 'all';
         state.dictMathTopicId = 'all';
